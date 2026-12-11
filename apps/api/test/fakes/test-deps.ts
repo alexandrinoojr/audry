@@ -5,11 +5,13 @@ import { createConfigLoader } from '../../src/shared/config';
 import type { AppEnv } from '../../src/shared/http/app-env';
 import type { RequestServices } from '../../src/shared/http/request-services';
 import { FakeAuthGateway } from './fake-auth-gateway';
+import { FakeClock } from './fake-clock';
 import { buildValidTestEnv, type TestEnv } from './fake-env';
 import { FakeExecutionContext } from './fake-execution-context';
 import { FakeMeReader } from './fake-me-reader';
 import { FakeSessionStatus } from './fake-session-status';
 import { FakeTokenVerifier } from './fake-token-verifier';
+import { InMemoryRateLimitStore } from './in-memory-rate-limit-store';
 import { RecordingLogger } from './recording-logger';
 
 /** Origem do app no env de teste (está no ALLOWED_ORIGINS de buildValidTestEnv). */
@@ -29,10 +31,16 @@ export type TestFakes = {
   readonly tokenVerifier: FakeTokenVerifier;
   readonly sessionStatus: FakeSessionStatus;
   readonly meReader: FakeMeReader;
+  /** Relógio do limitador e de tudo que depende da hora; o teste avança com advanceSeconds. */
+  readonly clock: FakeClock;
+  readonly rateLimitStore: InMemoryRateLimitStore;
 };
 
 export function buildTestFakes(): TestFakes {
+  const clock = new FakeClock();
   return {
+    clock,
+    rateLimitStore: new InMemoryRateLimitStore(clock),
     logger: new RecordingLogger(),
     authGateway: new FakeAuthGateway(),
     tokenVerifier: new FakeTokenVerifier(),

@@ -3,6 +3,7 @@ import type { SessionStatus } from '../../modules/auth/application/session-statu
 import type { TokenVerifier } from '../../modules/auth/application/token-verifier';
 import type { MeReader } from '../../modules/me/application/me-reader';
 import type { Config } from '../config';
+import type { RateLimitStore } from '../rate-limit/rate-limit-store';
 
 /**
  * Serviços de uma requisição. O resto da API depende só destas interfaces; produção monta em
@@ -14,6 +15,8 @@ export type RequestServices = {
   readonly tokenVerifier: TokenVerifier;
   readonly sessionStatus: SessionStatus;
   readonly meReader: MeReader;
+  /** Contadores dos limites de `/api/v1/auth` (Durable Object `AuthThrottle` em produção). */
+  readonly rateLimitStore: RateLimitStore;
   readonly release: () => Promise<void> | null;
 };
 

@@ -10,6 +10,7 @@ import { openRequestDb } from './shared/db/request-db';
 import { workerFetch } from './shared/http/fetch-like';
 import type { RequestScope, RequestServices } from './shared/http/request-services';
 import { createJsonLogger } from './shared/logger';
+import { createDurableObjectRateLimitStore } from './shared/rate-limit/durable-object-rate-limit-store';
 
 // Um verificador por isolate: o JWKS baixado fica em cache entre requisições (Pattern 3).
 // A URL só é conhecida na primeira requisição (vem do env), por isso o cache é preguiçoso.
@@ -26,8 +27,9 @@ function getIsolateTokenVerifier(supabaseUrl: string): TokenVerifier {
 }
 
 /**
- * Serviços reais de uma requisição: GoTrue REST, JWKS e Postgres pelo Hyperdrive (um `pg` Client
- * por requisição, aberto só quando alguém consulta, fechado depois da resposta).
+ * Serviços reais de uma requisição: GoTrue REST, JWKS, Postgres pelo Hyperdrive (um `pg` Client
+ * por requisição, aberto só quando alguém consulta, fechado depois da resposta) e os limites no
+ * Durable Object `AuthThrottle`.
  * Exemplo: createProductionRequestServices({ env, config })
  */
 export function createProductionRequestServices({ env, config }: RequestScope): RequestServices {
@@ -41,6 +43,7 @@ export function createProductionRequestServices({ env, config }: RequestScope): 
     tokenVerifier: getIsolateTokenVerifier(config.SUPABASE_URL),
     sessionStatus: createDbSessionStatus(requestDb.get),
     meReader: createDbMeReader(requestDb.get),
+    rateLimitStore: createDurableObjectRateLimitStore(env.AUTH_THROTTLE),
     release: requestDb.release,
   };
 }

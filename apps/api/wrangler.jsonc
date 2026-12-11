@@ -22,6 +22,12 @@
       "localConnectionString": "postgresql://audry_app:audry_local_dev@127.0.0.1:54322/postgres"
     }
   ],
+  // Limites de envio e tentativa de /api/v1/auth (decisão 10 do dono): um Durable Object SQLite
+  // por chave. O binding Rate Limiting não serve: só aceita janelas de 10 s ou 60 s.
+  "durable_objects": {
+    "bindings": [{ "name": "AUTH_THROTTLE", "class_name": "AuthThrottle" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AuthThrottle"] }],
   // Valores públicos e locais. Segredos nunca aqui: .dev.vars (local) ou wrangler secret.
   "vars": {
     "APP_ENV": "local",

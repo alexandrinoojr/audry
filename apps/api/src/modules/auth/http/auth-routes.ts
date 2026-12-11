@@ -8,6 +8,7 @@ import { UnauthorizedError } from '../../../shared/errors';
 import type { AppEnv } from '../../../shared/http/app-env';
 import { parseJsonBody } from '../../../shared/http/parse-json-body';
 import { protectedMutation } from '../../../shared/http/protected-mutation';
+import { enforceRateLimits, limitBy } from '../../../shared/http/rate-limit';
 import { requireJson } from '../../../shared/http/require-json';
 import { requireOrigin } from '../../../shared/http/require-origin';
 import { requireWebClient } from '../../../shared/http/require-web-client';
@@ -21,6 +22,7 @@ import {
   readRefreshCookie,
   writeSessionCookies,
 } from '../domain/session-cookies';
+import { CODE_ATTEMPT_RULES, EMAIL_CODE_RULES, REFRESH_RULES } from './auth-rate-limits';
 
 export type AuthRoutesDeps = {
   readonly logger: Logger;
@@ -29,7 +31,8 @@ export type AuthRoutesDeps = {
 /**
  * Rotas `/api/v1/auth`. Antes do login: Origin exato + `X-Audry-Client: web` + JSON (Pattern 4);
  * o refresh tem corpo vazio, então não exige JSON. Logout é mutação com sessão (protectedMutation).
- * O limite de 5 envios por hora por e-mail e IP entra na plan 01-08, antes de qualquer deploy.
+ * Limites (AUTH_RATE_LIMITS) no Durable Object: por IP no middleware `limitBy`; por e-mail no
+ * handler, depois de validar o corpo (a chave usa o e-mail já validado, nunca o corpo cru).
  * Exemplo: app.route('/api/v1/auth', createAuthRoutes({ logger }))
  */
 export function createAuthRoutes(deps: AuthRoutesDeps): Hono<AppEnv> {
@@ -40,14 +43,18 @@ export function createAuthRoutes(deps: AuthRoutesDeps): Hono<AppEnv> {
   routes.post('/email-code/verify', requireOrigin, requireWebClient, requireJson, (c) =>
     handleEmailCodeVerify(c),
   );
-  routes.post('/refresh', requireOrigin, requireWebClient, (c) => handleRefresh(c, deps));
+  routes.post('/refresh', requireOrigin, requireWebClient, limitBy(REFRESH_RULES), (c) =>
+    handleRefresh(c, deps),
+  );
   routes.post('/logout', ...protectedMutation, (c) => handleLogout(c, deps));
   return routes;
 }
 
 // Sempre 202 e a mesma mensagem: o envio roda depois da resposta (tempo uniforme, sem enumeração).
+// O 429 do limite também não revela conta: o contador é do texto digitado, exista a conta ou não.
 async function handleEmailCodeRequest(c: Context<AppEnv>, deps: AuthRoutesDeps): Promise<Response> {
   const { email } = await parseJsonBody(c, EmailCodeRequestSchema);
+  await enforceRateLimits(c, EMAIL_CODE_RULES, { email });
   requestEmailCode(email, {
     authGateway: c.var.services.authGateway,
     logger: deps.logger,
@@ -60,6 +67,7 @@ async function handleEmailCodeRequest(c: Context<AppEnv>, deps: AuthRoutesDeps):
 // Sucesso: tokens só nos cookies HttpOnly e 204 sem corpo.
 async function handleEmailCodeVerify(c: Context<AppEnv>): Promise<Response> {
   const input = await parseJsonBody(c, EmailCodeVerifySchema);
+  await enforceRateLimits(c, CODE_ATTEMPT_RULES, { email: input.email });
   writeSessionCookies(c, await verifyEmailCode(input, c.var.services.authGateway));
   return c.body(null, 204);
 }

@@ -1,16 +1,11 @@
 import { decodeBase64Url, encodeBase64Url } from './base64url';
+import { signHmacSha256, verifyHmacSha256 } from './hmac';
 
 // Rótulo de domínio do HMAC: a mesma chave nunca assina outra coisa com o mesmo formato.
 const CSRF_MESSAGE_PREFIX = 'csrf:v1:';
-const HMAC_ALGORITHM = { name: 'HMAC', hash: 'SHA-256' } as const;
 
-async function importCsrfKey(signingKey: string): Promise<CryptoKey> {
-  const keyBytes = new TextEncoder().encode(signingKey);
-  return crypto.subtle.importKey('raw', keyBytes, HMAC_ALGORITHM, false, ['sign', 'verify']);
-}
-
-function csrfMessage(sessionId: string): Uint8Array {
-  return new TextEncoder().encode(`${CSRF_MESSAGE_PREFIX}${sessionId}`);
+function csrfMessage(sessionId: string): string {
+  return `${CSRF_MESSAGE_PREFIX}${sessionId}`;
 }
 
 /**
@@ -19,9 +14,7 @@ function csrfMessage(sessionId: string): Uint8Array {
  * Exemplo: const csrfToken = await createCsrfToken(session.sessionId, config.CSRF_SIGNING_KEY);
  */
 export async function createCsrfToken(sessionId: string, signingKey: string): Promise<string> {
-  const key = await importCsrfKey(signingKey);
-  const signature = await crypto.subtle.sign(HMAC_ALGORITHM, key, csrfMessage(sessionId));
-  return encodeBase64Url(new Uint8Array(signature));
+  return encodeBase64Url(await signHmacSha256(signingKey, csrfMessage(sessionId)));
 }
 
 /**
@@ -36,6 +29,5 @@ export async function verifyCsrfToken(
 ): Promise<boolean> {
   const signature = decodeBase64Url(token);
   if (signature === null || signature.length === 0) return false;
-  const key = await importCsrfKey(signingKey);
-  return crypto.subtle.verify(HMAC_ALGORITHM, key, signature, csrfMessage(sessionId));
+  return verifyHmacSha256(signingKey, signature, csrfMessage(sessionId));
 }

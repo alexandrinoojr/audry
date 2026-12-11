@@ -1,6 +1,8 @@
 // Fluxo `auth` do smoke (plan 01-06): login pelo código do e-mail lido no Mailpit local, sessão só
 // em cookies HttpOnly, GET /api/v1/me, refresh com rotação e reuso, logout com CSRF, revogação
-// imediata do access antigo e Origin estranho recusado. Uso: pnpm db:start && pnpm smoke:local --flow auth
+// imediata do access antigo e Origin estranho recusado. Plan 01-08: limite de envios no Durable
+// Object. Uso: pnpm db:start && pnpm smoke:local --flow auth
+import { randomInt } from 'node:crypto';
 import { waitForEmailCode } from '../../lib/mailpit.mjs';
 import { assertSmoke } from '../smoke-context.mjs';
 
@@ -14,14 +16,25 @@ const LOGOUT_PATH = '/api/v1/auth/logout';
 // Fora da janela de reuso de 10 s do config.toml (refresh_token_reuse_interval).
 const REUSE_WAIT_MS = 11_000;
 
-/** Headers do app nas rotas antes do login. */
+/**
+ * IP fictício (faixa de teste 198.18.0.0/15, RFC 2544) para o header CF-Connecting-IP. O wrangler
+ * dev mantém o header recebido, e o Durable Object guarda os contadores entre execuções; um IP
+ * novo por execução deixa o smoke repetível dentro da mesma hora.
+ */
+export function smokeIp() {
+  return `198.18.${randomInt(0, 256)}.${randomInt(1, 255)}`;
+}
+
+const RUN_IP = smokeIp();
+
+/** Headers do app antes do login, sem corpo (refresh): Origin, X-Audry-Client e o IP da execução. */
+export function clientHeaders(extra = {}) {
+  return { origin: APP_ORIGIN, 'x-audry-client': 'web', 'cf-connecting-ip': RUN_IP, ...extra };
+}
+
+/** Headers do app nas rotas antes do login, com corpo JSON. */
 export function webHeaders(extra = {}) {
-  return {
-    origin: APP_ORIGIN,
-    'x-audry-client': 'web',
-    'content-type': 'application/json',
-    ...extra,
-  };
+  return clientHeaders({ 'content-type': 'application/json', ...extra });
 }
 
 /** E-mail fictício e único por execução (o GoTrue limita 1 e-mail por minuto por endereço). */
@@ -111,7 +124,7 @@ async function checkRefreshRotation(context) {
   const oldAccess = context.cookieJar.get(ACCESS_COOKIE);
   const response = await context.fetchWithCookies(REFRESH_PATH, {
     method: 'POST',
-    headers: { origin: APP_ORIGIN, 'x-audry-client': 'web' },
+    headers: clientHeaders(),
   });
   assertSmoke(response.status === 204, `refresh = ${response.status}, esperado 204`);
   assertSessionCookie(findSetCookie(response, REFRESH_COOKIE), REFRESH_COOKIE, REFRESH_PATH);
@@ -122,7 +135,7 @@ async function checkRefreshRotation(context) {
 
 async function checkRefreshReuse(context, oldRefresh) {
   await new Promise((resolve) => setTimeout(resolve, REUSE_WAIT_MS));
-  const headers = { origin: APP_ORIGIN, 'x-audry-client': 'web' };
+  const headers = clientHeaders();
   const response = await postWithCookie(
     context,
     REFRESH_PATH,
@@ -159,6 +172,29 @@ async function checkOldAccessRefused(context, oldAccess) {
     headers: { cookie: `${ACCESS_COOKIE}=${oldAccess}` },
   });
   assertSmoke(response.status === 401, `access antigo = ${response.status}, esperado 401`);
+}
+
+// (e) Plan 01-08: 6 pedidos para o mesmo e-mail novo, de um IP só deste teste. Os 5 primeiros
+// passam (202) e o 6º volta 429 com Retry-After, contado pelo Durable Object AuthThrottle.
+async function checkEmailCodeLimit(context) {
+  const headers = webHeaders({ 'cf-connecting-ip': smokeIp() });
+  const body = JSON.stringify({ email: smokeEmail('limite') });
+  const statuses = [];
+  let last = null;
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    last = await fetch(new URL('/api/v1/auth/email-code', context.baseUrl), {
+      method: 'POST',
+      headers,
+      body,
+    });
+    statuses.push(last.status);
+  }
+  assertSmoke(statuses.join(',') === '202,202,202,202,202,429', `status = ${statuses.join(',')}`);
+  const retryAfter = Number(last?.headers.get('retry-after'));
+  assertSmoke(
+    retryAfter > 0 && retryAfter <= 3600,
+    `Retry-After = ${retryAfter}, esperado 1..3600`,
+  );
 }
 
 // (d) Rota antes do login com Origin de outro site.
@@ -226,5 +262,8 @@ export async function run(context) {
   await runLogoutChecks(context);
   await context.check('(auth-10) Origin de outro site no pedido de código = 403', () =>
     checkForeignOrigin(context),
+  );
+  await context.check('(auth-11) limite de envios: 6º pedido do mesmo e-mail = 429', () =>
+    checkEmailCodeLimit(context),
   );
 }
