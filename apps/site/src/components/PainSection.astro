@@ -1,0 +1,22 @@
+---
+// A dor (UI-SPEC A, seção 3): três cartões em linguagem do dono, ícone 24px, sem foto.
+import { siteContent } from '../content/site.ts';
+import SiteIcon from './SiteIcon.astro';
+import SiteSection from './SiteSection.astro';
+
+const { title, cards } = siteContent.pain;
+---
+
+<SiteSection id="dor" title={title} tone="soft">
+  <ul class="grid gap-6 md:grid-cols-3">
+    {
+      cards.map((card) => (
+        <li class="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 md:p-6">
+          <SiteIcon name={card.icon} />
+          <h3 class="text-body font-bold">{card.title}</h3>
+          <p class="text-text-muted">{card.body}</p>
+        </li>
+      ))
+    }
+  </ul>
+</SiteSection>

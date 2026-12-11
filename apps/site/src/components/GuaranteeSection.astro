@@ -1,0 +1,16 @@
+---
+// Garantia (UI-SPEC A, seção 10): faixa cafe-com-leite de largura total, ícone de escudo
+// 24px, logo antes do FAQ. A borda separa a faixa da seção de planos, que também é soft.
+import { siteContent } from '../content/site.ts';
+import SiteIcon from './SiteIcon.astro';
+import SiteSection from './SiteSection.astro';
+
+const { title, body } = siteContent.guarantee;
+---
+
+<SiteSection id="garantia" title={title} tone="soft" bordered>
+  <p class="flex max-w-prose gap-3">
+    <SiteIcon name="shield" />
+    <span>{body}</span>
+  </p>
+</SiteSection>

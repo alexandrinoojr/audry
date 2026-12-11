@@ -1,0 +1,40 @@
+---
+// Achados (UI-SPEC A, seção 5): estado final estático da animação A1 em tela larga
+// ("A Audry achou R$ 1.558" + três linhas). O total é a soma das linhas de site.ts; a
+// contagem animada entra na plan 01-07 sem mudar este HTML (o estado final é o padrão).
+import { siteContent } from '../content/site.ts';
+import { formatWholeReais } from '../lib/format-money.ts';
+import { sumCents } from '../lib/money-math.ts';
+import MockupFigure from './MockupFigure.astro';
+import SiteSection from './SiteSection.astro';
+
+const { title, body, mockup } = siteContent.findings;
+const totalCents = sumCents(mockup.items.map((item) => item.amountCents));
+---
+
+<SiteSection id="achados" title={title} tone="soft">
+  <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
+    <p class="max-w-prose text-text-muted">{body}</p>
+    <MockupFigure frame="card" screenReaderSummary={mockup.screenReaderSummary}>
+      <div class="flex flex-col gap-1">
+        <p class="text-label">{mockup.totalLabel}</p>
+        <p class="text-display font-bold text-feedback-money-text tabular-nums">
+          {formatWholeReais(totalCents)}
+        </p>
+        <p class="text-label text-text-muted">{mockup.periodLabel}</p>
+      </div>
+      <ul class="flex flex-col divide-y divide-border border-t border-border">
+        {
+          mockup.items.map((item) => (
+            <li class="flex items-center justify-between gap-4 py-3 text-label">
+              <span class="min-w-0 wrap-anywhere">{item.label}</span>
+              <span class="shrink-0 font-bold text-feedback-money-text tabular-nums">
+                {formatWholeReais(item.amountCents)}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </MockupFigure>
+  </div>
+</SiteSection>

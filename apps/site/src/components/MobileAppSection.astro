@@ -1,0 +1,54 @@
+---
+// App no celular (UI-SPEC A, seção 8): instalar pelo navegador e a moldura de celular
+// estática com a tela Início (aspect-ratio fixo na moldura, sem CLS).
+import { siteContent } from '../content/site.ts';
+import { formatSignedReais, formatWholeReais } from '../lib/format-money.ts';
+import MockupFigure from './MockupFigure.astro';
+import SiteIcon from './SiteIcon.astro';
+import SiteSection from './SiteSection.astro';
+
+const { title, body, points, mockup } = siteContent.mobileApp;
+const [activeTab] = mockup.tabs;
+---
+
+<SiteSection id="app" title={title} tone="background">
+  <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
+    <div class="flex flex-col gap-6">
+      <p class="max-w-prose text-text-muted">{body}</p>
+      <ul class="flex flex-col gap-3">
+        {
+          points.map((point) => (
+            <li class="flex gap-3">
+              <SiteIcon name="smartphone" />
+              <span>{point}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <MockupFigure frame="phone" screenReaderSummary={mockup.screenReaderSummary}>
+      <p class="text-heading font-bold">{mockup.screenTitle}</p>
+      <div class="flex flex-col gap-1 rounded-lg border border-border bg-surface p-4">
+        <p class="text-label">{mockup.foundLabel}</p>
+        <p class="text-heading font-bold text-feedback-money-text tabular-nums">
+          {formatWholeReais(mockup.foundCents)}
+        </p>
+      </div>
+      <div class="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface p-4 text-label">
+        <span>{mockup.profitLabel}</span>
+        <span class="font-bold text-feedback-money-text tabular-nums">
+          {formatSignedReais(mockup.profitCents, formatWholeReais)}
+        </span>
+      </div>
+      <ul class="mt-auto flex justify-around border-t border-border pt-3 text-label">
+        {
+          mockup.tabs.map((tab) => (
+            <li class:list={[tab === activeTab ? 'font-bold text-brand' : 'text-text-muted']}>
+              {tab}
+            </li>
+          ))
+        }
+      </ul>
+    </MockupFigure>
+  </div>
+</SiteSection>

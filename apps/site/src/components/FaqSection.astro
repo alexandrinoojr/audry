@@ -1,0 +1,30 @@
+---
+// Perguntas frequentes (UI-SPEC A, seção 11): <details><summary> nativos, sem JS.
+// O summary tem 48px de altura mínima e quebra linha (até 3 linhas em 320px); a seta gira
+// só com movimento permitido. O marcador nativo é escondido em site.css.
+import { siteContent } from '../content/site.ts';
+import SiteIcon from './SiteIcon.astro';
+import SiteSection from './SiteSection.astro';
+
+const { title, items } = siteContent.faq;
+---
+
+<SiteSection id="perguntas" title={title} tone="background">
+  <div class="flex flex-col divide-y divide-border border-y border-border">
+    {
+      items.map((item) => (
+        <details class="group">
+          <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-bold">
+            <span class="min-w-0 wrap-anywhere">{item.question}</span>
+            <SiteIcon
+              name="chevron-down"
+              size={20}
+              class="group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200"
+            />
+          </summary>
+          <p class="max-w-prose pb-4 text-text-muted">{item.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</SiteSection>

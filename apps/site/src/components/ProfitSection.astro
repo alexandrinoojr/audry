@@ -1,0 +1,62 @@
+---
+// Lucro (UI-SPEC A, seção 7): estado final da animação A3. Barras por canal com largura em
+// quintos (classe, nunca style=), lucro do mês = soma dos canais e um prato com prejuízo
+// (valor com "−", texto cereja escuro e selo "Prejuízo": nunca só a cor).
+import { siteContent } from '../content/site.ts';
+import { barWidthClass } from '../lib/bar-width.ts';
+import { formatReaisWithCents, formatSignedReais, formatWholeReais } from '../lib/format-money.ts';
+import { sumCents } from '../lib/money-math.ts';
+import MockupFigure from './MockupFigure.astro';
+import SiteSection from './SiteSection.astro';
+import StatusBadge from './StatusBadge.astro';
+
+const { title, body, mockup } = siteContent.profit;
+const channelProfits = mockup.channels.map((row) => row.profitCents);
+const largestProfitCents = Math.max(...channelProfits);
+const monthProfitCents = sumCents(channelProfits);
+---
+
+<SiteSection id="lucro" title={title} tone="soft">
+  <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
+    <p class="max-w-prose text-text-muted">{body}</p>
+    <MockupFigure frame="card" screenReaderSummary={mockup.screenReaderSummary}>
+      <ul class="flex flex-col gap-3">
+        {
+          mockup.channels.map((row) => (
+            <li class="flex flex-col gap-1 text-label">
+              <div class="flex items-center justify-between gap-4">
+                <span>{row.channel}</span>
+                <span class="font-bold text-feedback-money-text tabular-nums">
+                  {formatSignedReais(row.profitCents, formatWholeReais)}
+                </span>
+              </div>
+              <div class="h-2 w-full rounded-full bg-border">
+                <div
+                  class:list={[
+                    'h-2 rounded-full bg-feedback-money',
+                    barWidthClass(row.profitCents, largestProfitCents),
+                  ]}
+                />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="flex items-center justify-between gap-4 border-t border-border pt-3 font-bold">
+        <span>{mockup.monthTotalLabel}</span>
+        <span class="text-feedback-money-text tabular-nums">
+          {formatSignedReais(monthProfitCents, formatWholeReais)}
+        </span>
+      </p>
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-feedback-loss-bg p-3 text-label">
+        <span class="font-bold text-feedback-loss-text">
+          {mockup.lossExample.label}
+          <span class="tabular-nums">
+            {formatSignedReais(mockup.lossExample.profitCents, formatReaisWithCents)}
+          </span>
+        </span>
+        <StatusBadge tone="loss" icon="alert">{mockup.lossBadge}</StatusBadge>
+      </div>
+    </MockupFigure>
+  </div>
+</SiteSection>

@@ -18,6 +18,19 @@
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+    /* 320px sem rolagem horizontal (UI-SPEC, overflow): palavra longa quebra em vez de vazar. */
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  /* FAQ: o summary usa a seta própria (SiteIcon); esconde o marcador nativo também no Safari. */
+  summary::-webkit-details-marker {
+    display: none;
   }
 
   /* Foco sempre visível (UI-SPEC, Layout): torrado-link no claro; o rodapé escuro troca a cor. */

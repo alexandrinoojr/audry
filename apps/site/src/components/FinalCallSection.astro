@@ -1,0 +1,20 @@
+---
+// Chamada final (UI-SPEC A, seção 12): fundo cafe-com-leite e o botão primary para o /entrar.
+import { siteContent } from '../content/site.ts';
+import ButtonLink from './ButtonLink.astro';
+import SiteSection from './SiteSection.astro';
+
+interface Props {
+  appUrl: string;
+}
+
+const { appUrl } = Astro.props;
+const { title, ctaLabel, support } = siteContent.finalCall;
+---
+
+<SiteSection id="comecar" title={title} tone="soft">
+  <div class="flex flex-col items-start gap-4">
+    <ButtonLink href={`${appUrl}/entrar`} variant="primary">{ctaLabel}</ButtonLink>
+    <p class="text-label text-text-muted">{support}</p>
+  </div>
+</SiteSection>

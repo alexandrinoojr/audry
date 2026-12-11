@@ -1,20 +1,40 @@
 ---
 import { parseSiteBuildEnv } from '../build-env.ts';
+import FaqSection from '../components/FaqSection.astro';
+import FinalCallSection from '../components/FinalCallSection.astro';
+import FindingsSection from '../components/FindingsSection.astro';
+import GuaranteeSection from '../components/GuaranteeSection.astro';
 import HeroSection from '../components/HeroSection.astro';
+import HowItWorksSection from '../components/HowItWorksSection.astro';
+import MobileAppSection from '../components/MobileAppSection.astro';
+import PainSection from '../components/PainSection.astro';
 import PlansSection from '../components/PlansSection.astro';
+import ProfitSection from '../components/ProfitSection.astro';
+import RecoverySection from '../components/RecoverySection.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { siteContent } from '../content/site.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Landing de vendas (SITE-01): seções na ordem do UI-SPEC. URLs do app e do site vêm do
-// ambiente de build (PUBLIC_SITE_ENV/PUBLIC_SITE_URL/PUBLIC_APP_URL), lidas uma vez aqui.
+// Landing de vendas (SITE-01): as 13 seções na ordem do UI-SPEC (cabeçalho, hero, dor, como
+// funciona, achados, recuperação, lucro, app, planos, garantia, FAQ, chamada final, rodapé).
+// Fundos alternam leite e cafe-com-leite. URLs do app e do site vêm do ambiente de build
+// (PUBLIC_SITE_ENV/PUBLIC_SITE_URL/PUBLIC_APP_URL), lidas uma vez aqui.
 const { appUrl, siteUrl } = parseSiteBuildEnv(process.env);
 ---
 
 <BaseLayout title={siteContent.seo.title} description={siteContent.seo.description} siteUrl={siteUrl}>
   <SiteHeader slot="header" appUrl={appUrl} />
   <HeroSection appUrl={appUrl} />
+  <PainSection />
+  <HowItWorksSection />
+  <FindingsSection />
+  <RecoverySection />
+  <ProfitSection />
+  <MobileAppSection />
   <PlansSection appUrl={appUrl} />
+  <GuaranteeSection />
+  <FaqSection />
+  <FinalCallSection appUrl={appUrl} />
   <SiteFooter slot="footer" appUrl={appUrl} />
 </BaseLayout>

@@ -1,0 +1,32 @@
+---
+// Ícone SVG inline da landing (decorativo: aria-hidden; o texto ao lado dá o sentido).
+// Traço 2px em currentColor, tamanhos 16/20/24 por atributo width/height, sem classe de
+// tamanho fora da escala. Traços do Lucide (ISC): origem e licença em lib/site-icons.ts.
+import { SITE_ICON_PATHS, type SiteIconName } from '../lib/site-icons.ts';
+
+interface Props {
+  name: SiteIconName;
+  size?: 16 | 20 | 24;
+  class?: string;
+}
+
+const { name, size = 24, class: extraClass } = Astro.props;
+const paths = SITE_ICON_PATHS[name];
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  class:list={['shrink-0', extraClass]}
+>
+  {paths.map((d) => <path d={d} />)}
+</svg>

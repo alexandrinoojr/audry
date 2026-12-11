@@ -9,6 +9,8 @@
  * siteContent.plans.find((plan) => plan.recommended)?.name; // 'Essencial'
  */
 
+import type { SiteIconName } from '../lib/site-icons.ts';
+
 export type ButtonVariant = 'primary' | 'secondary';
 
 export interface PlanCard {
@@ -32,6 +34,62 @@ export interface NavLink {
   readonly href: `#${string}`;
 }
 
+export interface IconCard {
+  readonly icon: SiteIconName;
+  readonly title: string;
+  readonly body: string;
+}
+
+export interface NumberedStep {
+  readonly title: string;
+  readonly body: string;
+}
+
+/** Linha de achado do exemplo fictício; valor em centavos inteiros. */
+export interface ExampleFinding {
+  readonly label: string;
+  readonly amountCents: number;
+}
+
+/** Lucro de um canal no exemplo fictício; valor em centavos inteiros (positivo = lucro). */
+export interface ExampleChannelProfit {
+  readonly channel: string;
+  readonly profitCents: number;
+}
+
+/** Texto que o leitor de tela ouve no lugar do desenho (o desenho fica aria-hidden). */
+export interface ExampleMockup {
+  readonly screenReaderSummary: string;
+}
+
+export interface FindingsMockup extends ExampleMockup {
+  readonly totalLabel: string;
+  readonly periodLabel: string;
+  readonly items: readonly ExampleFinding[];
+}
+
+export interface RecoveryMockup extends ExampleMockup {
+  readonly finding: ExampleFinding;
+  readonly statusLabel: string;
+  readonly scoreLabel: string;
+}
+
+export interface ProfitMockup extends ExampleMockup {
+  readonly channels: readonly ExampleChannelProfit[];
+  readonly monthTotalLabel: string;
+  readonly lossExample: { readonly label: string; readonly profitCents: number };
+  readonly lossBadge: string;
+}
+
+export interface HomeScreenMockup extends ExampleMockup {
+  readonly screenTitle: string;
+  readonly foundLabel: string;
+  readonly foundCents: number;
+  readonly profitLabel: string;
+  readonly profitCents: number;
+  readonly tabs: readonly string[];
+}
+
 export interface SiteContent {
   readonly seo: { readonly title: string; readonly description: string };
   readonly skipLinkLabel: string;
@@ -42,6 +100,31 @@ export interface SiteContent {
     readonly ctaLabel: string;
     readonly support: string;
   };
+  /** Dados fictícios de todos os exemplos desenhados (UI-SPEC A, Animações). */
+  readonly example: { readonly storeName: string; readonly caption: string };
+  readonly pain: { readonly title: string; readonly cards: readonly IconCard[] };
+  readonly howItWorks: { readonly title: string; readonly steps: readonly NumberedStep[] };
+  readonly findings: {
+    readonly title: string;
+    readonly body: string;
+    readonly mockup: FindingsMockup;
+  };
+  readonly recovery: {
+    readonly title: string;
+    readonly points: readonly string[];
+    readonly mockup: RecoveryMockup;
+  };
+  readonly profit: {
+    readonly title: string;
+    readonly body: string;
+    readonly mockup: ProfitMockup;
+  };
+  readonly mobileApp: {
+    readonly title: string;
+    readonly body: string;
+    readonly points: readonly string[];
+    readonly mockup: HomeScreenMockup;
+  };
   readonly plansSection: {
     readonly title: string;
     readonly trialBanner: string;
@@ -51,6 +134,11 @@ export interface SiteContent {
   readonly plans: readonly PlanCard[];
   readonly guarantee: { readonly title: string; readonly body: string };
   readonly faq: { readonly title: string; readonly items: readonly FaqItem[] };
+  readonly finalCall: {
+    readonly title: string;
+    readonly ctaLabel: string;
+    readonly support: string;
+  };
   readonly footer: {
     readonly signInLabel: string;
     readonly trademarkNotice: string;
@@ -81,6 +169,114 @@ export const siteContent = {
       'A Audry confere cada repasse, acha o que foi cobrado a mais e mostra como pedir de volta. E ainda mostra quanto sobra de verdade em cada prato.',
     ctaLabel: TRY_FREE_LABEL,
     support: '15 dias grátis, sem cartão. A Audry nunca pede a senha do seu Portal do iFood.',
+  },
+  example: {
+    storeName: 'Hamburgueria do Bairro',
+    caption: 'Exemplo com dados fictícios',
+  },
+  pain: {
+    title: 'Vendeu bastante e o dinheiro não bate?',
+    cards: [
+      {
+        icon: 'arrow-down',
+        title: 'O repasse veio menor do que deveria.',
+        body: 'Comissão, taxa e ajuste saem de cada pedido. Conferir tudo isso na mão, pedido por pedido, não dá.',
+      },
+      {
+        icon: 'alert',
+        title: 'Desconto que você nem ativou saiu do seu bolso.',
+        body: 'Cupom e promoção que você não criou também podem sair do seu repasse, sem nenhum aviso.',
+      },
+      {
+        icon: 'search',
+        title: 'Você não sabe se o prato dá lucro.',
+        body: 'Depois de comissão, taxa, embalagem e ingrediente, pode sobrar pouco. Ou nada.',
+      },
+    ],
+  },
+  howItWorks: {
+    title: 'Como a Audry funciona',
+    steps: [
+      {
+        title: 'Envie o relatório do iFood',
+        body: 'Baixe o relatório no Portal do Parceiro e envie para a Audry. Sem senha e sem planilha.',
+      },
+      {
+        title: 'A Audry confere cada pedido',
+        body: 'Ela compara o que deveria cair na sua conta com o que caiu de verdade.',
+      },
+      {
+        title: 'Você vê o dinheiro e pede de volta',
+        body: 'Cada cobrança a mais vem explicada, com a mensagem pronta para pedir o dinheiro de volta.',
+      },
+    ],
+  },
+  findings: {
+    title: 'Cada cobrança a mais, explicada em uma frase.',
+    body: 'Nada de código ou tabela. A Audry diz o que aconteceu e quanto foi, em português simples, com os pedidos como prova.',
+    mockup: {
+      totalLabel: 'A Audry achou',
+      periodLabel: 'Neste mês',
+      // Soma = R$ 1.558 (UI-SPEC A1); o teste de conteúdo confere a soma.
+      items: [
+        { label: 'Repasse veio menor', amountCents: 48700 },
+        { label: 'Cobraram mais que o seu plano', amountCents: 61200 },
+        { label: 'Desconto que você pagou sem saber', amountCents: 45900 },
+      ],
+      screenReaderSummary:
+        'Exemplo: a Audry achou R$ 1.558 que o iFood ficou devendo à Hamburgueria do Bairro no mês: repasse menor de R$ 487, comissão acima do plano de R$ 612 e desconto pago sem saber de R$ 459.',
+    },
+  },
+  recovery: {
+    title: 'Peça de volta em poucos toques.',
+    points: [
+      'Mensagem pronta: é só copiar e colar no chat do Portal do iFood.',
+      'Planilha de provas com os pedidos, as datas e os valores.',
+      'A Audry confere os próximos repasses e mostra quando o dinheiro voltou.',
+    ],
+    mockup: {
+      finding: { label: 'Cobraram mais que o seu plano', amountCents: 61200 },
+      statusLabel: 'Recuperado',
+      scoreLabel: 'Você já recuperou',
+      screenReaderSummary:
+        'Exemplo: a cobrança a mais de R$ 612 da Hamburgueria do Bairro foi pedida de volta e recuperada.',
+    },
+  },
+  profit: {
+    title: 'Quanto sobra de verdade em cada prato e em cada canal.',
+    body: 'Junte iFood, WhatsApp e balcão e veja o que sobra depois de comissão, taxa, ingrediente e embalagem.',
+    mockup: {
+      // Soma = R$ 4.170 (UI-SPEC A3); o teste de conteúdo confere a soma.
+      channels: [
+        { channel: 'iFood', profitCents: 124000 },
+        { channel: 'WhatsApp', profitCents: 205000 },
+        { channel: 'Balcão', profitCents: 88000 },
+      ],
+      monthTotalLabel: 'Lucro do mês',
+      lossExample: { label: 'X-Bacon no iFood', profitCents: -120 },
+      lossBadge: 'Prejuízo',
+      screenReaderSummary:
+        'Exemplo: a Hamburgueria do Bairro lucrou R$ 4.170 no mês somando iFood, WhatsApp e balcão, mas cada X-Bacon vendido no iFood dá prejuízo de R$ 1,20.',
+    },
+  },
+  mobileApp: {
+    title: 'No seu celular, sem loja de aplicativos.',
+    body: 'A Audry abre no navegador do celular. Para ter o ícone na tela inicial, é só instalar pelo próprio navegador.',
+    points: [
+      'Funciona no Android e no iPhone.',
+      'Abre em tela cheia, com o ícone da Audry.',
+      'Não precisa da Play Store nem da App Store.',
+    ],
+    mockup: {
+      screenTitle: 'Início',
+      foundLabel: 'A Audry achou neste mês',
+      foundCents: 155800,
+      profitLabel: 'Lucro do mês',
+      profitCents: 417000,
+      tabs: ['Início', 'Minha loja'],
+      screenReaderSummary:
+        'Exemplo da tela Início da Audry no celular: a Hamburgueria do Bairro vê R$ 1.558 achados e lucro de R$ 4.170 no mês.',
+    },
   },
   plansSection: {
     title: 'Escolha seu plano',
@@ -177,6 +373,11 @@ export const siteContent = {
           'Não. A Audry é independente e confere os números que o próprio iFood manda para você.',
       },
     ],
+  },
+  finalCall: {
+    title: 'Veja quanto o iFood pode estar devendo a você.',
+    ctaLabel: TRY_FREE_LABEL,
+    support: '15 dias grátis, sem cartão.',
   },
   footer: {
     signInLabel: 'Entrar',

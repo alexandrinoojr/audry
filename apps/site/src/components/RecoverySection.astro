@@ -1,0 +1,42 @@
+---
+// Recuperação (UI-SPEC A, seção 6): o que a Audry entrega para pedir de volta e o estado
+// final da animação A2 (achado com selo "Recuperado" e a linha do placar).
+import { siteContent } from '../content/site.ts';
+import { formatWholeReais } from '../lib/format-money.ts';
+import MockupFigure from './MockupFigure.astro';
+import SiteIcon from './SiteIcon.astro';
+import SiteSection from './SiteSection.astro';
+import StatusBadge from './StatusBadge.astro';
+
+const { title, points, mockup } = siteContent.recovery;
+const recoveredAmount = formatWholeReais(mockup.finding.amountCents);
+---
+
+<SiteSection id="recuperacao" title={title} tone="background">
+  <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
+    <ul class="flex flex-col gap-4">
+      {
+        points.map((point) => (
+          <li class="flex gap-3">
+            <SiteIcon name="check" />
+            <span>{point}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <MockupFigure frame="card" screenReaderSummary={mockup.screenReaderSummary}>
+      <div class="flex flex-col gap-3 rounded-lg border border-border p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-label font-bold wrap-anywhere">{mockup.finding.label}</span>
+          <span class="text-label font-bold text-feedback-money-text tabular-nums">
+            {recoveredAmount}
+          </span>
+        </div>
+        <StatusBadge tone="money" icon="check">{mockup.statusLabel}</StatusBadge>
+      </div>
+      <p class="text-body font-bold text-feedback-money-text">
+        {mockup.scoreLabel} <span class="tabular-nums">{recoveredAmount}</span>
+      </p>
+    </MockupFigure>
+  </div>
+</SiteSection>

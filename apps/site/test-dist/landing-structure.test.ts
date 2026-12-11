@@ -14,6 +14,20 @@ function loadBuiltLanding(): Document {
   return new DOMParser().parseFromString(readFileSync(DIST_INDEX, 'utf8'), 'text/html');
 }
 
+// Títulos exatos do UI-SPEC (A, "Seções, em ordem"), da dor (3) à chamada final (12).
+const EXPECTED_SECTION_TITLES = [
+  'Vendeu bastante e o dinheiro não bate?',
+  'Como a Audry funciona',
+  'Cada cobrança a mais, explicada em uma frase.',
+  'Peça de volta em poucos toques.',
+  'Quanto sobra de verdade em cada prato e em cada canal.',
+  'No seu celular, sem loja de aplicativos.',
+  'Escolha seu plano',
+  'Garantia Audry',
+  'Perguntas frequentes',
+  'Veja quanto o iFood pode estar devendo a você.',
+];
+
 // Intl usa espaço não separável depois de "R$"; o teste compara texto com espaço comum.
 function visibleText(node: Element): string {
   return (node.textContent ?? '').replaceAll('\u00a0', ' ').replace(/\s+/g, ' ').trim();
@@ -53,6 +67,42 @@ describe('landing gerada (dist/index.html)', () => {
     expect(page.querySelector('meta[property="og:image"]')?.getAttribute('content')).toMatch(
       /\/og\.png$/,
     );
+  });
+
+  it('tem os títulos de seção (h2) na ordem do UI-SPEC', () => {
+    const titles = [...page.querySelectorAll('main h2')].map(visibleText);
+    expect(titles).toEqual(EXPECTED_SECTION_TITLES);
+  });
+
+  it('a garantia vem logo antes das perguntas frequentes', () => {
+    const sectionIds = [...page.querySelectorAll('main section[id]')].map((section) => section.id);
+    expect(sectionIds.indexOf('garantia') + 1).toBe(sectionIds.indexOf('perguntas'));
+  });
+
+  it('o FAQ tem de 6 a 8 details nativos e começa pela senha do Portal', () => {
+    const faqItems = page.querySelectorAll('#perguntas details');
+    expect(faqItems.length).toBeGreaterThanOrEqual(6);
+    expect(faqItems.length).toBeLessThanOrEqual(8);
+    const firstQuestion = faqItems[0]?.querySelector('summary');
+    expect(firstQuestion && visibleText(firstQuestion)).toBe(
+      'A Audry pede a senha do meu Portal do iFood?',
+    );
+  });
+
+  it('todo exemplo desenhado é fictício, escondido do leitor de tela e com resumo sr-only', () => {
+    const figures = [...page.querySelectorAll('main figure')];
+    expect(figures.length).toBeGreaterThanOrEqual(4);
+    for (const figure of figures) {
+      expect(visibleText(figure.querySelector('figcaption') ?? figure)).toBe(
+        'Exemplo com dados fictícios',
+      );
+      expect(figure.querySelector('[aria-hidden="true"]')).not.toBeNull();
+      expect(figure.querySelector('.sr-only')?.textContent).toMatch(/Hamburgueria do Bairro/);
+    }
+  });
+
+  it('mostra o valor achado do exemplo', () => {
+    expect(visibleText(page.getElementById('achados') ?? page.body)).toContain('R$ 1.558');
   });
 
   it('mostra os preços dos planos vindos de site.ts', () => {

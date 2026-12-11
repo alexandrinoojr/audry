@@ -1,0 +1,27 @@
+---
+// Selo de situação (UI-SPEC: estado nunca só por cor): sempre rótulo + ícone.
+// money = folha (dinheiro recuperado); loss = cereja (prejuízo). Fundo claro + texto escuro.
+import type { SiteIconName } from '../lib/site-icons.ts';
+import SiteIcon from './SiteIcon.astro';
+
+interface Props {
+  tone: 'money' | 'loss';
+  icon: SiteIconName;
+}
+
+const { tone, icon } = Astro.props;
+const toneClasses = {
+  money: 'bg-feedback-money-bg text-feedback-money-text',
+  loss: 'bg-feedback-loss-bg text-feedback-loss-text',
+} as const;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1 self-start rounded-full px-3 py-1 text-label font-bold',
+    toneClasses[tone],
+  ]}
+>
+  <SiteIcon name={icon} size={16} />
+  <slot />
+</span>
