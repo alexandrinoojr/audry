@@ -13,6 +13,15 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
+  // Postgres local do Supabase pelo papel audry_app (sem BYPASSRLS). A senha é a fictícia do
+  // supabase/seed.sql; o Hyperdrive real (dev/produção, sem cache) entra na plan 01-15.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000",
+      "localConnectionString": "postgresql://audry_app:audry_local_dev@127.0.0.1:54322/postgres"
+    }
+  ],
   // Valores públicos e locais. Segredos nunca aqui: .dev.vars (local) ou wrangler secret.
   "vars": {
     "APP_ENV": "local",
