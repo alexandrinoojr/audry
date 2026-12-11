@@ -25,8 +25,12 @@ export function renderApp(initialPath: string, fake = new FakeApiFetch()): Rende
     onSessionLost: (reason) => lostReasons.push(reason),
   });
   // Sem novas tentativas nos testes: o erro aparece na hora (a regra de retry tem teste próprio).
+  // O resto do padrão do app (staleTime) continua: setDefaultOptions troca o objeto inteiro, e
+  // sem o staleTime cada guarda nova que monta o useMe buscaria o /me de novo, o que o app real
+  // não faz (plan 01-11).
   const queryClient = createAppQueryClient();
-  queryClient.setDefaultOptions({ queries: { retry: false } });
+  const appQueryDefaults = queryClient.getDefaultOptions().queries;
+  queryClient.setDefaultOptions({ queries: { ...appQueryDefaults, retry: false } });
   const router = createMemoryRouter(APP_ROUTES, { initialEntries: [initialPath] });
   const view = render(
     <AppProviders apiClient={apiClient} queryClient={queryClient}>

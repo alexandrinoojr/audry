@@ -12,9 +12,11 @@ export interface ChoiceCardProps {
   readonly inputRef?: Ref<HTMLInputElement> | undefined;
 }
 
-// Alvo de 56px: 16px de padding em cima e embaixo + indicador de 24px (UI-SPEC, RadioCardGroup).
+// A partir de sm: alvo de 56px (16px em cima e embaixo + indicador de 24px, UI-SPEC). No celular
+// o indicador fica acima do rótulo: em 2 colunas de 320px, lado a lado, "Hamburgueria" quebrava
+// no meio da palavra (visto no navegador real, plan 01-11).
 const CARD_CLASSES =
-  'flex cursor-pointer items-center gap-3 rounded-md bg-surface px-4 py-4 text-body has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-link';
+  'flex cursor-pointer flex-col items-start gap-2 rounded-md bg-surface px-3 py-3 text-body sm:flex-row sm:items-center sm:py-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-link';
 const CHECKED_CARD = 'border-2 border-brand bg-surface-soft font-bold';
 const UNCHECKED_CARD = 'border border-border';
 const INVALID_CARD = 'border-2 border-error-border';

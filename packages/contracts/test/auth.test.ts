@@ -73,7 +73,12 @@ describe('códigos e mensagem', () => {
 });
 
 describe('MeResponseSchema', () => {
-  const valid = { user: { id: USER_ID, email: 'dono@exemplo.com' }, store: null, csrfToken: 'abc' };
+  const valid = {
+    user: { id: USER_ID, email: 'dono@exemplo.com' },
+    store: null,
+    nextStep: 'store',
+    csrfToken: 'abc',
+  };
 
   it('aceita usuário sem loja', () => {
     expect(MeResponseSchema.safeParse(valid).success).toBe(true);

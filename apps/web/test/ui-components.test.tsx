@@ -40,6 +40,18 @@ describe('Button', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it('isFullWidthOnMobile ocupa a largura toda só abaixo de md', () => {
+    render(
+      <Button type="submit" isFullWidthOnMobile>
+        Continuar
+      </Button>,
+    );
+    const classes = screen.getByRole('button', { name: 'Continuar' }).className.split(' ');
+
+    expect(classes).toContain('w-full');
+    expect(classes).toContain('md:w-auto');
+  });
+
   it('com href renderiza <a>', () => {
     render(<Button href="/api/v1/auth/google/start">Entrar com Google</Button>);
 

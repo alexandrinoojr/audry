@@ -8,6 +8,8 @@ interface ButtonBaseProps {
   readonly variant?: ButtonVariant;
   readonly size?: ButtonSize;
   readonly isFullWidth?: boolean;
+  /** Largura total só abaixo de md (rodapé de ação fixo do celular); a partir de md, largura do rótulo. */
+  readonly isFullWidthOnMobile?: boolean;
 }
 
 export interface ActionButtonProps extends ButtonBaseProps {
@@ -40,8 +42,13 @@ const VARIANT_CLASSES: Readonly<Record<ButtonVariant, string>> = {
 // min-h: o rótulo quebra em até 2 linhas em 320px e a altura cresce; nunca corta (UI-SPEC).
 const SIZE_CLASSES: Readonly<Record<ButtonSize, string>> = { lg: 'min-h-12', md: 'min-h-11' };
 
+function widthClasses(props: ButtonBaseProps): string {
+  if (props.isFullWidth === true) return 'w-full';
+  return props.isFullWidthOnMobile === true ? 'w-full md:w-auto' : '';
+}
+
 function buttonClasses(props: ButtonBaseProps): string {
-  const width = props.isFullWidth === true ? 'w-full' : '';
+  const width = widthClasses(props);
   return [
     BASE_CLASSES,
     VARIANT_CLASSES[props.variant ?? 'primary'],

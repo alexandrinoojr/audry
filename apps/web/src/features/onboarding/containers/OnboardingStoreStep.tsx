@@ -1,11 +1,13 @@
 import { useMemo } from 'react';
 import { Alert } from '../../../components/ui/Alert';
 import { HelpLink } from '../../../components/ui/HelpLink';
+import { ProgressSteps } from '../../../components/ui/ProgressSteps';
 import { type ApiError, NETWORK_ERROR_CODE } from '../../../lib/api-error';
 import { helpArticleUrl } from '../../../lib/help-articles';
 import { messages } from '../../../lib/messages';
 import { useDocumentTitle } from '../../../lib/use-document-title';
 import { useFocusOnMount } from '../../../lib/use-focus-on-mount';
+import { OnboardingHeader } from '../components/OnboardingHeader';
 import { StoreProfileForm } from '../components/StoreProfileForm';
 import { useCreateStore } from '../hooks/use-create-store';
 import {
@@ -15,6 +17,9 @@ import {
 } from '../store-profile-validation';
 
 const NO_ERRORS: StoreProfileErrors = {};
+const { stepNames } = messages.onboarding;
+const STEP_NAMES = [stepNames.store, stepNames.plan, stepNames.promotions] as const;
+const STEP_LABEL = messages.onboarding.progress(1, stepNames.store);
 
 /** Erros de campo do 422 (D-02: a regra real é do Zod da API); outro erro não tem campo. */
 export function serverFieldErrors(error: ApiError | null): StoreProfileErrors {
@@ -42,19 +47,26 @@ export function OnboardingStoreStep() {
   const fieldErrors = useMemo(() => serverFieldErrors(create.error), [create.error]);
   const alertMessage = saveErrorMessage(create.error);
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 py-8">
-      <div className="flex items-start justify-between gap-4">
-        <h1 ref={headingRef} tabIndex={-1} className="min-w-0 text-heading font-bold">
-          {messages.storeStep.title}
-        </h1>
-        <HelpLink topic={messages.storeStep.helpTopic} href={helpArticleUrl('primeiros-passos')} />
-      </div>
-      {alertMessage === null ? null : <Alert tone="error">{alertMessage}</Alert>}
-      <StoreProfileForm
-        isSaving={create.isSaving}
-        serverErrors={fieldErrors}
-        onValidSubmit={create.submit}
-      />
-    </main>
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 pt-8 md:pb-8">
+      <OnboardingHeader />
+      <main className="flex flex-col gap-6">
+        <ProgressSteps stepNames={STEP_NAMES} current={1} label={STEP_LABEL} />
+        <div className="flex items-start justify-between gap-4">
+          <h1 ref={headingRef} tabIndex={-1} className="min-w-0 text-heading font-bold">
+            {messages.storeStep.title}
+          </h1>
+          <HelpLink
+            topic={messages.storeStep.helpTopic}
+            href={helpArticleUrl('primeiros-passos')}
+          />
+        </div>
+        {alertMessage === null ? null : <Alert tone="error">{alertMessage}</Alert>}
+        <StoreProfileForm
+          isSaving={create.isSaving}
+          serverErrors={fieldErrors}
+          onValidSubmit={create.submit}
+        />
+      </main>
+    </div>
   );
 }

@@ -10,6 +10,7 @@ import { createRef, type FormEvent, type RefObject, useEffect, useState } from '
 import { Button } from '../../../components/ui/Button';
 import { CheckboxCardGroup } from '../../../components/ui/CheckboxCardGroup';
 import { Field } from '../../../components/ui/Field';
+import { FormActionBar } from '../../../components/ui/FormActionBar';
 import { Input } from '../../../components/ui/Input';
 import { RadioCardGroup } from '../../../components/ui/RadioCardGroup';
 import { messages } from '../../../lib/messages';
@@ -85,9 +86,16 @@ export function StoreProfileForm(props: StoreProfileFormProps) {
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
       <TextFields form={form} refs={refs} isSaving={props.isSaving} />
       <ChoiceFields form={form} refs={refs} />
-      <Button type="submit" isLoading={props.isSaving} loadingLabel={messages.onboarding.saving}>
-        {messages.storeStep.submit}
-      </Button>
+      <FormActionBar>
+        <Button
+          type="submit"
+          isFullWidthOnMobile
+          isLoading={props.isSaving}
+          loadingLabel={messages.onboarding.saving}
+        >
+          {messages.storeStep.submit}
+        </Button>
+      </FormActionBar>
     </form>
   );
 }

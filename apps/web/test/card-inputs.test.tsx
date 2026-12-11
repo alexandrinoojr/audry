@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import { Badge } from '../src/components/ui/Badge';
 import { CheckboxCardGroup } from '../src/components/ui/CheckboxCardGroup';
+import { FormActionBar } from '../src/components/ui/FormActionBar';
+import { ProgressSteps } from '../src/components/ui/ProgressSteps';
 import { RadioCardGroup } from '../src/components/ui/RadioCardGroup';
 import { Skeleton } from '../src/components/ui/Skeleton';
 
@@ -129,5 +131,32 @@ describe('Badge e Skeleton', () => {
     expect(block?.getAttribute('aria-hidden')).toBe('true');
     expect(block?.className).toContain('motion-safe:animate-pulse');
     expect(block?.className).not.toMatch(/(^|\s)animate-pulse/);
+  });
+});
+
+describe('ProgressSteps e FormActionBar', () => {
+  it('ProgressSteps: <ol> com 3 itens, aria-current só no passo atual e o texto visível', () => {
+    render(
+      <ProgressSteps
+        stepNames={['Sua loja', 'Plano do iFood', 'Promoções']}
+        current={2}
+        label="Passo 2 de 3 · Plano do iFood"
+      />,
+    );
+    const items = within(screen.getByRole('list')).getAllByRole('listitem');
+
+    expect(screen.getByText('Passo 2 de 3 · Plano do iFood')).toBeDefined();
+    expect(items.map((item) => item.getAttribute('aria-current'))).toEqual([null, 'step', null]);
+  });
+
+  it('FormActionBar fica preso embaixo no celular, com área segura, e solto a partir de md', () => {
+    const { container } = render(
+      <FormActionBar>
+        <button type="submit">Continuar</button>
+      </FormActionBar>,
+    );
+    const classes = container.firstElementChild?.className.split(' ') ?? [];
+
+    expect(classes).toEqual(expect.arrayContaining(['sticky', 'bottom-0', 'pb-safe', 'md:static']));
   });
 });
