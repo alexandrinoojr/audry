@@ -17,8 +17,8 @@ Fonte de cada requisito: `docs/funcionalidades/<bloco>.md` (regras e critérios 
 
 ### Site de vendas (SITE) — pedido do dono na discussão da fase 1
 
-- [x] **SITE-01**: O visitante vê uma landing page de vendas completa (dor, como funciona, achados, recuperação, lucro, app no celular, preços, garantia e perguntas frequentes) e um botão "Entrar" no canto superior direito que leva ao login com Google ou link mágico
-- [ ] **SITE-02**: As telas do app aparecem na landing como animações em HTML/CSS de como o sistema funciona (ex.: o valor achado subindo, o saldo positivo aparecendo), com dados fictícios, respeitando `prefers-reduced-motion` e a CSP sem `unsafe-inline`
+- [ ] **SITE-01**: O visitante vê uma landing page de vendas completa (dor, como funciona, achados, recuperação, lucro, app no celular, preços, garantia e perguntas frequentes) e um botão "Entrar" no canto superior direito que leva ao login com Google ou link mágico
+- [x] **SITE-02**: As telas do app aparecem na landing como animações em HTML/CSS de como o sistema funciona (ex.: o valor achado subindo, o saldo positivo aparecendo), com dados fictícios, respeitando `prefers-reduced-motion` e a CSP sem `unsafe-inline`
 - [x] **SITE-03**: A landing mostra os planos (Grátis, Essencial R$ 59, Pro R$ 99) com "15 dias grátis, sem cartão" e a garantia em destaque, com preços e textos lidos de arquivos de conteúdo do site, fáceis de trocar; os textos de venda são aprovados pelo dono antes de publicar
 - [x] **SITE-04**: A landing é um site estático separado (`apps/site`), com SEO básico (título, descrição, Open Graph e sitemap) e nota ≥ 90 no Lighthouse em desempenho e acessibilidade
 - [ ] **SITE-05**: Antes do lançamento, as animações da landing passam a refletir as telas reais do app
@@ -179,8 +179,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONTA-07 | Phase 1 | Pending |
 | CONTA-08 | Phase 1 | Pending |
 | CONTA-12 | Phase 1 | Complete |
-| SITE-01 | Phase 1 | Complete |
-| SITE-02 | Phase 1 | Pending |
+| SITE-01 | Phase 1 | Pending |
+| SITE-02 | Phase 1 | Complete |
 | SITE-03 | Phase 1 | Complete |
 | SITE-04 | Phase 1 | Complete |
 | IMPT-01 | Phase 2 | Pending |

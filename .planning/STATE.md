@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-06-PLAN.md
-last_updated: "2026-12-11T16:02:46.136Z"
+stopped_at: Completed 01-07-PLAN.md
+last_updated: "2026-12-11T16:13:20.272Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: 71648053b232953dbd32b47eccbc11ec548c1283
+state_head: 0ec63c51fc6139cc938e104deb010c781ffe1bc8
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 5
+  completed_plans: 6
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 6 of 16
+Plan: 7 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -61,6 +61,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P03 | 14min | 3 tasks | 38 files |
 | Phase 01 P04 | 35min | 3 tasks | 56 files |
 | Phase 01 P06 | 81min | 3 tasks | 62 files |
+| Phase 01 P07 | 40min | 3 tasks | 27 files |
 
 ## Accumulated Context
 
@@ -87,6 +88,8 @@ Recent decisions affecting current work:
 - [Phase 01]: Guarantee band (soft) gets border-y to separate from the soft plans section
 - [Phase 01]: 01-06: AppDeps.createRequestServices monta os serviços por requisição (pg Client por requisição no Hyperdrive, preguiçoso); toda mutação com sessão usa ...protectedMutation (Origin, JSON, sessão, CSRF HMAC do session_id)
 - [Phase 01]: 01-06: Supabase local já assina ES256 (spike de JWKS); verificador com algorithms ['ES256'] em todo ambiente, sem plano B
+- [Phase 01]: 01-07: Owner approved landing copy (2026-12-11, D-17) and broadened positioning beyond iFood to delivery-operation losses across iFood, WhatsApp and balcao, dish by dish; h1, guarantee (kept aggressive), Mais escolhido badge and og.png unchanged
+- [Phase 01]: 01-07: Meta description ceiling raised 155->160 chars and FAQ 6-8 -> 6-9 items to fit owner-approved verbatim copy (UI-SPEC limits superseded)
 
 ### Pending Todos
 
@@ -114,6 +117,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11T16:02:46.065Z
-Stopped at: Completed 01-06-PLAN.md
+Last session: 2026-12-11T16:13:20.174Z
+Stopped at: Completed 01-07-PLAN.md
 Resume file: None

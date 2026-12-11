@@ -39,7 +39,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. No primeiro login o dono informa nome da loja, cidade, tipo de cardápio e canais, depois o plano do iFood (Básico ou Entrega) com a comissão do contrato e as promoções que ele mesmo ativou, e a rota de onboarding cria perfil, loja e vínculo de membro; ele edita plano e promoções em "Minha loja"; os artigos 2 (plano do iFood) e 3 (promoções) do manual estão publicados.
   5. Como usuário da loja A, qualquer tentativa de ler, alterar ou apagar dados da loja B falha (RLS ativa em 100% das tabelas e rota com ID de outra loja responde 404), provado por teste automatizado que roda na CI.
   6. O visitante abre a landing de vendas (site estático `apps/site`), vê o produto explicado com animações em HTML/CSS das telas (dados fictícios, `prefers-reduced-motion` respeitado), os planos com "15 dias grátis, sem cartão" e a garantia, e toca em "Entrar" no canto superior direito para chegar ao login; Lighthouse ≥ 90 em desempenho e acessibilidade, com os textos aprovados pelo dono.
-**Plans:** 5/16 plans executed
+**Plans:** 6/16 plans executed
 
 Plans:
 **Wave 1**
@@ -54,7 +54,7 @@ Plans:
 
 **Wave 4** *(blocked on Wave 3 completion)*
 - [x] 01-06-PLAN.md — Sessão BFF: código do e-mail, cookies, /me, refresh com rotação, logout, CSRF e Origin
-- [ ] 01-07-PLAN.md — Animações A1–A3, imagem OG, Lighthouse ≥ 90 e aprovação dos textos pelo dono (D-17)
+- [x] 01-07-PLAN.md — Animações A1–A3, imagem OG, Lighthouse ≥ 90 e aprovação dos textos pelo dono (D-17)
 
 **Wave 5** *(blocked on Wave 4 completion)*
 - [ ] 01-05-PLAN.md — `pnpm test` nos pacotes, plano vigente em packages/auditoria e CI do GitHub Actions
@@ -217,7 +217,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundação + Conta e loja | 5/16 | In Progress | - |
+| 1. Fundação + Conta e loja | 6/16 | In Progress | - |
 | 2. Importação do relatório | 0/0 | Not started | - |
 | 3. Achados | 0/0 | Not started | - |
 | 4. Recuperação guiada | 0/0 | Not started | - |
