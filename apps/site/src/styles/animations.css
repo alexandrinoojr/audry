@@ -1,0 +1,36 @@
+/*
+  Animações da landing (UI-SPEC A, "Contrato técnico das animações", SITE-02, D-15).
+  O estado final é o padrão: fora do bloco de movimento abaixo só existe o desenho parado.
+  Todo @keyframes e toda animation ficam dentro de prefers-reduced-motion: no-preference e só
+  tocam sob [data-play] (o hero já vem com data-play no HTML; nas outras seções o site.js marca
+  quando o bloco entra na tela). Toca uma vez, nunca em laço (WCAG 2.2.2), com até 3 s no total
+  (a soma da maior duração com o maior atraso, conferida no test/animations.test.ts).
+  Só opacity, transform e visibility: nada muda de tamanho, então não há salto de layout (CLS).
+*/
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes audry-rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* A1: as três linhas entram depois da contagem do número (1.200 ms), 200 ms uma da outra. */
+  [data-play] .found-lines > li {
+    animation: audry-rise-in 300ms ease-out 1200ms both;
+  }
+
+  [data-play] .found-lines > li:nth-child(2) {
+    animation-delay: 1400ms;
+  }
+
+  [data-play] .found-lines > li:nth-child(3) {
+    animation-delay: 1600ms;
+  }
+}

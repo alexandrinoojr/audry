@@ -1,9 +1,10 @@
 ---
 // Moldura dos exemplos desenhados em HTML/CSS (UI-SPEC A, Animações): o desenho fica
 // aria-hidden, o leitor de tela ouve o resumo sr-only e todos veem a legenda
-// "Exemplo com dados fictícios". frame phone = moldura de celular (2xl, shadow-overlay) com
-// aspect-ratio fixo (sem CLS); card = tela larga plana. As animações entram na plan 01-07.
+// "Exemplo com dados fictícios". frame phone = moldura de celular (PhoneFrame, aspect-ratio
+// fixo, sem CLS); card = tela larga plana.
 import { siteContent } from '../content/site.ts';
+import PhoneFrame from './mockups/PhoneFrame.astro';
 
 interface Props {
   frame: 'phone' | 'card';
@@ -14,19 +15,13 @@ const { frame, screenReaderSummary } = Astro.props;
 const { storeName, caption } = siteContent.example;
 ---
 
-<figure class:list={['flex w-full flex-col gap-3', frame === 'phone' && 'items-center']}>
-  {
-    frame === 'phone' ? (
-      <div
-        aria-hidden="true"
-        class="w-full rounded-2xl bg-surface-inverse p-2 shadow-overlay sm:w-3/5 lg:w-4/5"
-      >
-        <div class="flex aspect-9/16 flex-col gap-4 overflow-hidden rounded-xl bg-background p-4">
-          <p class="text-label font-bold text-text-muted">{storeName}</p>
-          <slot />
-        </div>
-      </div>
-    ) : (
+{
+  frame === 'phone' ? (
+    <PhoneFrame screenReaderSummary={screenReaderSummary}>
+      <slot />
+    </PhoneFrame>
+  ) : (
+    <figure class="flex w-full flex-col gap-3">
       <div
         aria-hidden="true"
         class="flex w-full flex-col gap-4 rounded-xl border border-border bg-surface p-4 md:p-6"
@@ -34,8 +29,8 @@ const { storeName, caption } = siteContent.example;
         <p class="text-label font-bold text-text-muted">{storeName}</p>
         <slot />
       </div>
-    )
-  }
-  <p class="sr-only">{screenReaderSummary}</p>
-  <figcaption class="text-label text-text-muted">{caption}</figcaption>
-</figure>
+      <p class="sr-only">{screenReaderSummary}</p>
+      <figcaption class="text-label text-text-muted">{caption}</figcaption>
+    </figure>
+  )
+}

@@ -1,0 +1,28 @@
+---
+// Moldura de celular desenhada em HTML/CSS (UI-SPEC A, Animações): raio 2xl, sombra de
+// sobreposição e aspect-ratio fixo (9/16), então a tela não salta enquanto a fonte ou a
+// animação carregam. O desenho fica aria-hidden; o leitor de tela ouve o resumo sr-only e
+// todos veem a legenda "Exemplo com dados fictícios".
+import { siteContent } from '../../content/site.ts';
+
+interface Props {
+  screenReaderSummary: string;
+}
+
+const { screenReaderSummary } = Astro.props;
+const { storeName, caption } = siteContent.example;
+---
+
+<figure class="flex w-full flex-col items-center gap-3">
+  <div
+    aria-hidden="true"
+    class="w-full rounded-2xl bg-surface-inverse p-2 shadow-overlay sm:w-3/5 lg:w-4/5"
+  >
+    <div class="flex aspect-9/16 flex-col gap-4 overflow-hidden rounded-xl bg-background p-4">
+      <p class="text-label font-bold text-text-muted">{storeName}</p>
+      <slot />
+    </div>
+  </div>
+  <p class="sr-only">{screenReaderSummary}</p>
+  <figcaption class="text-label text-text-muted">{caption}</figcaption>
+</figure>

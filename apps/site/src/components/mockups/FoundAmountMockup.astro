@@ -1,0 +1,41 @@
+---
+// Animação A1 (UI-SPEC A): "A Audry achou" + o número que sobe até R$ 1.558 + as três linhas
+// de achado. O HTML já traz o estado final (número cheio e linhas visíveis); o site.js conta o
+// número a partir de data-value e o animations.css faz as linhas entrarem, ambos só sob
+// [data-play]. playOnLoad = hero (data-play direto no HTML, toca ao carregar); sem ele, o
+// site.js marca data-play quando o bloco entra na tela (seção Achados).
+import { siteContent } from '../../content/site.ts';
+import { formatWholeReais } from '../../lib/format-money.ts';
+import { sumCents } from '../../lib/money-math.ts';
+
+interface Props {
+  playOnLoad: boolean;
+}
+
+const { playOnLoad } = Astro.props;
+const { totalLabel, periodLabel, items } = siteContent.findings.mockup;
+const totalCents = sumCents(items.map((item) => item.amountCents));
+const totalWholeReais = totalCents / 100;
+---
+
+<div class="flex flex-col gap-4" data-animate data-play={playOnLoad ? '' : undefined}>
+  <div class="flex flex-col gap-1">
+    <p class="text-label">{totalLabel}</p>
+    <p class="text-display font-bold text-feedback-money-text tabular-nums" data-value={totalWholeReais}>
+      {formatWholeReais(totalCents)}
+    </p>
+    <p class="text-label text-text-muted">{periodLabel}</p>
+  </div>
+  <ul class="found-lines flex flex-col divide-y divide-border border-t border-border">
+    {
+      items.map((item) => (
+        <li class="flex items-center justify-between gap-4 py-3 text-label">
+          <span class="min-w-0 wrap-anywhere">{item.label}</span>
+          <span class="shrink-0 font-bold text-feedback-money-text tabular-nums">
+            {formatWholeReais(item.amountCents)}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
