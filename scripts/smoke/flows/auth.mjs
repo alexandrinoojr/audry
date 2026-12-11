@@ -1,5 +1,6 @@
 // Fluxo `auth` do smoke (plan 01-06): login pelo código do e-mail lido no Mailpit local, sessão só
-// em cookies HttpOnly e GET /api/v1/me. Uso: pnpm db:start && pnpm smoke:local --flow auth
+// em cookies HttpOnly, GET /api/v1/me, refresh com rotação e reuso, logout com CSRF, revogação
+// imediata do access antigo e Origin estranho recusado. Uso: pnpm db:start && pnpm smoke:local --flow auth
 import { waitForEmailCode } from '../../lib/mailpit.mjs';
 import { assertSmoke } from '../smoke-context.mjs';
 
@@ -9,6 +10,9 @@ const APP_ORIGIN = 'http://localhost:8787';
 const ACCESS_COOKIE = '__Host-audry-at';
 const REFRESH_COOKIE = '__Secure-audry-rt';
 const REFRESH_PATH = '/api/v1/auth/refresh';
+const LOGOUT_PATH = '/api/v1/auth/logout';
+// Fora da janela de reuso de 10 s do config.toml (refresh_token_reuse_interval).
+const REUSE_WAIT_MS = 11_000;
 
 /** Headers do app nas rotas antes do login. */
 export function webHeaders(extra = {}) {
@@ -84,7 +88,90 @@ export async function readMe(context, email) {
   return body;
 }
 
-export async function run(context) {
+/** POST sem o pote de cookies, com o header Cookie montado à mão (para mandar um token antigo). */
+async function postWithCookie(context, path, cookie, headers) {
+  return fetch(new URL(path, context.baseUrl), {
+    method: 'POST',
+    headers: { ...headers, cookie },
+    redirect: 'manual',
+  });
+}
+
+/** Confere que a resposta apaga os dois cookies de sessão (Max-Age=0). */
+export function assertCookiesCleared(response) {
+  for (const name of [ACCESS_COOKIE, REFRESH_COOKIE]) {
+    const header = findSetCookie(response, name) ?? '';
+    assertSmoke(/max-age=0/i.test(header), `${name} não foi apagado`);
+  }
+}
+
+// (a) Refresh gira os dois cookies; o refresh ANTIGO, depois da janela de reuso, derruba a sessão.
+async function checkRefreshRotation(context) {
+  const oldRefresh = context.cookieJar.get(REFRESH_COOKIE);
+  const oldAccess = context.cookieJar.get(ACCESS_COOKIE);
+  const response = await context.fetchWithCookies(REFRESH_PATH, {
+    method: 'POST',
+    headers: { origin: APP_ORIGIN, 'x-audry-client': 'web' },
+  });
+  assertSmoke(response.status === 204, `refresh = ${response.status}, esperado 204`);
+  assertSessionCookie(findSetCookie(response, REFRESH_COOKIE), REFRESH_COOKIE, REFRESH_PATH);
+  assertSmoke(context.cookieJar.get(REFRESH_COOKIE) !== oldRefresh, 'refresh não girou');
+  assertSmoke(context.cookieJar.get(ACCESS_COOKIE) !== oldAccess, 'access não foi renovado');
+  return oldRefresh;
+}
+
+async function checkRefreshReuse(context, oldRefresh) {
+  await new Promise((resolve) => setTimeout(resolve, REUSE_WAIT_MS));
+  const headers = { origin: APP_ORIGIN, 'x-audry-client': 'web' };
+  const response = await postWithCookie(
+    context,
+    REFRESH_PATH,
+    `${REFRESH_COOKIE}=${oldRefresh}`,
+    headers,
+  );
+  assertSmoke(response.status === 401, `refresh reusado = ${response.status}, esperado 401`);
+  assertCookiesCleared(response);
+}
+
+// (b) Logout é mutação com sessão: sem X-CSRF-Token cai em 403; com o token do /me, 204.
+async function checkLogoutWithoutCsrf(context) {
+  const response = await context.fetchWithCookies(LOGOUT_PATH, {
+    method: 'POST',
+    headers: webHeaders(),
+    body: '{}',
+  });
+  assertSmoke(response.status === 403, `logout sem CSRF = ${response.status}, esperado 403`);
+}
+
+async function checkLogoutWithCsrf(context, csrfToken) {
+  const response = await context.fetchWithCookies(LOGOUT_PATH, {
+    method: 'POST',
+    headers: webHeaders({ 'x-csrf-token': csrfToken }),
+    body: '{}',
+  });
+  assertSmoke(response.status === 204, `logout = ${response.status}, esperado 204`);
+  assertCookiesCleared(response);
+}
+
+// (c) Decisão 4: o JWT antigo ainda não venceu, mas a sessão saiu de auth.sessions no logout.
+async function checkOldAccessRefused(context, oldAccess) {
+  const response = await fetch(new URL('/api/v1/me', context.baseUrl), {
+    headers: { cookie: `${ACCESS_COOKIE}=${oldAccess}` },
+  });
+  assertSmoke(response.status === 401, `access antigo = ${response.status}, esperado 401`);
+}
+
+// (d) Rota antes do login com Origin de outro site.
+async function checkForeignOrigin(context) {
+  const response = await fetch(new URL('/api/v1/auth/email-code', context.baseUrl), {
+    method: 'POST',
+    headers: webHeaders({ origin: 'https://example.com' }),
+    body: JSON.stringify({ email: smokeEmail('origin') }),
+  });
+  assertSmoke(response.status === 403, `Origin de outro site = ${response.status}, esperado 403`);
+}
+
+async function runLoginChecks(context) {
   const email = smokeEmail('login');
   let code = null;
   await context.check('(auth-1) código lido do Mailpit', async () => {
@@ -96,5 +183,48 @@ export async function run(context) {
   );
   await context.check('(auth-3) GET /api/v1/me com usuário, loja nula e csrfToken', () =>
     readMe(context, email),
+  );
+}
+
+// GoTrue (v2.199) sempre aceita o PAI imediato do refresh ativo (devolve o mesmo token ativo);
+// o reuso só é detectado com um token de duas gerações atrás. Por isso o smoke gira duas vezes.
+async function runRefreshChecks(context) {
+  let grandparent = null;
+  await context.check('(auth-4) refresh gira os dois cookies (duas vezes)', async () => {
+    grandparent = await checkRefreshRotation(context);
+    await checkRefreshRotation(context);
+  });
+  await context.check(
+    '(auth-5) refresh reusado (2 gerações, depois de 11 s) = 401 e cookies apagados',
+    () => checkRefreshReuse(context, grandparent ?? 'sem-refresh'),
+  );
+}
+
+async function runLogoutChecks(context) {
+  const email = smokeEmail('logout');
+  context.cookieJar.clear();
+  let me = null;
+  let oldAccess = null;
+  await context.check('(auth-6) entrar de novo para o logout', async () => {
+    await signInWithEmailCode(context, email);
+    me = await readMe(context, email);
+    oldAccess = context.cookieJar.get(ACCESS_COOKIE) ?? null;
+  });
+  await context.check('(auth-7) logout sem CSRF = 403', () => checkLogoutWithoutCsrf(context));
+  await context.check('(auth-8) logout com CSRF = 204 e cookies apagados', () =>
+    checkLogoutWithCsrf(context, me?.csrfToken ?? ''),
+  );
+  await context.check(
+    '(auth-9) access antigo após logout = 401 (sessão revogada no servidor)',
+    () => checkOldAccessRefused(context, oldAccess ?? 'sem-access'),
+  );
+}
+
+export async function run(context) {
+  await runLoginChecks(context);
+  await runRefreshChecks(context);
+  await runLogoutChecks(context);
+  await context.check('(auth-10) Origin de outro site no pedido de código = 403', () =>
+    checkForeignOrigin(context),
   );
 }
