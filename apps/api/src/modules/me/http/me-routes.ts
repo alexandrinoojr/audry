@@ -1,6 +1,6 @@
-import { MeResponseSchema } from '@audry/contracts/me';
+import { type MeResponse, MeResponseSchema } from '@audry/contracts/me';
 import { type Context, Hono } from 'hono';
-import type { AppEnv } from '../../../shared/http/app-env';
+import type { AppEnv, AuthenticatedSession } from '../../../shared/http/app-env';
 import { requireSession } from '../../../shared/http/require-session';
 import { createCsrfToken } from '../../../shared/security/csrf-token';
 
@@ -17,13 +17,24 @@ export function createMeRoutes(): Hono<AppEnv> {
 
 // O corpo passa pelo schema strict do contrato: campo fora da allowlist vira erro, nunca vaza.
 async function handleReadMe(c: Context<AppEnv>): Promise<Response> {
-  const { userId, sessionId, email } = c.var.session;
+  const { userId, sessionId } = c.var.session;
   const snapshot = await c.var.services.meReader.readMe(userId);
   const csrfToken = await createCsrfToken(sessionId, c.var.config.CSRF_SIGNING_KEY);
   const body = MeResponseSchema.parse({
-    user: { id: userId, email },
+    user: buildMeUser(c.var.session),
     store: snapshot.store,
+    nextStep: snapshot.nextStep,
     csrfToken,
   });
   return c.json(body, 200);
+}
+
+// Nome e foto só entram quando existem (o verificador já filtrou o host da foto).
+function buildMeUser(session: AuthenticatedSession): MeResponse['user'] {
+  return {
+    id: session.userId,
+    email: session.email,
+    ...(session.fullName === undefined ? {} : { fullName: session.fullName }),
+    ...(session.avatarUrl === undefined ? {} : { avatarUrl: session.avatarUrl }),
+  };
 }

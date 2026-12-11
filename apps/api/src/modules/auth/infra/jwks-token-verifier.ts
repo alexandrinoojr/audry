@@ -6,6 +6,7 @@ import {
   type TokenVerifier,
   type VerifiedAccessToken,
 } from '../application/token-verifier';
+import { readProfileClaims } from '../domain/profile-claims';
 
 export type JwksTokenVerifierOptions = {
   readonly supabaseUrl: string;
@@ -72,5 +73,6 @@ function toVerifiedAccessToken(payload: JWTPayload): VerifiedAccessToken {
     );
   }
   const { sub, session_id, email } = parsed.data;
-  return { userId: sub, sessionId: session_id, email };
+  // Nome e foto só do JWT verificado (nunca do corpo da requisição), já filtrados.
+  return { userId: sub, sessionId: session_id, email, ...readProfileClaims(payload.user_metadata) };
 }

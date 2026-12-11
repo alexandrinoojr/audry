@@ -1,14 +1,13 @@
+import type { VerifiedAccessToken } from '../../modules/auth/application/token-verifier';
 import type { Config } from '../config';
 import type { RequestServices } from './request-services';
 
 /**
- * Sessão validada por `requireSession` (JWT por JWKS + sessão ativa no banco). O access token fica
- * só em memória, para o logout repassá-lo ao GoTrue; nunca vai para log nem corpo de resposta.
+ * Sessão validada por `requireSession` (JWT por JWKS + sessão ativa no banco): identidade do
+ * token (id, sessão, e-mail e, se houver, nome e foto). O access token fica só em memória, para o
+ * logout repassá-lo ao GoTrue; nunca vai para log nem corpo de resposta.
  */
-export type AuthenticatedSession = {
-  readonly userId: string;
-  readonly sessionId: string;
-  readonly email: string;
+export type AuthenticatedSession = VerifiedAccessToken & {
   readonly accessToken: string;
 };
 

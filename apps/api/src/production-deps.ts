@@ -5,6 +5,7 @@ import { createDbSessionStatus } from './modules/auth/infra/db-session-status';
 import { createGotrueRestGateway } from './modules/auth/infra/gotrue-rest-gateway';
 import { createJwksTokenVerifier } from './modules/auth/infra/jwks-token-verifier';
 import { createDbMeReader } from './modules/me/infra/db-me-reader';
+import { createDbStoreCreator } from './modules/onboarding/infra/db-store-creator';
 import { systemClock } from './shared/clock';
 import { createConfigLoader } from './shared/config';
 import { openRequestDb } from './shared/db/request-db';
@@ -44,6 +45,7 @@ export function createProductionRequestServices({ env, config }: RequestScope): 
     tokenVerifier: getIsolateTokenVerifier(config.SUPABASE_URL),
     sessionStatus: createDbSessionStatus(requestDb.get),
     meReader: createDbMeReader(requestDb.get),
+    storeCreator: createDbStoreCreator(requestDb.get),
     rateLimitStore: createDurableObjectRateLimitStore(env.AUTH_THROTTLE),
     release: requestDb.release,
   };

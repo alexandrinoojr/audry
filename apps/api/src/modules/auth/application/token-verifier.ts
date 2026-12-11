@@ -1,8 +1,15 @@
-/** Identidade extraída de um access token cuja assinatura, emissor, público e validade conferem. */
+/**
+ * Identidade extraída de um access token cuja assinatura, emissor, público e validade conferem.
+ * `fullName` e `avatarUrl` vêm do `user_metadata` do provedor (Google) e só existem quando
+ * passam na regra de `readProfileClaims` (nome até 120 caracteres; foto só de
+ * lh3.googleusercontent.com). O link mágico nunca traz nenhum dos dois.
+ */
 export type VerifiedAccessToken = {
   readonly userId: string;
   readonly sessionId: string;
   readonly email: string;
+  readonly fullName?: string;
+  readonly avatarUrl?: string;
 };
 
 /** `expired`: assinatura boa, mas passou do `exp` (o cliente renova). `invalid`: todo o resto. */

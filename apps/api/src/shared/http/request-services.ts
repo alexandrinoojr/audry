@@ -2,6 +2,7 @@ import type { AuthGateway } from '../../modules/auth/application/auth-gateway';
 import type { SessionStatus } from '../../modules/auth/application/session-status';
 import type { TokenVerifier } from '../../modules/auth/application/token-verifier';
 import type { MeReader } from '../../modules/me/application/me-reader';
+import type { StoreCreator } from '../../modules/onboarding/application/store-creator';
 import type { Config } from '../config';
 import type { RateLimitStore } from '../rate-limit/rate-limit-store';
 
@@ -15,6 +16,8 @@ export type RequestServices = {
   readonly tokenVerifier: TokenVerifier;
   readonly sessionStatus: SessionStatus;
   readonly meReader: MeReader;
+  /** Passo 1 do cadastro: perfil + loja + vínculo numa transação. */
+  readonly storeCreator: StoreCreator;
   /** Contadores dos limites de `/api/v1/auth` (Durable Object `AuthThrottle` em produção). */
   readonly rateLimitStore: RateLimitStore;
   readonly release: () => Promise<void> | null;

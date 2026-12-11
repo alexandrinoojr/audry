@@ -4,6 +4,7 @@ import { createAuthRoutes } from './modules/auth/http/auth-routes';
 import { createOAuthRoutes } from './modules/auth/http/oauth-routes';
 import { createHealthRoutes } from './modules/health/http/health-routes';
 import { createMeRoutes } from './modules/me/http/me-routes';
+import { createOnboardingRoutes } from './modules/onboarding/http/onboarding-routes';
 import type { Clock } from './shared/clock';
 import type { ConfigLoader } from './shared/config';
 import type { AppEnv } from './shared/http/app-env';
@@ -68,6 +69,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   app.route('/api/v1/auth', createAuthRoutes({ logger: deps.logger }));
   app.route('/api/v1/auth', createOAuthRoutes({ logger: deps.logger, clock: deps.clock }));
   app.route('/api/v1', createMeRoutes());
+  app.route('/api/v1', createOnboardingRoutes());
   deps.extraRoutes?.(app);
   app.notFound((c) => c.json(buildErrorBody('NOT_FOUND', readTraceId(c)), 404));
   app.onError(createErrorHandler(deps.logger));

@@ -153,10 +153,28 @@ describe('GET /api/v1/me', () => {
     const api = new TestApi();
     const cookie = api.signIn();
     const store = { id: '33333333-3333-4333-8333-333333333333', name: 'Marmitaria Exemplo' };
-    api.fakes.meReader.setSnapshot(OWNER_IDENTITY.userId, { store });
+    api.fakes.meReader.setSnapshot(OWNER_IDENTITY.userId, { store, nextStep: 'plan' });
     const response = await api.request('/api/v1/me', { headers: { cookie } });
 
-    expect(MeResponseSchema.parse(await response.json()).store).toEqual(store);
+    const body = MeResponseSchema.parse(await response.json());
+    expect(body.store).toEqual(store);
+    expect(body.nextStep).toBe('plan');
+  });
+
+  it('sem loja o próximo passo é store; nome e foto do JWT verificado aparecem no user', async () => {
+    const api = new TestApi();
+    const avatarUrl = 'https://lh3.googleusercontent.com/a/foto-de-teste';
+    const cookie = api.signIn({ ...OWNER_IDENTITY, fullName: 'Ana Dona', avatarUrl });
+    const response = await api.request('/api/v1/me', { headers: { cookie } });
+    const body = MeResponseSchema.parse(await response.json());
+
+    expect(body.nextStep).toBe('store');
+    expect(body.user).toEqual({
+      id: OWNER_IDENTITY.userId,
+      email: OWNER_IDENTITY.email,
+      fullName: 'Ana Dona',
+      avatarUrl,
+    });
   });
 
   it('sem cookie responde 401 UNAUTHENTICATED', async () => {
