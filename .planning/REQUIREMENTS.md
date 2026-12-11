@@ -157,12 +157,84 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
+| FUND-01 | Phase 1 | Pending |
+| FUND-02 | Phase 1 | Pending |
+| FUND-03 | Phase 1 | Pending |
+| FUND-04 | Phase 1 | Pending |
+| FUND-05 | Phase 1 | Pending |
+| CONTA-01 | Phase 1 | Pending |
+| CONTA-02 | Phase 1 | Pending |
+| CONTA-03 | Phase 1 | Pending |
+| CONTA-04 | Phase 1 | Pending |
+| CONTA-05 | Phase 1 | Pending |
+| CONTA-06 | Phase 1 | Pending |
+| CONTA-07 | Phase 1 | Pending |
+| CONTA-08 | Phase 1 | Pending |
+| CONTA-12 | Phase 1 | Pending |
+| IMPT-01 | Phase 2 | Pending |
+| IMPT-02 | Phase 2 | Pending |
+| IMPT-03 | Phase 2 | Pending |
+| IMPT-04 | Phase 2 | Pending |
+| IMPT-05 | Phase 2 | Pending |
+| IMPT-07 | Phase 2 | Pending |
+| IMPT-08 | Phase 2 | Pending |
+| CONTA-09 | Phase 2 | Pending |
+| ACHD-01 | Phase 3 | Pending |
+| ACHD-02 | Phase 3 | Pending |
+| ACHD-03 | Phase 3 | Pending |
+| ACHD-04 | Phase 3 | Pending |
+| ACHD-05 | Phase 3 | Pending |
+| ACHD-06 | Phase 3 | Pending |
+| ACHD-07 | Phase 3 | Pending |
+| ACHD-08 | Phase 3 | Pending |
+| ACHD-09 | Phase 3 | Pending |
+| ACHD-10 | Phase 3 | Pending |
+| ACHD-11 | Phase 3 | Pending |
+| CONTA-10 | Phase 3 | Pending |
+| RECP-01 | Phase 4 | Pending |
+| RECP-02 | Phase 4 | Pending |
+| RECP-03 | Phase 4 | Pending |
+| RECP-04 | Phase 4 | Pending |
+| RECP-05 | Phase 4 | Pending |
+| RECP-06 | Phase 4 | Pending |
+| LUCR-01 | Phase 5 | Pending |
+| LUCR-02 | Phase 5 | Pending |
+| LUCR-03 | Phase 5 | Pending |
+| LUCR-04 | Phase 5 | Pending |
+| LUCR-05 | Phase 5 | Pending |
+| LUCR-06 | Phase 5 | Pending |
+| LUCR-07 | Phase 5 | Pending |
+| LUCR-08 | Phase 5 | Pending |
+| PWA-01 | Phase 6 | Pending |
+| PWA-02 | Phase 6 | Pending |
+| PWA-03 | Phase 6 | Pending |
+| PWA-04 | Phase 6 | Pending |
+| PWA-05 | Phase 6 | Pending |
+| IMPT-06 | Phase 7 | Pending |
+| ASSN-01 | Phase 8 | Pending |
+| ASSN-02 | Phase 8 | Pending |
+| ASSN-03 | Phase 8 | Pending |
+| ASSN-04 | Phase 8 | Pending |
+| ASSN-05 | Phase 8 | Pending |
+| ASSN-06 | Phase 8 | Pending |
+| ASSN-07 | Phase 8 | Pending |
+| AJUD-01 | Phase 9 | Pending |
+| AJUD-02 | Phase 9 | Pending |
+| AJUD-03 | Phase 9 | Pending |
+| AJUD-04 | Phase 9 | Pending |
+| AJUD-05 | Phase 9 | Pending |
+| CONTA-11 | Phase 9 | Pending |
+| AVIS-01 | Phase 10 | Pending |
+| AVIS-02 | Phase 10 | Pending |
+| AVIS-03 | Phase 10 | Pending |
+| AVIS-04 | Phase 10 | Pending |
+| AVIS-05 | Phase 10 | Pending |
 
 **Coverage:**
 - v1 requirements: 72 total
-- Mapped to phases: 0
-- Unmapped: 72 ⚠️
+- Mapped to phases: 72
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-12-11*
-*Last updated: 2026-12-11 after initial definition*
+*Last updated: 2026-12-11 after roadmap creation*
