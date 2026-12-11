@@ -4,7 +4,7 @@ plan: 03
 subsystem: database
 tags: [supabase, postgres, rls, audry_app, migrations, pg, vitest, auth-config, email-templates]
 status: complete
-verification: pending-docker   # pnpm db:start / pnpm test:db não rodaram (Docker Desktop parado)
+verification: passed   # pnpm test:db 31/31 após a correção pós-execução 2509160 (ver o fim do arquivo)
 
 # Dependency graph
 requires:
@@ -204,3 +204,13 @@ N/A nesta plan: não há tela nem fluxo novo para o dono. O texto do e-mail de l
 ---
 *Phase: 01-funda-o-conta-e-loja*
 *Completed: 2026-12-11*
+
+## Post-execution fix (verificação do banco)
+
+Com o Supabase local de pé, `pnpm exec supabase db reset` aplicou as 4 migrations e o primeiro `pnpm test:db` deu 22/29: os 7 testes que passam por `findStoreForMember` (isolamento x3, onboarding x4) falharam com `permission denied for schema auth`.
+
+- **Causa:** a suposição A5 estava errada. O schema `auth` é do `supabase_admin` e o `postgres` só tem `USAGE` nele, sem `GRANT OPTION`; por isso o `GRANT USAGE ON SCHEMA auth TO audry_app` da migration 1 é um no-op (só um `WARNING`). As políticas nunca quebraram: o `CREATE POLICY` grava o OID de `auth.uid()` e, na execução, só se checa `EXECUTE`, que é de `PUBLIC`. Quebrava só o SQL avulso do repositório, que nomeava `auth.uid()` e é resolvido como `audry_app`.
+- **Correção (`2509160`):** `findStoreForMember` filtra por `private.is_store_member(s.id)`, o mesmo predicado, já concedido a `audry_app`. Nenhum privilégio novo, nenhuma função nova, nenhuma migration. Regra: SQL do app nunca nomeia `auth.*`.
+- **Fronteira testada:** o `rls-catalog` ganhou o bloco "fronteira de audry_app com o schema auth" (sem `USAGE` em `auth`, sem privilégio em tabela de `auth`, e `auth.users` / `auth.uid()` em SQL avulso dão 42501).
+- **Resultado:** `pnpm test:db` 31/31 (A12, SQLSTATE 42501/23505/23514 e `[api] enabled = false` confirmados), `pnpm test` 200 passando (1 skip), `pnpm lint` e `@audry/db typecheck` verdes. Revertendo a correção, os 7 testes voltam a falhar.
+- Requisitos CONTA-12, CONTA-06, CONTA-03 e CONTA-02 marcados como completos; bloqueio do STATE, item `unrun-verify` do WINDOWS e item de `deferred-items.md` resolvidos.

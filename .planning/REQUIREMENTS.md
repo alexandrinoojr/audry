@@ -26,17 +26,17 @@ Fonte de cada requisito: `docs/funcionalidades/<bloco>.md` (regras e critérios 
 ### Conta e loja (CONTA) — bloco 01
 
 - [ ] **CONTA-01**: O dono entra com Google (botão principal) e chega ao passo 1 do cadastro em até 2 toques, no Android e no iPhone, inclusive com o PWA instalado
-- [ ] **CONTA-02**: O dono entra por link mágico com e-mail que não é do Google; o link expira em 1 hora, a resposta é genérica e há limite de 5 envios por hora por e-mail e por IP
-- [ ] **CONTA-03**: O mesmo e-mail verificado, entrando pelo Google e pelo link mágico, cai na mesma conta e na mesma loja
+- [x] **CONTA-02**: O dono entra por link mágico com e-mail que não é do Google; o link expira em 1 hora, a resposta é genérica e há limite de 5 envios por hora por e-mail e por IP
+- [x] **CONTA-03**: O mesmo e-mail verificado, entrando pelo Google e pelo link mágico, cai na mesma conta e na mesma loja
 - [ ] **CONTA-04**: A sessão fica só em cookies `__Host-` `HttpOnly; Secure; SameSite=Strict` (access de 15 min, refresh com rotação e reuse detection); o navegador nunca vê tokens e toda mutação exige CSRF e `Origin` na allowlist
 - [ ] **CONTA-05**: O dono sai da conta em qualquer tela; a sessão é invalidada no servidor e o app limpa o cache local
-- [ ] **CONTA-06**: No primeiro login, o dono informa nome da loja, cidade, tipo de cardápio e canais, e a rota de onboarding cria o perfil, a loja e o vínculo de membro (sem trigger no banco)
+- [x] **CONTA-06**: No primeiro login, o dono informa nome da loja, cidade, tipo de cardápio e canais, e a rota de onboarding cria o perfil, a loja e o vínculo de membro (sem trigger no banco)
 - [ ] **CONTA-07**: O dono informa o plano do iFood (Básico ou Entrega) e a comissão do contrato no cadastro e pode editar em "Minha loja"
 - [ ] **CONTA-08**: O dono marca as promoções (campanhas) que ele mesmo ativou, no cadastro e em "Minha loja"
 - [ ] **CONTA-09**: O dono que não sabe o plano envia um print da tela "Meu plano" para a equipe ler
 - [ ] **CONTA-10**: Sem plano informado, a tela mostra "Plano estimado: X%. Está certo?", com X igual à comissão mais frequente nos pedidos importados
 - [ ] **CONTA-11**: O dono exclui a própria conta; os dados da loja são apagados em até 30 dias e o token do iFood, se existir, é revogado
-- [ ] **CONTA-12**: Uma loja nunca vê dados de outra: RLS ativa em 100% das tabelas, rotas com ID de outra loja respondem 404, e um teste automatizado tenta ler, alterar e apagar dados da loja B como usuário da loja A
+- [x] **CONTA-12**: Uma loja nunca vê dados de outra: RLS ativa em 100% das tabelas, rotas com ID de outra loja respondem 404, e um teste automatizado tenta ler, alterar e apagar dados da loja B como usuário da loja A
 
 ### Importação (IMPT) — bloco 02
 
@@ -171,14 +171,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FUND-04 | Phase 1 | Complete |
 | FUND-05 | Phase 1 | Complete |
 | CONTA-01 | Phase 1 | Pending |
-| CONTA-02 | Phase 1 | Pending |
-| CONTA-03 | Phase 1 | Pending |
+| CONTA-02 | Phase 1 | Complete |
+| CONTA-03 | Phase 1 | Complete |
 | CONTA-04 | Phase 1 | Pending |
 | CONTA-05 | Phase 1 | Pending |
-| CONTA-06 | Phase 1 | Pending |
+| CONTA-06 | Phase 1 | Complete |
 | CONTA-07 | Phase 1 | Pending |
 | CONTA-08 | Phase 1 | Pending |
-| CONTA-12 | Phase 1 | Pending |
+| CONTA-12 | Phase 1 | Complete |
 | SITE-01 | Phase 1 | Pending |
 | SITE-02 | Phase 1 | Pending |
 | SITE-03 | Phase 1 | Pending |

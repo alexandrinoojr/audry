@@ -3,11 +3,11 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-03-PLAN.md (integration verification pending Docker)
-last_updated: "2026-12-11T14:49:46.996Z"
+stopped_at: "Completed 01-03-PLAN.md (pnpm test:db green after auth-schema fix)"
+last_updated: "2026-12-11T15:20:53.760Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: 277123374c983af682c3bf498a4c551a00fcf27c
+state_head: 25091602a6b941f761baa56609a0ab997b88cc23
 progress:
   total_phases: 10
   completed_phases: 0
@@ -79,6 +79,7 @@ Recent decisions affecting current work:
 - [Phase 01]: 01-03: Politicas RLS sempre TO audry_app; INSERT em stores sem RETURNING com UUID gerado no app; onboarding serializado por lockProfile FOR UPDATE
 - [Phase 01]: 01-03: [api] auto_expose_new_tables=false alem de [api] enabled=false; [auth.email] enable_signup obsoleto na CLI 3.6 foi removido
 - [Phase 01]: 01-03: Requisitos CONTA-12/06/03/02 so serao marcados completos depois de pnpm test:db verde (Docker parado na execucao)
+- [Phase 01]: 01-03: SQL avulso do app nunca nomeia auth.* (audry_app sem USAGE em auth; o GRANT do postgres na migration 1 e no-op). Politicas podem usar auth.uid(); no repositorio, filtro de membro por private.is_store_member
 
 ### Pending Todos
 
@@ -94,7 +95,6 @@ None yet.
 - [Phase 9]: Os artigos 6 (API do iFood) e 12 (avisos) descrevem recursos que chegam depois; saem como versão "em breve" e o 12 é completado na Fase 10
 - [v2]: A homologação do módulo Financeiro do iFood corre em paralelo e destrava IFAPI-01..04; não bloqueia o v1
 - Plan 01-02 install: pinned pnpm 12.29.0 native exe (@pnpm/exe.win32-x64) is blocked by Windows App Control (os error 4551); corepack absent on Node 26. Owner must allow the binary or approve a pin change before pnpm install.
-- 01-03: pnpm db:start e pnpm test:db nao rodaram (Docker Desktop parado); isolamento A->B (CONTA-12), catalogo de RLS, onboarding e sessao ainda sem prova contra o Postgres
 
 ## Deferred Items
 
@@ -107,5 +107,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-12-11T14:49:46.926Z
-Stopped at: Completed 01-03-PLAN.md (integration verification pending Docker)
+Stopped at: Completed 01-03-PLAN.md (pnpm test:db green after auth-schema fix)
 Resume file: None
