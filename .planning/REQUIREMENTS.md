@@ -13,7 +13,7 @@ Fonte de cada requisito: `docs/funcionalidades/<bloco>.md` (regras e critérios 
 - [ ] **FUND-02**: Todo push e PR para `development` e `main` roda na CI: lint, typecheck, testes, gitleaks e as migrations num Postgres descartável com o teste de isolamento entre lojas
 - [x] **FUND-03**: O gitleaks roda no pre-commit e bloqueia commit com segredo
 - [x] **FUND-04**: A API valida a configuração (`env`) com Zod na primeira requisição e falha fechada se faltar variável
-- [x] **FUND-05**: Toda resposta de `/api/*` sai com os headers de segurança e `Cache-Control: no-store`, e o app no Pages sai com `_headers` e a CSP da skill `seguranca`
+- [x] **FUND-05**: Toda resposta de `/api/*` sai com os headers de segurança e `Cache-Control: no-store`, e o app servido pelo Worker (Workers Static Assets) sai com `_headers` e a CSP da skill `seguranca`
 
 ### Site de vendas (SITE) — pedido do dono na discussão da fase 1
 
@@ -28,7 +28,7 @@ Fonte de cada requisito: `docs/funcionalidades/<bloco>.md` (regras e critérios 
 - [ ] **CONTA-01**: O dono entra com Google (botão principal) e chega ao passo 1 do cadastro em até 2 toques, no Android e no iPhone, inclusive com o PWA instalado
 - [x] **CONTA-02**: O dono entra por link mágico com e-mail que não é do Google; o link expira em 1 hora, a resposta é genérica e há limite de 5 envios por hora por e-mail e por IP
 - [x] **CONTA-03**: O mesmo e-mail verificado, entrando pelo Google e pelo link mágico, cai na mesma conta e na mesma loja
-- [ ] **CONTA-04**: A sessão fica só em cookies `__Host-` `HttpOnly; Secure; SameSite=Strict` (access de 15 min, refresh com rotação e reuse detection); o navegador nunca vê tokens e toda mutação exige CSRF e `Origin` na allowlist
+- [ ] **CONTA-04**: A sessão fica só em cookies `HttpOnly; Secure; SameSite=Strict` (`__Host-` no acesso; `__Secure-` com `Path` restrito no refresh) (access de 15 min, refresh com rotação e reuse detection); o navegador nunca vê tokens e toda mutação exige CSRF e `Origin` na allowlist
 - [ ] **CONTA-05**: O dono sai da conta em qualquer tela; a sessão é invalidada no servidor e o app limpa o cache local
 - [x] **CONTA-06**: No primeiro login, o dono informa nome da loja, cidade, tipo de cardápio e canais, e a rota de onboarding cria o perfil, a loja e o vínculo de membro (sem trigger no banco)
 - [ ] **CONTA-07**: O dono informa o plano do iFood (Básico ou Entrega) e a comissão do contrato no cadastro e pode editar em "Minha loja"

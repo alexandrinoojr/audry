@@ -9,7 +9,7 @@ Postgres no Supabase. Regras que valem para todas as tabelas:
 
 ```
 auth.users (Supabase: Google e link mágico)
-   └─ profiles ─┬─ store_members ─ stores ─┬─ store_ifood_plan, store_campaigns, channel_settings, fixed_costs
+   └─ profiles ─┬─ store_members ─ stores ─┬─ store_ifood_plans, store_campaigns ─ store_campaign_weekdays, channel_settings, fixed_costs
                 │                          ├─ ifood_connections (token cifrado)
                 │                          ├─ imports ─ orders ─ order_ledger_entries
                 │                          ├─ settlements ─ settlement_items
@@ -23,7 +23,8 @@ auth.users (Supabase: Google e link mágico)
 | Tabela | Bloco | Observação |
 |---|---|---|
 | `profiles`, `stores`, `store_members` | 01 | `store_members` já prevê várias lojas e vários usuários |
-| `store_ifood_plan`, `store_campaigns` | 01 | Plano e campanhas informados pelo dono |
+| `store_ifood_plans` | 01 | Plano do iFood e comissão informados pelo dono, com histórico: uma linha por mudança, com `valid_from_date` (D-09). Mudar de plano cria uma linha nova e não apaga a anterior |
+| `store_campaigns`, `store_campaign_weekdays` | 01 | Promoções que o dono ativou (tipo, valor em `_amount_cents` ou `_rate`, início e fim opcionais) e os dias da semana em que cada uma vale, uma linha por dia (D-04) |
 | `ifood_connections` | 02 | `merchant_id`, token cifrado, `expires_at` e status |
 | `imports` | 02 | Origem (upload, e-mail ou API), arquivo no Storage, status e contagens |
 | `orders`, `order_ledger_entries` | 02 | A chave única dos lançamentos é (store_id, order_id, entry_type, reference_date) |
