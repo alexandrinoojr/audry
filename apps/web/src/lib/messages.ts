@@ -23,7 +23,7 @@ export const messages = {
     codeLabel: 'Código de 6 dígitos',
     codeHint: 'Está no mesmo e-mail, abaixo do botão.',
     submitCode: 'Entrar com o código',
-    submittingCode: 'Entrando…',
+    signingIn: 'Entrando…',
     useOtherEmail: 'Usar outro e-mail',
     resend: 'Reenviar link',
     resendIn: (seconds: number): string => `Reenviar em ${seconds}s`,

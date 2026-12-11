@@ -1,4 +1,5 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
+import { ConfirmMagicLinkPage } from '../features/auth/containers/ConfirmMagicLinkPage';
 import { LoginPage } from '../features/auth/containers/LoginPage';
 import { RequireSession } from '../features/session/containers/RequireSession';
 
@@ -12,12 +13,13 @@ function SignedInPlaceholder() {
 }
 
 /**
- * Rotas do app (UI-SPEC, "Rotas e guardas"). `/entrar` é pública; o resto fica sob
+ * Rotas do app (UI-SPEC, "Rotas e guardas"). `/entrar` e `/entrar/confirmar` são públicas; o resto fica sob
  * `RequireSession`, que só cuida da UX: a autorização é sempre do back-end.
  * Exemplo nos testes: createMemoryRouter(APP_ROUTES, { initialEntries: ['/entrar'] })
  */
 export const APP_ROUTES: RouteObject[] = [
   { path: '/entrar', element: <LoginPage /> },
+  { path: '/entrar/confirmar', element: <ConfirmMagicLinkPage /> },
   {
     path: '/',
     element: <RequireSession />,

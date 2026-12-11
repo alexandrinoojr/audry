@@ -85,7 +85,7 @@ function CodeForm(props: CodePanelProps) {
         type="submit"
         isFullWidth
         isLoading={props.isVerifying}
-        loadingLabel={messages.login.submittingCode}
+        loadingLabel={messages.login.signingIn}
       >
         {messages.login.submitCode}
       </Button>
