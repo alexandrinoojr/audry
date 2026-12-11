@@ -1,0 +1,35 @@
+/*
+  Estilo do app: Tailwind restrito aos tokens do tema café (tokens.css importa o pacote
+  @audry/brand-tokens, fonte única). Sem style= e sem classe com valor arbitrário (CSP sem
+  'unsafe-inline', skill frontend e o test/ui-guard.test.ts). Sai como CSS externo no build.
+*/
+@import "tailwindcss";
+@import "./tokens.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    /* 320px sem rolagem horizontal (UI-SPEC, overflow): palavra longa quebra em vez de vazar. */
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2 {
+    overflow-wrap: anywhere;
+  }
+
+  /* Foco sempre visível (UI-SPEC, Layout): 2px torrado-link com offset de 2px. */
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+}

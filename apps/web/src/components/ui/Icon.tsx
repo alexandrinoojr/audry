@@ -1,0 +1,59 @@
+// Traços copiados do Lucide (https://lucide.dev, licença ISC, ver THIRD-PARTY-LICENSES.md),
+// reescritos como `path` para caber em um mapa só. Sem dependência nova (UI-SPEC, Design System).
+const ICON_PATHS = {
+  info: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0', 'M12 16v-4', 'M12 8h.01'],
+  'circle-check': ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0', 'm9 12 2 2 4-4'],
+  'circle-alert': ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0', 'M12 8v4', 'M12 16h.01'],
+  'triangle-alert': [
+    'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3',
+    'M12 9v4',
+    'M12 17h.01',
+  ],
+  mail: [
+    'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2',
+    'm22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7',
+  ],
+  'log-out': ['M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4', 'm16 17 5-5-5-5', 'M21 12H9'],
+  'circle-help': [
+    'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+    'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3',
+    'M12 17h.01',
+  ],
+} as const satisfies Record<string, readonly string[]>;
+
+export type IconName = keyof typeof ICON_PATHS;
+export type IconSize = 16 | 20 | 24;
+
+export interface IconProps {
+  readonly name: IconName;
+  readonly size?: IconSize;
+  /** Texto para leitor de tela quando o ícone informa algo sozinho; sem ele, é decorativo. */
+  readonly label?: string;
+}
+
+/**
+ * Ícone SVG inline (traço 2px, `currentColor`). Decorativo por padrão (`aria-hidden`).
+ * Exemplo: <Icon name="circle-alert" size={20} />
+ */
+export function Icon({ name, size = 20, label }: IconProps) {
+  const accessibility = label === undefined ? { 'aria-hidden': true } : { role: 'img' };
+  return (
+    <svg
+      {...accessibility}
+      aria-label={label}
+      className="shrink-0"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {ICON_PATHS[name].map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  );
+}
