@@ -10,6 +10,7 @@
     "types": "wrangler types"
   },
   "dependencies": {
+    "@audry/auditoria": "workspace:*",
     "@audry/contracts": "workspace:*",
     "@audry/db": "workspace:*",
     "hono": "5.0.1",

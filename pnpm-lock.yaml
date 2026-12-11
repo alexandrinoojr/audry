@@ -208,6 +208,9 @@ importers:
 
   apps/api:
     dependencies:
+      '@audry/auditoria':
+        specifier: workspace:*
+        version: link:../../packages/auditoria
       '@audry/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -3707,10 +3710,10 @@ packages:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
 ignoredOptionalDependencies:
+  - '@rolldown/binding-wasm32-wasi'
   - '@bruits/satteri-wasm32-wasi'
   - '@img/sharp-wasm32'
   - '@img/sharp-webcontainers-wasm32'
-  - '@rolldown/binding-wasm32-wasi'
   - '@tailwindcss/oxide-wasm32-wasi'
 
 snapshots:

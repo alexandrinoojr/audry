@@ -72,7 +72,8 @@ describe('MeResponseSchema', () => {
   });
 
   it('exige nextStep da lista fechada', () => {
-    expect(MeResponseSchema.safeParse({ ...base, nextStep: 'promotions' }).success).toBe(false);
+    expect(MeResponseSchema.safeParse({ ...base, nextStep: 'promotions' }).success).toBe(true);
+    expect(MeResponseSchema.safeParse({ ...base, nextStep: 'checkout' }).success).toBe(false);
   });
 });
 
@@ -85,9 +86,25 @@ describe('StoreSummarySchema', () => {
       menuType: 'acai',
       channels: { ifood: false, whatsapp: true, counter: false },
       onboardingCompletedAt: '2026-12-11T15:00:00.000Z',
+      ifoodPlan: { planType: 'delivery', commissionRate: '0.2300', validFromDate: '2026-12-11' },
     };
 
     expect(StoreSummarySchema.safeParse(summary).success).toBe(true);
     expect(StoreSummarySchema.safeParse({ ...summary, ownerEmail: 'x@y.z' }).success).toBe(false);
+  });
+
+  it('aceita plano a confirmar (null) e exige o campo ifoodPlan', () => {
+    const { ifoodPlan: _plan, ...withoutPlan } = {
+      id: '33333333-3333-4333-8333-333333333333',
+      name: 'Loja',
+      city: 'Campinas',
+      menuType: 'acai',
+      channels: { ifood: true, whatsapp: false, counter: false },
+      onboardingCompletedAt: null,
+      ifoodPlan: null,
+    };
+
+    expect(StoreSummarySchema.safeParse({ ...withoutPlan, ifoodPlan: null }).success).toBe(true);
+    expect(StoreSummarySchema.safeParse(withoutPlan).success).toBe(false);
   });
 });

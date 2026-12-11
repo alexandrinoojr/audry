@@ -2,15 +2,30 @@ import { describe, expect, it } from 'vitest';
 import { nextOnboardingStep } from '../src/modules/me/application/next-onboarding-step';
 
 describe('nextOnboardingStep', () => {
-  it('sem loja → store (/cadastro/1)', () => {
-    expect(nextOnboardingStep({ hasStore: false, onboardingCompleted: false })).toBe('store');
+  it('sem loja → store', () => {
+    expect(
+      nextOnboardingStep({ hasStore: false, hasPlan: false, onboardingCompleted: false }),
+    ).toBe('store');
   });
 
-  it('com loja e cadastro em aberto → plan (/cadastro/2)', () => {
-    expect(nextOnboardingStep({ hasStore: true, onboardingCompleted: false })).toBe('plan');
+  it('loja sem plano e cadastro em aberto → plan', () => {
+    expect(nextOnboardingStep({ hasStore: true, hasPlan: false, onboardingCompleted: false })).toBe(
+      'plan',
+    );
   });
 
-  it('cadastro concluído → home (/)', () => {
-    expect(nextOnboardingStep({ hasStore: true, onboardingCompleted: true })).toBe('home');
+  it('loja com plano e cadastro em aberto → promotions', () => {
+    expect(nextOnboardingStep({ hasStore: true, hasPlan: true, onboardingCompleted: false })).toBe(
+      'promotions',
+    );
+  });
+
+  it('cadastro concluído → home, com ou sem plano', () => {
+    expect(nextOnboardingStep({ hasStore: true, hasPlan: true, onboardingCompleted: true })).toBe(
+      'home',
+    );
+    expect(nextOnboardingStep({ hasStore: true, hasPlan: false, onboardingCompleted: true })).toBe(
+      'home',
+    );
   });
 });

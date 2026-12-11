@@ -1,24 +1,46 @@
+import { selectEffectiveIfoodPlan } from '@audry/auditoria/effective-ifood-plan';
+import type { IfoodPlanView } from '@audry/contracts/ifood-plan';
 import type { StoreSummary } from '@audry/contracts/store';
 import type { DbClient } from '@audry/db/db-client';
+import { type IfoodPlanRecord, listIfoodPlans } from '@audry/db/ifood-plans-repository';
 import { readStoreSummary, type StoreRecord } from '@audry/db/stores-repository';
 import { withUserTx } from '@audry/db/with-user-tx';
+import type { Clock } from '../../../shared/clock';
+import { todayInSaoPaulo } from '../../../shared/time/sao-paulo-date';
 import type { StoreReader } from '../application/store-reader';
 
 /**
- * StoreReader pelo Postgres: `readStoreSummary` dentro de `withUserTx` (filtro de membro + RLS).
- * Exemplo: createDbStoreReader(requestDb.get).readSummary(userId, storeId)
+ * StoreReader pelo Postgres: `readStoreSummary` e o histórico do plano dentro de `withUserTx`
+ * (filtro de membro + RLS). O plano vigente é o de hoje em São Paulo, escolhido por
+ * `selectEffectiveIfoodPlan` (packages/auditoria), nunca por view com regra.
+ * Exemplo: createDbStoreReader(requestDb.get, systemClock).readSummary(userId, storeId)
  */
-export function createDbStoreReader(getDb: () => Promise<DbClient>): StoreReader {
+export function createDbStoreReader(getDb: () => Promise<DbClient>, clock: Clock): StoreReader {
   return {
     async readSummary(userId, storeId) {
       const db = await getDb();
-      const store = await withUserTx(db, userId, (tx) => readStoreSummary(tx, storeId));
-      return store === null ? null : toStoreSummary(store);
+      return withUserTx(db, userId, (tx) => readSummaryInTx(tx, storeId, todayInSaoPaulo(clock)));
     },
   };
 }
 
-function toStoreSummary(store: StoreRecord): StoreSummary {
+async function readSummaryInTx(
+  tx: DbClient,
+  storeId: string,
+  today: string,
+): Promise<StoreSummary | null> {
+  const store = await readStoreSummary(tx, storeId);
+  if (store === null) return null;
+  const plans = await listIfoodPlans(tx, storeId);
+  return toStoreSummary(store, effectivePlan(plans, today));
+}
+
+function effectivePlan(plans: readonly IfoodPlanRecord[], today: string): IfoodPlanView | null {
+  const effective = selectEffectiveIfoodPlan(plans, today);
+  return effective === null ? null : { ...effective };
+}
+
+function toStoreSummary(store: StoreRecord, ifoodPlan: IfoodPlanView | null): StoreSummary {
   return {
     id: store.id,
     name: store.name,
@@ -26,5 +48,6 @@ function toStoreSummary(store: StoreRecord): StoreSummary {
     menuType: store.menuType,
     channels: { ...store.channels },
     onboardingCompletedAt: store.onboardingCompletedAt?.toISOString() ?? null,
+    ifoodPlan,
   };
 }

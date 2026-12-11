@@ -1,11 +1,9 @@
 import { StoreSummarySchema } from '@audry/contracts/store';
 import { type Context, Hono } from 'hono';
-import { z } from 'zod';
-import { NotFoundError } from '../../../shared/errors';
 import type { AppEnv } from '../../../shared/http/app-env';
 import { requireSession } from '../../../shared/http/require-session';
-
-const StoreIdSchema = z.uuid();
+import { storeNotFound } from '../application/store-not-found';
+import { readStoreIdParam } from './store-id-param';
 
 /**
  * `GET /api/v1/stores/:storeId`: resumo da loja do usuário da sessão. Id fora do formato, loja
@@ -20,15 +18,8 @@ export function createStoreRoutes(): Hono<AppEnv> {
 }
 
 async function handleReadStore(c: Context<AppEnv>): Promise<Response> {
-  const storeId = c.req.param('storeId') ?? '';
-  if (!StoreIdSchema.safeParse(storeId).success) throw storeNotFound(storeId);
+  const storeId = readStoreIdParam(c);
   const store = await c.var.services.storeReader.readSummary(c.var.session.userId, storeId);
   if (store === null) throw storeNotFound(storeId);
   return c.json(StoreSummarySchema.parse(store), 200);
-}
-
-function storeNotFound(storeId: string): NotFoundError {
-  return new NotFoundError(
-    `store "${storeId}" not visible to this session; expected a member store UUID`,
-  );
 }

@@ -9,6 +9,7 @@ const OWN_STORE: StoreSummary = {
   menuType: 'burger',
   channels: { ifood: true, whatsapp: true, counter: false },
   onboardingCompletedAt: null,
+  ifoodPlan: null,
 };
 const OTHER_OWNER_ID = '66666666-6666-4666-8666-666666666666';
 const OTHER_STORE: StoreSummary = { ...OWN_STORE, id: '77777777-7777-4777-8777-777777777777' };

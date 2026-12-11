@@ -5,6 +5,8 @@ import { createOAuthRoutes } from './modules/auth/http/oauth-routes';
 import { createHealthRoutes } from './modules/health/http/health-routes';
 import { createMeRoutes } from './modules/me/http/me-routes';
 import { createOnboardingRoutes } from './modules/onboarding/http/onboarding-routes';
+import { createIfoodPlanRoutes } from './modules/stores/http/ifood-plan-routes';
+import { createReferenceRoutes } from './modules/stores/http/reference-routes';
 import { createStoreRoutes } from './modules/stores/http/store-routes';
 import type { Clock } from './shared/clock';
 import type { ConfigLoader } from './shared/config';
@@ -19,7 +21,7 @@ import type { Logger } from './shared/logger';
 export type AppDeps = {
   readonly configLoader: ConfigLoader;
   readonly logger: Logger;
-  /** Hora atual (vencimento do cookie de fluxo do OAuth). Testes: FakeClock. */
+  /** Hora atual (cookie de fluxo do OAuth, "hoje" do plano do iFood). Testes: FakeClock. */
   readonly clock: Clock;
   /** Monta os serviços de cada requisição (gateway, verificador, banco). Testes: buildTestDeps. */
   readonly createRequestServices: RequestServicesFactory;
@@ -72,6 +74,8 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   app.route('/api/v1', createMeRoutes());
   app.route('/api/v1', createOnboardingRoutes());
   app.route('/api/v1', createStoreRoutes());
+  app.route('/api/v1', createIfoodPlanRoutes({ clock: deps.clock }));
+  app.route('/api/v1', createReferenceRoutes());
   deps.extraRoutes?.(app);
   app.notFound((c) => c.json(buildErrorBody('NOT_FOUND', readTraceId(c)), 404));
   app.onError(createErrorHandler(deps.logger));

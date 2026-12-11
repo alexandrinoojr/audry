@@ -3,6 +3,7 @@ import type { SessionStatus } from '../../modules/auth/application/session-statu
 import type { TokenVerifier } from '../../modules/auth/application/token-verifier';
 import type { MeReader } from '../../modules/me/application/me-reader';
 import type { StoreCreator } from '../../modules/onboarding/application/store-creator';
+import type { IfoodPlanStore } from '../../modules/stores/application/ifood-plan-store';
 import type { StoreReader } from '../../modules/stores/application/store-reader';
 import type { Config } from '../config';
 import type { RateLimitStore } from '../rate-limit/rate-limit-store';
@@ -21,6 +22,8 @@ export type RequestServices = {
   readonly storeCreator: StoreCreator;
   /** Resumo da loja por id, sob RLS (null para loja alheia ou inexistente). */
   readonly storeReader: StoreReader;
+  /** Histórico do plano do iFood da loja, sob RLS (passo 2 e Minha loja). */
+  readonly ifoodPlanStore: IfoodPlanStore;
   /** Contadores dos limites de `/api/v1/auth` (Durable Object `AuthThrottle` em produção). */
   readonly rateLimitStore: RateLimitStore;
   readonly release: () => Promise<void> | null;

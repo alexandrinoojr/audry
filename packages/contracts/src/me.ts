@@ -1,11 +1,11 @@
 import { z } from 'zod';
 
 /**
- * Próxima tela do cadastro para a sessão: `store` (sem loja → /cadastro/1), `plan` (loja criada,
- * cadastro não concluído → /cadastro/2) ou `home` (cadastro concluído → /).
- * A plan 01-12 acrescenta `promotions`.
+ * Próxima tela do cadastro para a sessão: `store` (sem loja → /cadastro/1), `plan` (loja criada
+ * sem plano, cadastro não concluído → /cadastro/2), `promotions` (plano informado, cadastro não
+ * concluído → /cadastro/3) ou `home` (cadastro concluído → /).
  */
-export const ONBOARDING_STEPS = ['store', 'plan', 'home'] as const;
+export const ONBOARDING_STEPS = ['store', 'plan', 'promotions', 'home'] as const;
 
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
 
