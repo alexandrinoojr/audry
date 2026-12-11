@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Configuração do topo = só local (wrangler dev). O ambiente "dev" hospedado entra na plan 01-15.
+  "name": "audry",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-11",
+  "compatibility_flags": ["nodejs_compat"],
+  // Um único Worker serve a casca do app (Static Assets) e a API na mesma origem, sem CORS (D-12).
+  // Só /api/* passa pelo Worker; o resto sai direto da camada de assets, onde vale o _headers.
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Valores públicos e locais. Segredos nunca aqui: .dev.vars (local) ou wrangler secret.
+  "vars": {
+    "APP_ENV": "local",
+    "APP_ORIGIN": "http://localhost:8787",
+    "ALLOWED_ORIGINS": "http://localhost:8787,http://localhost:5173",
+    "SUPABASE_URL": "http://127.0.0.1:54321"
+  }
+}
