@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { PgDbConnection } from '../src/pg-db-client';
-import { openAdminClient } from './helpers/admin-client';
+import { openAdminClient, openAppClient } from './helpers/admin-client';
 
 // Checagens genéricas do catálogo (CONTA-12, T-01-10): varrem TODAS as tabelas de public, então
 // as tabelas novas das plans seguintes entram sozinhas. Rodam como `postgres`, só lendo o catálogo.
@@ -118,5 +118,36 @@ describe('funções SECURITY DEFINER (T-01-09)', () => {
     );
 
     expect(executable).toEqual([]);
+  });
+});
+
+// Corrected assumption A5: audry_app has no access to schema auth (owned by supabase_admin;
+// `postgres` lacks GRANT OPTION, so the GRANT in migration 20261211130000 is a no-op). Policies
+// may call auth.uid() because CREATE POLICY binds its OID; ad-hoc app SQL must never name auth.*.
+describe('fronteira de audry_app com o schema auth', () => {
+  it('audry_app não tem USAGE no schema auth nem privilégio em tabela de auth', async () => {
+    const leaks = await selectColumn(
+      `SELECT 'schema auth:USAGE' AS item WHERE has_schema_privilege('audry_app', 'auth', 'USAGE')
+       UNION ALL
+       SELECT c.relname || ':' || p.privilege AS item FROM pg_catalog.pg_class AS c
+       JOIN pg_catalog.pg_namespace AS n ON n.oid = c.relnamespace
+       CROSS JOIN unnest($1::text[]) AS p(privilege)
+       WHERE n.nspname = 'auth' AND c.relkind IN ('r', 'p', 'v', 'm')
+         AND has_table_privilege('audry_app', c.oid, p.privilege)`,
+      [TABLE_PRIVILEGES],
+    );
+
+    expect(leaks).toEqual([]);
+  });
+
+  it('SQL avulso como audry_app não lê auth.users nem nomeia auth.uid() (42501)', async () => {
+    const app = await openAppClient();
+    try {
+      const readUsers = app.db.query('SELECT id FROM auth.users LIMIT 1');
+      await expect(readUsers).rejects.toMatchObject({ code: '42501' });
+      await expect(app.db.query('SELECT auth.uid()')).rejects.toMatchObject({ code: '42501' });
+    } finally {
+      await app.close();
+    }
   });
 });

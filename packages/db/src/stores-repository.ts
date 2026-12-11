@@ -46,15 +46,16 @@ const INSERT_STORE_SQL = `
     (id, name, city, menu_type, has_ifood_channel, has_whatsapp_channel, has_counter_channel)
   VALUES ($1, $2, $3, $4, $5, $6, $7)`;
 
+// Never name auth.* in SQL sent by the app: Postgres resolves the name as audry_app, which has
+// no USAGE on schema auth (owned by supabase_admin; `postgres` cannot grant it, so the GRANT in
+// migration 20261211130000 is a silent no-op). Policies may call auth.uid() because their OIDs
+// are bound at CREATE POLICY time. is_store_member runs the same membership predicate as definer.
 const FIND_STORE_FOR_MEMBER_SQL = `
   SELECT s.id, s.name, s.city, s.menu_type, s.has_ifood_channel, s.has_whatsapp_channel,
          s.has_counter_channel, s.onboarding_completed_at
   FROM public.stores AS s
   WHERE s.id = $1
-    AND EXISTS (
-      SELECT 1 FROM public.store_members AS sm
-      WHERE sm.store_id = s.id AND sm.profile_id = (SELECT auth.uid())
-    )`;
+    AND private.is_store_member(s.id)`;
 
 /**
  * Grava a loja com o UUID gerado pelo chamador (crypto.randomUUID()).
