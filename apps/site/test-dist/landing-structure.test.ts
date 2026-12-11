@@ -20,7 +20,7 @@ const EXPECTED_SECTION_TITLES = [
   'Como a Audry funciona',
   'Cada cobrança a mais, explicada em uma frase.',
   'Peça de volta em poucos toques.',
-  'Quanto sobra de verdade em cada prato e em cada canal.',
+  'Onde a sua operação perde dinheiro, prato por prato e canal por canal.',
   'No seu celular, sem loja de aplicativos.',
   'Escolha seu plano',
   'Garantia Audry',
@@ -62,7 +62,9 @@ describe('landing gerada (dist/index.html)', () => {
     expect(page.title.length).toBeGreaterThan(0);
     expect(page.title.length).toBeLessThanOrEqual(60);
     const description = page.querySelector('meta[name="description"]')?.getAttribute('content');
-    expect(description?.length ?? 0).toBeLessThanOrEqual(155);
+    // Dono aprovou em 2026-12-11 uma descrição de 158 caracteres (plano 01-07, D-17); o teto
+    // passou de 155 (UI-SPEC) para 160, ainda dentro do que os buscadores mostram.
+    expect(description?.length ?? 0).toBeLessThanOrEqual(160);
     expect(page.querySelector('link[rel="canonical"]')?.getAttribute('href')).toMatch(/^https?:/);
     expect(page.querySelector('meta[property="og:image"]')?.getAttribute('content')).toMatch(
       /\/og\.png$/,
@@ -79,10 +81,11 @@ describe('landing gerada (dist/index.html)', () => {
     expect(sectionIds.indexOf('garantia') + 1).toBe(sectionIds.indexOf('perguntas'));
   });
 
-  it('o FAQ tem de 6 a 8 details nativos e começa pela senha do Portal', () => {
+  it('o FAQ tem de 6 a 9 details nativos e começa pela senha do Portal', () => {
     const faqItems = page.querySelectorAll('#perguntas details');
     expect(faqItems.length).toBeGreaterThanOrEqual(6);
-    expect(faqItems.length).toBeLessThanOrEqual(8);
+    // 9 itens: o dono aprovou em 2026-12-11 a pergunta de quem vende pouco pelo iFood (D-17).
+    expect(faqItems.length).toBeLessThanOrEqual(9);
     const firstQuestion = faqItems[0]?.querySelector('summary');
     expect(firstQuestion && visibleText(firstQuestion)).toBe(
       'A Audry pede a senha do meu Portal do iFood?',

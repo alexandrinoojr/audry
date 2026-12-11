@@ -154,7 +154,7 @@ export const siteContent = {
   seo: {
     title: 'Audry: descubra quanto o iFood ficou devendo à sua loja',
     description:
-      'A Audry confere os repasses do iFood, acha o que foi cobrado a mais e mostra como pedir de volta. Teste 15 dias grátis, sem cartão.',
+      'A Audry confere os repasses do iFood, acha o que foi cobrado a mais e mostra onde a sua operação de delivery perde dinheiro. Teste 15 dias grátis, sem cartão.',
   },
   skipLinkLabel: 'Pular para o conteúdo',
   header: {
@@ -168,7 +168,7 @@ export const siteContent = {
   hero: {
     title: 'Descubra quanto o iFood ficou devendo à sua loja.',
     subtitle:
-      'A Audry confere cada repasse, acha o que foi cobrado a mais e mostra como pedir de volta. E ainda mostra quanto sobra de verdade em cada prato.',
+      'A Audry confere cada repasse do iFood, acha o que foi cobrado a mais e mostra como pedir de volta. E junta iFood, WhatsApp e balcão para mostrar onde a sua operação está perdendo dinheiro.',
     ctaLabel: TRY_FREE_LABEL,
     support: '15 dias grátis, sem cartão. A Audry nunca pede a senha do seu Portal do iFood.',
   },
@@ -246,8 +246,8 @@ export const siteContent = {
     },
   },
   profit: {
-    title: 'Quanto sobra de verdade em cada prato e em cada canal.',
-    body: 'Junte iFood, WhatsApp e balcão e veja o que sobra depois de comissão, taxa, ingrediente e embalagem.',
+    title: 'Onde a sua operação perde dinheiro, prato por prato e canal por canal.',
+    body: 'Junte iFood, WhatsApp e balcão e veja o que sobra depois de comissão, taxa, ingrediente e embalagem. A Audry mostra quais pratos e canais estão segurando o seu lucro.',
     mockup: {
       // Soma = R$ 4.170 (UI-SPEC A3); o teste de conteúdo confere a soma.
       channels: [
@@ -349,6 +349,11 @@ export const siteContent = {
       {
         question: 'Preciso de computador ou de planilha?',
         answer: 'Não. A Audry funciona no celular, pelo navegador, e faz as contas por você.',
+      },
+      {
+        question: 'Vendo pouco pelo iFood. A Audry serve para mim?',
+        answer:
+          'Serve. No iFood, a Audry acha o dinheiro cobrado a mais. No WhatsApp e no balcão, ela mostra quanto sobra em cada venda e aponta onde a sua operação de delivery está perdendo dinheiro.',
       },
       {
         question: 'A Audry pede o dinheiro de volta por mim?',

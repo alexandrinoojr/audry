@@ -34,15 +34,17 @@ describe('siteContent: planos (SITE-03, D-16)', () => {
 });
 
 describe('siteContent: SEO e FAQ (SITE-04)', () => {
-  it('título até 60 e descrição até 155 caracteres', () => {
+  it('título até 60 e descrição até 160 caracteres', () => {
     expect(siteContent.seo.title.length).toBeLessThanOrEqual(60);
-    expect(siteContent.seo.description.length).toBeLessThanOrEqual(155);
+    // Teto 160 (UI-SPEC dizia 155): descrição de 158 aprovada pelo dono em 2026-12-11 (D-17).
+    expect(siteContent.seo.description.length).toBeLessThanOrEqual(160);
   });
 
-  it('tem de 6 a 8 perguntas e a primeira é sobre a senha do Portal', () => {
+  it('tem de 6 a 9 perguntas e a primeira é sobre a senha do Portal', () => {
     const { items } = siteContent.faq;
     expect(items.length).toBeGreaterThanOrEqual(6);
-    expect(items.length).toBeLessThanOrEqual(8);
+    // 9 itens: pergunta de quem vende pouco pelo iFood aprovada pelo dono em 2026-12-11 (D-17).
+    expect(items.length).toBeLessThanOrEqual(9);
     expect(items[0]?.question).toBe('A Audry pede a senha do meu Portal do iFood?');
   });
 });
