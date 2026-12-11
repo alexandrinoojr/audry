@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: "Completed 01-03-PLAN.md (pnpm test:db green after auth-schema fix)"
-last_updated: "2026-12-11T15:20:53.760Z"
+stopped_at: Completed 01-04-PLAN.md
+last_updated: "2026-12-11T15:36:01.738Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: 25091602a6b941f761baa56609a0ab997b88cc23
+state_head: d2462ac1b4bc9c8b5ae736b407e6c2b13b54cbf0
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 3
+  completed_plans: 4
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 4 of 16
+Plan: 5 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -59,6 +59,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P01 | 110min | 2 tasks | 12 files |
 | Phase 01 P02 | 48min | 3 tasks | 53 files |
 | Phase 01 P03 | 14min | 3 tasks | 38 files |
+| Phase 01 P04 | 35min | 3 tasks | 56 files |
 
 ## Accumulated Context
 
@@ -80,6 +81,9 @@ Recent decisions affecting current work:
 - [Phase 01]: 01-03: [api] auto_expose_new_tables=false alem de [api] enabled=false; [auth.email] enable_signup obsoleto na CLI 3.6 foi removido
 - [Phase 01]: 01-03: Requisitos CONTA-12/06/03/02 so serao marcados completos depois de pnpm test:db verde (Docker parado na execucao)
 - [Phase 01]: 01-03: SQL avulso do app nunca nomeia auth.* (audry_app sem USAGE em auth; o GRANT do postgres na migration 1 e no-op). Politicas podem usar auth.uid(); no repositorio, filtro de membro por private.is_store_member
+- [Phase 01]: Astro WASM compiler fallback on Windows (Smart App Control): only the 6 owner-approved packages; other wasm32 fallbacks (rolldown, satteri, sharp, tailwind oxide) in ignoredOptionalDependencies
+- [Phase 01]: Landing has 10 h2 (UI-SPEC sections 3-12); dist test checks all 10 in order
+- [Phase 01]: Guarantee band (soft) gets border-y to separate from the soft plans section
 
 ### Pending Todos
 
@@ -106,6 +110,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11T14:49:46.926Z
-Stopped at: Completed 01-03-PLAN.md (pnpm test:db green after auth-schema fix)
+Last session: 2026-12-11T15:36:01.653Z
+Stopped at: Completed 01-04-PLAN.md
 Resume file: None
