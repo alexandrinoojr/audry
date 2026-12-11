@@ -15,6 +15,14 @@ Fonte de cada requisito: `docs/funcionalidades/<bloco>.md` (regras e critérios 
 - [ ] **FUND-04**: A API valida a configuração (`env`) com Zod na primeira requisição e falha fechada se faltar variável
 - [ ] **FUND-05**: Toda resposta de `/api/*` sai com os headers de segurança e `Cache-Control: no-store`, e o app no Pages sai com `_headers` e a CSP da skill `seguranca`
 
+### Site de vendas (SITE) — pedido do dono na discussão da fase 1
+
+- [ ] **SITE-01**: O visitante vê uma landing page de vendas completa (dor, como funciona, achados, recuperação, lucro, app no celular, preços, garantia e perguntas frequentes) e um botão "Entrar" no canto superior direito que leva ao login com Google ou link mágico
+- [ ] **SITE-02**: As telas do app aparecem na landing como animações em HTML/CSS de como o sistema funciona (ex.: o valor achado subindo, o saldo positivo aparecendo), com dados fictícios, respeitando `prefers-reduced-motion` e a CSP sem `unsafe-inline`
+- [ ] **SITE-03**: A landing mostra os planos (Grátis, Essencial R$ 59, Pro R$ 99) com "15 dias grátis, sem cartão" e a garantia em destaque, com preços e textos lidos de arquivos de conteúdo do site, fáceis de trocar; os textos de venda são aprovados pelo dono antes de publicar
+- [ ] **SITE-04**: A landing é um site estático separado (`apps/site`), com SEO básico (título, descrição, Open Graph e sitemap) e nota ≥ 90 no Lighthouse em desempenho e acessibilidade
+- [ ] **SITE-05**: Antes do lançamento, as animações da landing passam a refletir as telas reais do app
+
 ### Conta e loja (CONTA) — bloco 01
 
 - [ ] **CONTA-01**: O dono entra com Google (botão principal) e chega ao passo 1 do cadastro em até 2 toques, no Android e no iPhone, inclusive com o PWA instalado
@@ -171,6 +179,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONTA-07 | Phase 1 | Pending |
 | CONTA-08 | Phase 1 | Pending |
 | CONTA-12 | Phase 1 | Pending |
+| SITE-01 | Phase 1 | Pending |
+| SITE-02 | Phase 1 | Pending |
+| SITE-03 | Phase 1 | Pending |
+| SITE-04 | Phase 1 | Pending |
 | IMPT-01 | Phase 2 | Pending |
 | IMPT-02 | Phase 2 | Pending |
 | IMPT-03 | Phase 2 | Pending |
@@ -224,6 +236,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AJUD-04 | Phase 9 | Pending |
 | AJUD-05 | Phase 9 | Pending |
 | CONTA-11 | Phase 9 | Pending |
+| SITE-05 | Phase 9 | Pending |
 | AVIS-01 | Phase 10 | Pending |
 | AVIS-02 | Phase 10 | Pending |
 | AVIS-03 | Phase 10 | Pending |
@@ -231,8 +244,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AVIS-05 | Phase 10 | Pending |
 
 **Coverage:**
-- v1 requirements: 72 total
-- Mapped to phases: 72
+- v1 requirements: 77 total
+- Mapped to phases: 77
 - Unmapped: 0 ✓
 
 ---

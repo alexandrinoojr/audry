@@ -23,6 +23,7 @@ Mostrar ao dono, com provas, o dinheiro que o iFood ficou devendo ("A Audry acho
 
 ### Active
 
+- [ ] Landing page de vendas completa (site estático separado) com animações das telas, preços e botão "Entrar"
 - [ ] Login sem senha (Google e link mágico) feito pelo Worker como BFF, com sessão em cookie HttpOnly
 - [ ] Cadastro da loja em 3 passos (loja, plano do iFood, promoções) e edição em "Minha loja"
 - [ ] Isolamento total entre lojas (RLS em 100% das tabelas + teste automatizado na CI)
@@ -82,6 +83,7 @@ Mostrar ao dono, com provas, o dinheiro que o iFood ficou devendo ("A Audry acho
 | MVP começa pelo upload do relatório; API do iFood só após homologação | A API Financeira responde 403 sem homologação; o relatório traz as mesmas colunas | — Pending |
 | Roadmap em fatias verticais na ordem do README de funcionalidades | Cada fase entrega valor de ponta a ponta e é testável sozinha | — Pending |
 | `main` para produção, `development` para o dia a dia, Conventional Commits | Pedido do dono para facilitar a revisão | — Pending |
+| Landing de vendas completa já na fase 1, em `apps/site` estático, com animações HTML/CSS no lugar de prints reais | Pedido do dono: vender o app desde o início e criar familiaridade com as telas | — Pending |
 | Gateway de pagamento (Asaas, Mercado Pago ou Stripe) | A decidir no ADR-002, antes da fase de assinatura | — Pending |
 
 ## Evolution
@@ -102,4 +104,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-11 after initialization*
+*Last updated: 2026-12-11 after phase 1 discussion*

@@ -14,7 +14,7 @@ A jornada vai de uma base segura até o produto completo para o dono de delivery
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Fundação + Conta e loja** - Monorepo, CI, login sem senha pelo Worker, cadastro da loja em 3 passos e isolamento total entre lojas
+- [ ] **Phase 1: Fundação + Conta e loja** - Monorepo, CI, landing de vendas, login sem senha pelo Worker, cadastro da loja em 3 passos e isolamento total entre lojas
 - [ ] **Phase 2: Importação do relatório** - Upload do relatório de conciliação do iFood, idempotente, com estado, auditoria e print do "Meu plano"
 - [ ] **Phase 3: Achados** - Seis regras de auditoria, o total "A Audry achou R$ X", lista, detalhe com provas e plano estimado
 - [ ] **Phase 4: Recuperação guiada** - Mensagem pronta, planilha de provas, protocolo, conciliação automática do crédito e placar do recuperado
@@ -31,13 +31,14 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Goal**: O dono entra sem senha, cadastra a loja em 3 passos e usa um app seguro em que nenhuma loja enxerga os dados de outra, sobre um monorepo com testes e CI que travam regressões.
 **Mode:** mvp
 **Depends on**: Nothing (first phase)
-**Requirements**: FUND-01, FUND-02, FUND-03, FUND-04, FUND-05, CONTA-01, CONTA-02, CONTA-03, CONTA-04, CONTA-05, CONTA-06, CONTA-07, CONTA-08, CONTA-12
+**Requirements**: FUND-01, FUND-02, FUND-03, FUND-04, FUND-05, SITE-01, SITE-02, SITE-03, SITE-04, CONTA-01, CONTA-02, CONTA-03, CONTA-04, CONTA-05, CONTA-06, CONTA-07, CONTA-08, CONTA-12
 **Success Criteria** (what must be TRUE):
   1. O desenvolvedor roda `pnpm test` na raiz e o Vitest executa os testes de `apps/web`, `apps/api`, `packages/auditoria` e `packages/db`; todo push e PR para `development` e `main` roda na CI (lint, typecheck, testes, gitleaks e as migrations num Postgres descartável com o teste de isolamento); o gitleaks bloqueia no pre-commit um commit com segredo.
   2. A API se recusa a atender se faltar variável de ambiente obrigatória; toda resposta de `/api/*` sai com os headers de segurança e `Cache-Control: no-store`; o app no Pages sai com `_headers` e a CSP; a sessão fica só em cookies `__Host-` `HttpOnly; Secure; SameSite=Strict`, o navegador nunca vê token e uma mutação sem CSRF ou com `Origin` fora da allowlist é recusada.
   3. O dono entra com Google (botão principal) ou por link mágico (expira em 1 hora, resposta genérica, no máximo 5 envios por hora por e-mail e por IP) e chega ao passo 1 do cadastro em até 2 toques, no Android e no iPhone, inclusive com o PWA instalado; o mesmo e-mail pelos dois caminhos cai na mesma conta e na mesma loja; ele sai da conta em qualquer tela, a sessão é invalidada no servidor e o app limpa o cache local; o artigo 1 do manual (Primeiros passos) cobre esse caminho.
   4. No primeiro login o dono informa nome da loja, cidade, tipo de cardápio e canais, depois o plano do iFood (Básico ou Entrega) com a comissão do contrato e as promoções que ele mesmo ativou, e a rota de onboarding cria perfil, loja e vínculo de membro; ele edita plano e promoções em "Minha loja"; os artigos 2 (plano do iFood) e 3 (promoções) do manual estão publicados.
   5. Como usuário da loja A, qualquer tentativa de ler, alterar ou apagar dados da loja B falha (RLS ativa em 100% das tabelas e rota com ID de outra loja responde 404), provado por teste automatizado que roda na CI.
+  6. O visitante abre a landing de vendas (site estático `apps/site`), vê o produto explicado com animações em HTML/CSS das telas (dados fictícios, `prefers-reduced-motion` respeitado), os planos com "15 dias grátis, sem cartão" e a garantia, e toca em "Entrar" no canto superior direito para chegar ao login; Lighthouse ≥ 90 em desempenho e acessibilidade, com os textos aprovados pelo dono.
 **Plans**: TBD
 **UI hint**: yes
 
@@ -141,13 +142,14 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Goal**: O dono resolve sozinho as dúvidas comuns, sabe o que a Audry guarda e pode excluir a própria conta, tudo publicado antes do primeiro cliente pagante.
 **Mode:** mvp
 **Depends on**: Phase 8
-**Requirements**: AJUD-01, AJUD-02, AJUD-03, AJUD-04, AJUD-05, CONTA-11
+**Requirements**: AJUD-01, AJUD-02, AJUD-03, AJUD-04, AJUD-05, CONTA-11, SITE-05
 **Success Criteria** (what must be TRUE):
   1. Os 15 artigos obrigatórios do manual estão publicados, todos com prints de dados fictícios; o artigo 6 (conectar o iFood com o código) sai marcado "quando a API estiver liberada" e o artigo 12 (avisos) sai com o que já existe, para ser completado na Fase 10; três donos reais conseguem, só com o manual, exportar o relatório e ver o primeiro achado em menos de 10 minutos.
   2. O dono acessa a central de ajuda pública (gerada dos Markdown de `docs/manual/`), busca por palavra como "repasse" ou "instalar" e abre os artigos também offline dentro do PWA.
   3. Toda tela do app tem o "?" (`HelpLink`) apontando para o artigo certo, e cada estado vazio ou de erro leva o link do artigo que resolve o problema.
   4. O dono recebe o PDF "Guia rápido" de 2 páginas, e a política de privacidade e os termos de uso estão publicados.
   5. O dono exclui a própria conta pelo app: os dados da loja são apagados em até 30 dias e o token do iFood, se existir, é revogado; o artigo 15 do manual (seus dados: o que a Audry guarda, segurança e como excluir a conta) está publicado.
+  6. As animações da landing de vendas refletem as telas reais do app (sem dados reais de cliente).
 **Plans**: TBD
 **UI hint**: yes
 
