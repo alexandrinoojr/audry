@@ -73,6 +73,11 @@ export function preLoginHeaders(extra: Record<string, string> = {}): Record<stri
   };
 }
 
+/** Set-Cookie do cookie `name` (nome exato), ou null. Exemplo: findSetCookie(res, '__Host-audry-at') */
+export function findSetCookie(response: Response, name: string): string | null {
+  return response.headers.getSetCookie().find((header) => header.startsWith(`${name}=`)) ?? null;
+}
+
 /**
  * API de teste: app com fakes, env válido e um FakeExecutionContext por requisição, já esperado.
  * Exemplo: const api = new TestApi(); const cookie = api.signIn(); await api.request('/api/v1/me', { headers: { cookie } });
