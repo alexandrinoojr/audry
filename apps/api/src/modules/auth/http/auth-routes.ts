@@ -2,6 +2,7 @@ import {
   EMAIL_CODE_SENT_MESSAGE,
   EmailCodeRequestSchema,
   EmailCodeVerifySchema,
+  MagicLinkConfirmSchema,
 } from '@audry/contracts/auth';
 import { type Context, Hono } from 'hono';
 import { UnauthorizedError } from '../../../shared/errors';
@@ -13,6 +14,7 @@ import { requireJson } from '../../../shared/http/require-json';
 import { requireOrigin } from '../../../shared/http/require-origin';
 import { requireWebClient } from '../../../shared/http/require-web-client';
 import type { Logger } from '../../../shared/logger';
+import { confirmMagicLink } from '../application/confirm-magic-link';
 import { logoutSession } from '../application/logout-session';
 import { refreshSession } from '../application/refresh-session';
 import { requestEmailCode } from '../application/request-email-code';
@@ -22,7 +24,12 @@ import {
   readRefreshCookie,
   writeSessionCookies,
 } from '../domain/session-cookies';
-import { CODE_ATTEMPT_RULES, EMAIL_CODE_RULES, REFRESH_RULES } from './auth-rate-limits';
+import {
+  CODE_ATTEMPT_RULES,
+  EMAIL_CODE_RULES,
+  MAGIC_LINK_CONFIRM_RULES,
+  REFRESH_RULES,
+} from './auth-rate-limits';
 
 export type AuthRoutesDeps = {
   readonly logger: Logger;
@@ -42,6 +49,14 @@ export function createAuthRoutes(deps: AuthRoutesDeps): Hono<AppEnv> {
   );
   routes.post('/email-code/verify', requireOrigin, requireWebClient, requireJson, (c) =>
     handleEmailCodeVerify(c),
+  );
+  routes.post(
+    '/magic-link/confirm',
+    requireOrigin,
+    requireWebClient,
+    requireJson,
+    limitBy(MAGIC_LINK_CONFIRM_RULES),
+    handleMagicLinkConfirm,
   );
   routes.post('/refresh', requireOrigin, requireWebClient, limitBy(REFRESH_RULES), (c) =>
     handleRefresh(c, deps),
@@ -69,6 +84,13 @@ async function handleEmailCodeVerify(c: Context<AppEnv>): Promise<Response> {
   const input = await parseJsonBody(c, EmailCodeVerifySchema);
   await enforceRateLimits(c, CODE_ATTEMPT_RULES, { email: input.email });
   writeSessionCookies(c, await verifyEmailCode(input, c.var.services.authGateway));
+  return c.body(null, 204);
+}
+
+// Link mágico só por POST do token_hash (toque no botão de /entrar/confirmar), nunca por GET.
+async function handleMagicLinkConfirm(c: Context<AppEnv>): Promise<Response> {
+  const { tokenHash } = await parseJsonBody(c, MagicLinkConfirmSchema);
+  writeSessionCookies(c, await confirmMagicLink(tokenHash, c.var.services.authGateway));
   return c.body(null, 204);
 }
 

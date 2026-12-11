@@ -1,9 +1,10 @@
 // Fluxo `auth` do smoke (plan 01-06): login pelo código do e-mail lido no Mailpit local, sessão só
 // em cookies HttpOnly, GET /api/v1/me, refresh com rotação e reuso, logout com CSRF, revogação
 // imediata do access antigo e Origin estranho recusado. Plan 01-08: limite de envios no Durable
-// Object. Uso: pnpm db:start && pnpm smoke:local --flow auth
+// Object, link mágico consumido só pelo POST do token_hash e início do Google com o cookie de fluxo.
+// Uso: pnpm db:start && pnpm smoke:local --flow auth
 import { randomInt } from 'node:crypto';
-import { waitForEmailCode } from '../../lib/mailpit.mjs';
+import { waitForEmailCode, waitForTokenHash } from '../../lib/mailpit.mjs';
 import { assertSmoke } from '../smoke-context.mjs';
 
 export const needsSupabase = true;
@@ -13,6 +14,9 @@ const ACCESS_COOKIE = '__Host-audry-at';
 const REFRESH_COOKIE = '__Secure-audry-rt';
 const REFRESH_PATH = '/api/v1/auth/refresh';
 const LOGOUT_PATH = '/api/v1/auth/logout';
+const MAGIC_LINK_CONFIRM_PATH = '/api/v1/auth/magic-link/confirm';
+const FLOW_COOKIE = '__Host-audry-flow';
+const LOCAL_AUTHORIZE_URL = 'http://127.0.0.1:54321/auth/v1/authorize';
 // Fora da janela de reuso de 10 s do config.toml (refresh_token_reuse_interval).
 const REUSE_WAIT_MS = 11_000;
 
@@ -197,6 +201,78 @@ async function checkEmailCodeLimit(context) {
   );
 }
 
+// (f) Plan 01-08: o link do e-mail só vira sessão pelo POST do token_hash; o mesmo link de novo = 400.
+async function requestTokenHash(context, email) {
+  const since = new Date();
+  const response = await fetch(new URL('/api/v1/auth/email-code', context.baseUrl), {
+    method: 'POST',
+    headers: webHeaders(),
+    body: JSON.stringify({ email }),
+  });
+  assertSmoke(response.status === 202, `email-code = ${response.status}, esperado 202`);
+  return waitForTokenHash(email, { since });
+}
+
+async function postTokenHash(context, tokenHash) {
+  return fetch(new URL(MAGIC_LINK_CONFIRM_PATH, context.baseUrl), {
+    method: 'POST',
+    headers: webHeaders(),
+    body: JSON.stringify({ tokenHash }),
+  });
+}
+
+async function checkMagicLinkTap(context, tokenHash) {
+  const response = await postTokenHash(context, tokenHash);
+  assertSmoke(response.status === 204, `magic-link/confirm = ${response.status}, esperado 204`);
+  assertSessionCookie(findSetCookie(response, ACCESS_COOKIE), ACCESS_COOKIE, '/');
+  assertSessionCookie(findSetCookie(response, REFRESH_COOKIE), REFRESH_COOKIE, REFRESH_PATH);
+}
+
+async function checkMagicLinkReuse(context, tokenHash) {
+  const response = await postTokenHash(context, tokenHash);
+  assertSmoke(response.status === 400, `link reusado = ${response.status}, esperado 400`);
+  const body = await response.json();
+  assertSmoke(
+    body.error?.code === 'LINK_INVALID',
+    `código ${body.error?.code}, esperado LINK_INVALID`,
+  );
+}
+
+// (g) Plan 01-08: o início do Google redireciona ao Supabase local com o cookie de fluxo Lax.
+async function checkGoogleStart(context) {
+  const response = await fetch(
+    new URL('/api/v1/auth/google/start?next=/cadastro/1', context.baseUrl),
+    {
+      redirect: 'manual',
+    },
+  );
+  assertSmoke(response.status === 302, `google/start = ${response.status}, esperado 302`);
+  const location = response.headers.get('location') ?? '';
+  assertSmoke(location.startsWith(`${LOCAL_AUTHORIZE_URL}?`), `Location inesperado: ${location}`);
+  const redirectTo = new URL(location).searchParams.get('redirect_to');
+  assertSmoke(redirectTo === `${APP_ORIGIN}/api/v1/auth/callback`, `redirect_to = ${redirectTo}`);
+  const attributes = (findSetCookie(response, FLOW_COOKIE) ?? '')
+    .split(';')
+    .map((part) => part.trim().toLowerCase());
+  for (const flag of ['httponly', 'secure', 'samesite=lax', 'path=/', 'max-age=600']) {
+    assertSmoke(attributes.includes(flag), `${FLOW_COOKIE} sem ${flag}`);
+  }
+}
+
+async function runMagicLinkChecks(context) {
+  let tokenHash = null;
+  await context.check(
+    '(auth-12) link mágico por toque: POST do token_hash = 204 com cookies',
+    async () => {
+      tokenHash = await requestTokenHash(context, smokeEmail('link'));
+      await checkMagicLinkTap(context, tokenHash);
+    },
+  );
+  await context.check('(auth-13) link reusado = 400 LINK_INVALID', () =>
+    checkMagicLinkReuse(context, tokenHash ?? 'sem-token-hash-do-mailpit'),
+  );
+}
+
 // (d) Rota antes do login com Origin de outro site.
 async function checkForeignOrigin(context) {
   const response = await fetch(new URL('/api/v1/auth/email-code', context.baseUrl), {
@@ -265,5 +341,9 @@ export async function run(context) {
   );
   await context.check('(auth-11) limite de envios: 6º pedido do mesmo e-mail = 429', () =>
     checkEmailCodeLimit(context),
+  );
+  await runMagicLinkChecks(context);
+  await context.check('(auth-14) início do Google: 302 ao Supabase com __Host-audry-flow Lax', () =>
+    checkGoogleStart(context),
   );
 }
