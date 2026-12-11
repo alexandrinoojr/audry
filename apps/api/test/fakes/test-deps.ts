@@ -58,6 +58,7 @@ export function buildTestDeps(overrides: Partial<AppDeps> = {}, fakes = buildTes
   return {
     configLoader: createConfigLoader(),
     logger: fakes.logger,
+    clock: fakes.clock,
     createRequestServices: () => services,
     ...overrides,
   };

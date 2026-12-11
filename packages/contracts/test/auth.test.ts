@@ -5,6 +5,7 @@ import {
   EmailCodeAcceptedSchema,
   EmailCodeRequestSchema,
   EmailCodeVerifySchema,
+  LOGIN_URL_ERRORS,
   MagicLinkConfirmSchema,
 } from '../src/auth';
 import { MeResponseSchema } from '../src/me';
@@ -51,6 +52,16 @@ describe('MagicLinkConfirmSchema', () => {
 describe('códigos e mensagem', () => {
   it('AUTH_ERROR_CODES segue o formato do envelope (UPPER_SNAKE_CASE)', () => {
     for (const code of AUTH_ERROR_CODES) expect(code).toMatch(/^[A-Z][A-Z0-9_]+$/);
+  });
+
+  it('LOGIN_URL_ERRORS são snake_case minúsculo, seguros para a URL', () => {
+    expect(LOGIN_URL_ERRORS).toEqual([
+      'oauth_cancelled',
+      'oauth_failed',
+      'flow_expired',
+      'link_invalid',
+    ]);
+    for (const code of LOGIN_URL_ERRORS) expect(encodeURIComponent(code)).toBe(code);
   });
 
   it('202 do pedido só aceita a mensagem única', () => {

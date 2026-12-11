@@ -5,6 +5,7 @@ import { createDbSessionStatus } from './modules/auth/infra/db-session-status';
 import { createGotrueRestGateway } from './modules/auth/infra/gotrue-rest-gateway';
 import { createJwksTokenVerifier } from './modules/auth/infra/jwks-token-verifier';
 import { createDbMeReader } from './modules/me/infra/db-me-reader';
+import { systemClock } from './shared/clock';
 import { createConfigLoader } from './shared/config';
 import { openRequestDb } from './shared/db/request-db';
 import { workerFetch } from './shared/http/fetch-like';
@@ -56,6 +57,7 @@ export function createProductionDeps(): AppDeps {
   return {
     configLoader: createConfigLoader(),
     logger: createJsonLogger(),
+    clock: systemClock,
     createRequestServices: createProductionRequestServices,
   };
 }

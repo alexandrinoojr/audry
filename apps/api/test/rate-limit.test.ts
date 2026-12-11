@@ -1,3 +1,4 @@
+import { ApiErrorBodySchema } from '@audry/contracts/api-error';
 import { Hono } from 'hono';
 import { describe, expect, it } from 'vitest';
 import { AUTH_RATE_LIMITS } from '../src/modules/auth/http/auth-rate-limits';
@@ -45,7 +46,7 @@ describe('limite de envio do código (CONTA-02, decisão 10 do dono)', () => {
     expect(statuses).toEqual([202, 202, 202, 202, 202]);
     expect(sixth.status).toBe(429);
     expect(sixth.headers.get('retry-after')).toBe('3600');
-    expect((await sixth.json()).error.code).toBe('RATE_LIMITED');
+    expect(ApiErrorBodySchema.parse(await sixth.json()).error.code).toBe('RATE_LIMITED');
     expect(api.fakes.authGateway.callsTo('sendEmailCode')).toHaveLength(5);
   });
 

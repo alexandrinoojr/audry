@@ -55,6 +55,19 @@ export const AUTH_ERROR_CODES = [
   'AUTH_UNAVAILABLE',
 ] as const;
 
+/**
+ * Códigos do `?erro=` em `/entrar` quando o login por navegação (retorno do Google, link) falha.
+ * A web traduz cada um numa mensagem; nenhum detalhe técnico vai na URL.
+ * Exemplo: `/entrar?erro=oauth_cancelled`
+ */
+export const LOGIN_URL_ERRORS = [
+  'oauth_cancelled',
+  'oauth_failed',
+  'flow_expired',
+  'link_invalid',
+] as const;
+
+export type LoginUrlError = (typeof LOGIN_URL_ERRORS)[number];
 export type AuthErrorCode = (typeof AUTH_ERROR_CODES)[number];
 export type EmailCodeRequest = z.infer<typeof EmailCodeRequestSchema>;
 export type EmailCodeVerify = z.infer<typeof EmailCodeVerifySchema>;

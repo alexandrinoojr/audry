@@ -1,8 +1,10 @@
 import type { MiddlewareHandler } from 'hono';
 import { Hono } from 'hono';
 import { createAuthRoutes } from './modules/auth/http/auth-routes';
+import { createOAuthRoutes } from './modules/auth/http/oauth-routes';
 import { createHealthRoutes } from './modules/health/http/health-routes';
 import { createMeRoutes } from './modules/me/http/me-routes';
+import type { Clock } from './shared/clock';
 import type { ConfigLoader } from './shared/config';
 import type { AppEnv } from './shared/http/app-env';
 import { buildErrorBody, createErrorHandler, readTraceId } from './shared/http/error-handler';
@@ -15,6 +17,8 @@ import type { Logger } from './shared/logger';
 export type AppDeps = {
   readonly configLoader: ConfigLoader;
   readonly logger: Logger;
+  /** Hora atual (vencimento do cookie de fluxo do OAuth). Testes: FakeClock. */
+  readonly clock: Clock;
   /** Monta os serviços de cada requisição (gateway, verificador, banco). Testes: buildTestDeps. */
   readonly createRequestServices: RequestServicesFactory;
   /** Só para testes: registra rotas extras (ex.: uma que lança erro). O app real não usa. */
@@ -62,6 +66,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   app.use('/api/*', provideRequestServices(deps));
   app.route('/api/v1', createHealthRoutes());
   app.route('/api/v1/auth', createAuthRoutes({ logger: deps.logger }));
+  app.route('/api/v1/auth', createOAuthRoutes({ logger: deps.logger, clock: deps.clock }));
   app.route('/api/v1', createMeRoutes());
   deps.extraRoutes?.(app);
   app.notFound((c) => c.json(buildErrorBody('NOT_FOUND', readTraceId(c)), 404));
