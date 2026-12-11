@@ -136,6 +136,21 @@ export async function readStoreSummary(tx: DbClient, storeId: string): Promise<S
   return findStoreForMember(tx, storeId);
 }
 
+// Só grava se ainda nulo: concluir de novo não muda a data da primeira conclusão.
+const MARK_ONBOARDING_COMPLETED_SQL = `
+  UPDATE public.stores SET onboarding_completed_at = now(), updated_at = now()
+  WHERE id = $1 AND onboarding_completed_at IS NULL AND private.is_store_member(id)`;
+
+/**
+ * Marca o cadastro da loja como concluído (passo 3, D-01/D-03); a guarda passa a levar à Início.
+ * Idempotente. Loja alheia: o filtro de membro e a RLS fazem o UPDATE afetar 0 linhas.
+ * Exemplo: await withUserTx(db, userId, (tx) => markOnboardingCompleted(tx, storeId));
+ */
+export async function markOnboardingCompleted(tx: DbClient, storeId: string): Promise<void> {
+  assertUuid('storeId', storeId);
+  await tx.query(MARK_ONBOARDING_COMPLETED_SQL, [storeId]);
+}
+
 function toStoreRecord(row: StoreRow): StoreRecord {
   return {
     id: row.id,
