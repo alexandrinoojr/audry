@@ -8,7 +8,9 @@ import { describe, expect, it } from 'vitest';
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WORKFLOW_PATH = join(REPO_ROOT, '.github', 'workflows', 'ci.yml');
 const REQUIRED_JOBS = ['lint', 'typecheck', 'test', 'secrets', 'database', 'site'];
-const GITLEAKS_ARCHIVE = 'gitleaks_8.30.1_linux_x64.tar.gz';
+// A versão e o SHA-256 ficam uma vez no `env:` do topo; os jobs montam o nome do arquivo com
+// GITLEAKS_VERSION e este sufixo.
+const GITLEAKS_ARCHIVE_SUFFIX = '_linux_x64.tar.gz';
 // Ação de terceiro fixada pelo SHA de 40 hex do commit, com a tag legível no comentário.
 const PINNED_USES = /^\s*(?:-\s+)?uses:\s+[\w.-]+\/[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/;
 const JOB_HEADER = /^ {2}([\w-]+):\s*$/;
@@ -97,10 +99,17 @@ describe('CI do GitHub Actions (FUND-02)', () => {
     expect(workflow).not.toMatch(/secrets\./);
   });
 
+  it('fixa o gitleaks 8.30.1 e o SHA-256 do binário linux_x64 no env do workflow', () => {
+    const env = topLevelBlock(readWorkflow(), 'env');
+    expect(env).toContain('  GITLEAKS_VERSION: 8.30.1');
+    expect(env.some((line) => /^ {2}GITLEAKS_SHA256: [0-9a-f]{64}$/.test(line))).toBe(true);
+  });
+
   it('o job secrets confere o SHA-256 do gitleaks 8.30.1 antes de rodar', () => {
     const secrets = jobText('secrets');
     expect(secrets).toContain('fetch-depth: 0');
-    expectInOrder(secrets, GITLEAKS_ARCHIVE, 'sha256sum -c');
+    expectInOrder(secrets, 'GITLEAKS_VERSION', GITLEAKS_ARCHIVE_SUFFIX);
+    expectInOrder(secrets, GITLEAKS_ARCHIVE_SUFFIX, 'sha256sum -c');
     expectInOrder(secrets, 'sha256sum -c', 'gitleaks git --redact -v --config .gitleaks.toml');
   });
 
