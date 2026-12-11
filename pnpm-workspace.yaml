@@ -29,3 +29,22 @@ trustPolicy: no-downgrade
 # proveniência, e ela chega por @lhci/cli -> lighthouse -> puppeteer-core. Não use curinga.
 trustPolicyExclude:
   - 'chromium-bidi@157.0.8090-0'
+
+# O Smart App Control do Windows bloqueia o binário nativo do compilador do Astro
+# (@astrojs/compiler-binding-win32-x64-msvc). Por isso a instalação também aceita a CPU
+# wasm32, para o Astro cair no compilador em WASM (aprovado pelo dono em 2026-12-11, plan 01-04;
+# só @astrojs/compiler-binding-wasm32-wasi e suas 5 dependências de runtime).
+supportedArchitectures:
+  os:
+    - current
+  cpu:
+    - current
+    - wasm32
+
+# Os outros pacotes com fallback wasm32 carregam o binário nativo sem problema: não os instale.
+ignoredOptionalDependencies:
+  - '@rolldown/binding-wasm32-wasi'
+  - '@bruits/satteri-wasm32-wasi'
+  - '@img/sharp-wasm32'
+  - '@img/sharp-webcontainers-wasm32'
+  - '@tailwindcss/oxide-wasm32-wasi'
