@@ -128,11 +128,7 @@ describe('createApiClient: renovação da sessão', () => {
 describe('createApiClient: CSRF e erros', () => {
   it('403 CSRF_INVALID busca o /me, guarda o token novo e repete uma vez', async () => {
     const fake = new FakeApiFetch()
-      .on(
-        'POST /auth/logout',
-        { status: 403, body: apiErrorBody('CSRF_INVALID') },
-        { status: 204 },
-      )
+      .on('POST /auth/logout', { status: 403, body: apiErrorBody('CSRF_INVALID') }, { status: 204 })
       .on('GET /me', { status: 200, body: meBody('csrf-novo') });
     const { client } = buildClient(fake);
 
@@ -164,7 +160,10 @@ describe('createApiClient: CSRF e erros', () => {
       onSessionLost: () => undefined,
     });
 
-    await expect(offline.request('/me')).rejects.toMatchObject({ status: 0, code: 'NETWORK_ERROR' });
+    await expect(offline.request('/me')).rejects.toMatchObject({
+      status: 0,
+      code: 'NETWORK_ERROR',
+    });
   });
 
   it('corpo fora do contrato vira INVALID_RESPONSE', async () => {
