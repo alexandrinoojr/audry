@@ -1,0 +1,134 @@
+import type { DbClient } from './db-client';
+
+/** Tipos de cardápio aceitos pelo banco (ck_stores_menu_type). */
+export type MenuType = 'burger' | 'acai' | 'meal_box' | 'pizza' | 'snack_bar' | 'other';
+
+/** Canais de venda da loja; o "mínimo de um canal" (D-02) é validado no Zod e no caso de uso. */
+export type StoreChannels = {
+  readonly ifood: boolean;
+  readonly whatsapp: boolean;
+  readonly counter: boolean;
+};
+
+/** Dados da loja no cadastro (passos 1 e 2 do onboarding). */
+export type NewStoreInput = {
+  readonly name: string;
+  readonly city: string;
+  readonly menuType: MenuType;
+  readonly channels: StoreChannels;
+};
+
+/** Loja como o app a enxerga. */
+export type StoreRecord = {
+  readonly id: string;
+  readonly name: string;
+  readonly city: string;
+  readonly menuType: MenuType;
+  readonly channels: StoreChannels;
+  readonly onboardingCompletedAt: Date | null;
+};
+
+type StoreRow = {
+  id: string;
+  name: string;
+  city: string;
+  menu_type: MenuType;
+  has_ifood_channel: boolean;
+  has_whatsapp_channel: boolean;
+  has_counter_channel: boolean;
+  onboarding_completed_at: Date | null;
+};
+
+// Sem cláusula de retorno no INSERT: devolver a linha aplicaria a política stores_select, que só
+// passa depois do vínculo de dono (Pitfall 4 da RESEARCH). Por isso o UUID é gerado no app.
+const INSERT_STORE_SQL = `
+  INSERT INTO public.stores
+    (id, name, city, menu_type, has_ifood_channel, has_whatsapp_channel, has_counter_channel)
+  VALUES ($1, $2, $3, $4, $5, $6, $7)`;
+
+const FIND_STORE_FOR_MEMBER_SQL = `
+  SELECT s.id, s.name, s.city, s.menu_type, s.has_ifood_channel, s.has_whatsapp_channel,
+         s.has_counter_channel, s.onboarding_completed_at
+  FROM public.stores AS s
+  WHERE s.id = $1
+    AND EXISTS (
+      SELECT 1 FROM public.store_members AS sm
+      WHERE sm.store_id = s.id AND sm.profile_id = (SELECT auth.uid())
+    )`;
+
+/**
+ * Grava a loja com o UUID gerado pelo chamador (crypto.randomUUID()).
+ * Exemplo: await insertStore(tx, storeId, { name, city, menuType: 'burger', channels });
+ */
+export async function insertStore(
+  tx: DbClient,
+  storeId: string,
+  store: NewStoreInput,
+): Promise<void> {
+  const { channels } = store;
+  await tx.query(INSERT_STORE_SQL, [
+    storeId,
+    store.name,
+    store.city,
+    store.menuType,
+    channels.ifood,
+    channels.whatsapp,
+    channels.counter,
+  ]);
+}
+
+/**
+ * Vincula o usuário como dono da loja (a RLS só aceita role 'owner' para o próprio usuário).
+ * Exemplo: await insertOwnerMembership(tx, storeId, userId);
+ */
+export async function insertOwnerMembership(
+  tx: DbClient,
+  storeId: string,
+  userId: string,
+): Promise<void> {
+  await tx.query(
+    "INSERT INTO public.store_members (store_id, profile_id, role) VALUES ($1, $2, 'owner')",
+    [storeId, userId],
+  );
+}
+
+/**
+ * Id da loja de que o usuário é dono, ou null se ele ainda não tem loja.
+ * Exemplo: const existing = await findOwnedStoreId(tx, userId);
+ */
+export async function findOwnedStoreId(tx: DbClient, userId: string): Promise<string | null> {
+  const { rows } = await tx.query<{ store_id: string }>(
+    "SELECT store_id FROM public.store_members WHERE profile_id = $1 AND role = 'owner' LIMIT 1",
+    [userId],
+  );
+  return rows[0]?.store_id ?? null;
+}
+
+/**
+ * Lê a loja só se o usuário da transação for membro dela: filtro explícito por membro + RLS
+ * (defesa em profundidade contra IDOR). Devolve null para loja alheia ou inexistente.
+ * Exemplo: const store = await findStoreForMember(tx, storeId);
+ */
+export async function findStoreForMember(
+  tx: DbClient,
+  storeId: string,
+): Promise<StoreRecord | null> {
+  const { rows } = await tx.query<StoreRow>(FIND_STORE_FOR_MEMBER_SQL, [storeId]);
+  const row = rows[0];
+  return row === undefined ? null : toStoreRecord(row);
+}
+
+function toStoreRecord(row: StoreRow): StoreRecord {
+  return {
+    id: row.id,
+    name: row.name,
+    city: row.city,
+    menuType: row.menu_type,
+    channels: {
+      ifood: row.has_ifood_channel,
+      whatsapp: row.has_whatsapp_channel,
+      counter: row.has_counter_channel,
+    },
+    onboardingCompletedAt: row.onboarding_completed_at,
+  };
+}
