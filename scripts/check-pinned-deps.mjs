@@ -78,7 +78,9 @@ function main() {
     console.log(`${pkg} -> ${field} -> ${version} (${file})`);
   }
   if (findings.length > 0) {
-    console.log(`\n${findings.length} versao(oes) nao fixada(s). Use versao exata (sem ^, ~, * ou latest).`);
+    console.log(
+      `\n${findings.length} versao(oes) nao fixada(s). Use versao exata (sem ^, ~, * ou latest).`,
+    );
     process.exit(1);
   }
   console.log('OK: todas as dependencias usam versao exata, catalog: ou workspace:*.');
