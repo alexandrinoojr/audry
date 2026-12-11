@@ -1,18 +1,25 @@
-import { useMemo } from 'react';
+import type { StoreSummary } from '@audry/contracts/store';
+import { type ReactNode, useMemo } from 'react';
 import { Alert } from '../../../components/ui/Alert';
 import { HelpLink } from '../../../components/ui/HelpLink';
 import { ProgressSteps } from '../../../components/ui/ProgressSteps';
-import { type ApiError, NETWORK_ERROR_CODE } from '../../../lib/api-error';
+import { Skeleton } from '../../../components/ui/Skeleton';
+import type { ApiError } from '../../../lib/api-error';
 import { helpArticleUrl } from '../../../lib/help-articles';
 import { messages } from '../../../lib/messages';
+import { saveFailureMessage } from '../../../lib/save-error-message';
 import { useDocumentTitle } from '../../../lib/use-document-title';
 import { useFocusOnMount } from '../../../lib/use-focus-on-mount';
+import { useMe } from '../../session/hooks/use-me';
+import { useStore } from '../../store/hooks/use-store';
 import { OnboardingHeader } from '../components/OnboardingHeader';
 import { StoreProfileForm } from '../components/StoreProfileForm';
 import { useCreateStore } from '../hooks/use-create-store';
 import {
+  EMPTY_STORE_PROFILE,
   errorsFromFieldPaths,
   firstInvalidField,
+  type StoreProfileDraft,
   type StoreProfileErrors,
 } from '../store-profile-validation';
 
@@ -29,10 +36,12 @@ export function serverFieldErrors(error: ApiError | null): StoreProfileErrors {
 
 /** Frase do `Alert` de erro do servidor, ou null quando o erro já apareceu num campo. */
 export function saveErrorMessage(error: ApiError | null): string | null {
-  if (error === null) return null;
-  if (firstInvalidField(serverFieldErrors(error)) !== null) return null;
-  if (error.code === NETWORK_ERROR_CODE) return messages.global.offline;
-  return messages.onboarding.saveFailed;
+  return saveFailureMessage(error, firstInvalidField(serverFieldErrors(error)) !== null);
+}
+
+/** Rascunho do passo 1 a partir da loja salva. Exemplo: draftFromStore(summary).menuType === 'burger' */
+export function draftFromStore(store: StoreSummary): StoreProfileDraft {
+  return { name: store.name, city: store.city, menuType: store.menuType, channels: store.channels };
 }
 
 /**
@@ -61,12 +70,44 @@ export function OnboardingStoreStep() {
           />
         </div>
         {alertMessage === null ? null : <Alert tone="error">{alertMessage}</Alert>}
-        <StoreProfileForm
-          isSaving={create.isSaving}
-          serverErrors={fieldErrors}
-          onValidSubmit={create.submit}
-        />
+        <SavedStoreGate>
+          {(initialDraft) => (
+            <StoreProfileForm
+              isSaving={create.isSaving}
+              serverErrors={fieldErrors}
+              onValidSubmit={create.submit}
+              initialDraft={initialDraft}
+            />
+          )}
+        </SavedStoreGate>
       </main>
+    </div>
+  );
+}
+
+// Voltando do passo 2 a loja já existe: espera o resumo e abre o formulário preenchido (o envio
+// cai no 409 STORE_ALREADY_EXISTS e segue ao próximo passo). Sem loja, abre vazio na hora.
+function SavedStoreGate(props: {
+  readonly children: (initialDraft: StoreProfileDraft) => ReactNode;
+}) {
+  const storeId = useMe().data?.store?.id ?? null;
+  const store = useStore(storeId);
+  if (storeId !== null && store.isPending) return <StoreFormSkeleton />;
+  return (
+    <>
+      {props.children(store.data === undefined ? EMPTY_STORE_PROFILE : draftFromStore(store.data))}
+    </>
+  );
+}
+
+function StoreFormSkeleton() {
+  return (
+    <div role="status" className="flex flex-col gap-4">
+      <span className="sr-only">{messages.global.loading}</span>
+      <Skeleton shape="text" />
+      <Skeleton shape="button" />
+      <Skeleton shape="text" />
+      <Skeleton shape="button" />
     </div>
   );
 }

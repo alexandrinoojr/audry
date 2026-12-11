@@ -1,7 +1,14 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { onboardingStepPath } from '../src/features/session/onboarding-step-path';
 import { messages } from '../src/lib/messages';
-import { apiErrorBody, FakeApiFetch, meBody, TEST_STORE } from './fakes/fake-api-fetch';
+import {
+  apiErrorBody,
+  FakeApiFetch,
+  meBody,
+  REFERENCE_PLANS_BODY,
+  TEST_STORE,
+} from './fakes/fake-api-fetch';
 import { renderApp } from './render-app';
 
 const CREATED_BODY = { store: TEST_STORE };
@@ -12,6 +19,7 @@ const STORE_SUMMARY_BODY = {
   menuType: 'burger',
   channels: { ifood: true, whatsapp: false, counter: false },
   onboardingCompletedAt: null,
+  ifoodPlan: null,
 };
 
 /** Sessão sem loja; depois do cadastro o /me já traz a loja (a fila do fake repete a última). */
@@ -22,7 +30,8 @@ function fakeForStep(): FakeApiFetch {
       { status: 200, body: meBody() },
       { status: 200, body: meBody('csrf', AFTER_CREATE) },
     )
-    .on(`GET /stores/${TEST_STORE.id}`, { status: 200, body: STORE_SUMMARY_BODY });
+    .on(`GET /stores/${TEST_STORE.id}`, { status: 200, body: STORE_SUMMARY_BODY })
+    .on('GET /reference/ifood-plans', { status: 200, body: REFERENCE_PLANS_BODY });
 }
 
 async function openStep(fake: FakeApiFetch) {
@@ -108,7 +117,7 @@ describe('Passo 1 do cadastro: estados (UI Considerations)', () => {
       channels: { ifood: true, whatsapp: false, counter: false },
     });
     held.release();
-    await waitFor(() => expect(router.state.location.pathname).toBe('/'));
+    await waitFor(() => expect(router.state.location.pathname).toBe(onboardingStepPath('plan')));
   });
 
   it('422 com fields.channels põe o erro no grupo de canais', async () => {
@@ -151,7 +160,7 @@ describe('Passo 1 do cadastro: estados (UI Considerations)', () => {
     fillValidStore();
     fireEvent.click(submitButton());
 
-    await waitFor(() => expect(router.state.location.pathname).toBe('/'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/cadastro/2'));
   });
 
   it('cabeçalho do cadastro tem "Sair da conta", que encerra a sessão (CONTA-05)', async () => {

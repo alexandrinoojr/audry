@@ -95,7 +95,7 @@ export const TEST_STORE = {
 /** O que muda entre sessões de teste: a loja e o passo do cadastro. */
 export interface MeBodyOptions {
   readonly store?: { readonly id: string; readonly name: string } | null;
-  readonly nextStep?: 'store' | 'plan' | 'home';
+  readonly nextStep?: 'store' | 'plan' | 'promotions' | 'home';
 }
 
 /**
@@ -110,3 +110,18 @@ export function meBody(csrfToken = 'csrf-test', options: MeBodyOptions = {}): un
     csrfToken,
   };
 }
+
+/** Corpo de `GET /reference/ifood-plans` como a API devolve (D-06: os números vêm do back-end). */
+export const REFERENCE_PLANS_BODY = {
+  plans: [
+    { planType: 'basic', commissionRate: '0.1200' },
+    { planType: 'delivery', commissionRate: '0.2300' },
+  ],
+} as const;
+
+/** Plano Entrega vigente, como o resumo da loja devolve. */
+export const DELIVERY_PLAN = {
+  planType: 'delivery',
+  commissionRate: '0.2300',
+  validFromDate: '2026-12-11',
+} as const;

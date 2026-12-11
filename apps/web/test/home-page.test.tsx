@@ -1,13 +1,16 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { messages } from '../src/lib/messages';
-import { FakeApiFetch, meBody, TEST_STORE } from './fakes/fake-api-fetch';
+import { DELIVERY_PLAN, FakeApiFetch, meBody, TEST_STORE } from './fakes/fake-api-fetch';
 import { renderApp } from './render-app';
 
 const STORE_ROUTE = `GET /stores/${TEST_STORE.id}`;
 const HOME_SESSION = { store: TEST_STORE, nextStep: 'home' } as const;
 
-function storeSummaryBody(name: string = TEST_STORE.name): unknown {
+function storeSummaryBody(
+  name: string = TEST_STORE.name,
+  ifoodPlan: typeof DELIVERY_PLAN | null = DELIVERY_PLAN,
+): unknown {
   return {
     id: TEST_STORE.id,
     name,
@@ -15,6 +18,7 @@ function storeSummaryBody(name: string = TEST_STORE.name): unknown {
     menuType: 'burger',
     channels: { ifood: true, whatsapp: true, counter: false },
     onboardingCompletedAt: '2026-12-11T15:00:00.000Z',
+    ifoodPlan,
   };
 }
 
@@ -95,5 +99,28 @@ describe('HomePage (D-18)', () => {
     renderApp('/', fake);
 
     await waitFor(() => expect(screen.getByText(longName).className).toContain('wrap-anywhere'));
+  });
+});
+
+describe('HomePage: linha Plano (D-08, UI Considerations)', () => {
+  it('com plano: "Plano Entrega · comissão 23%" sem o selo de atenção', async () => {
+    renderApp('/', fakeWithSession().on(STORE_ROUTE, { status: 200, body: storeSummaryBody() }));
+    const card = await screen.findByRole('region', { name: messages.home.storeCardTitle });
+
+    expect(within(card).getByText(messages.home.planLabel)).toBeDefined();
+    expect(within(card).getByText('Plano Entrega · comissão 23%')).toBeDefined();
+    expect(within(card).queryByText(messages.home.planPending)).toBeNull();
+    expect(within(card).queryByRole('link', { name: messages.home.informPlan })).toBeNull();
+  });
+
+  it('sem plano: selo "Plano a confirmar", a frase e "Informar plano" → /minha-loja#plano', async () => {
+    const body = storeSummaryBody(TEST_STORE.name, null);
+    renderApp('/', fakeWithSession().on(STORE_ROUTE, { status: 200, body }));
+    const card = await screen.findByRole('region', { name: messages.home.storeCardTitle });
+    const inform = within(card).getByRole('link', { name: messages.home.informPlan });
+
+    expect(within(card).getByText(messages.home.planPending)).toBeDefined();
+    expect(within(card).getByText(messages.home.planPendingBody)).toBeDefined();
+    expect(inform.getAttribute('href')).toBe('/minha-loja#plano');
   });
 });

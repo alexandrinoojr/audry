@@ -29,6 +29,8 @@ export interface StoreProfileFormProps {
   /** Erros de campo do 422 da API; quando mudam, aparecem e o foco vai ao primeiro. */
   readonly serverErrors: StoreProfileErrors;
   readonly onValidSubmit: (input: StoreProfileInput) => void;
+  /** Loja já salva ("Voltar ao passo anterior" do passo 2): o formulário abre preenchido. */
+  readonly initialDraft?: StoreProfileDraft;
 }
 
 type DraftValidation =
@@ -71,7 +73,7 @@ function focusFirstInvalid(refs: FieldRefs, errors: StoreProfileErrors): void {
  * Exemplo: <StoreProfileForm isSaving={create.isSaving} serverErrors={errors} onValidSubmit={create.submit} />
  */
 export function StoreProfileForm(props: StoreProfileFormProps) {
-  const form = useStoreProfileDraft();
+  const form = useStoreProfileDraft(props.initialDraft ?? EMPTY_STORE_PROFILE);
   const refs = useFieldRefs();
   useServerErrors(props.serverErrors, form.setErrors, refs);
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {
@@ -114,8 +116,8 @@ function useServerErrors(
 
 type StoreProfileDraftState = ReturnType<typeof useStoreProfileDraft>;
 
-function useStoreProfileDraft() {
-  const [draft, setDraft] = useState<StoreProfileDraft>(EMPTY_STORE_PROFILE);
+function useStoreProfileDraft(initialDraft: StoreProfileDraft) {
+  const [draft, setDraft] = useState<StoreProfileDraft>(initialDraft);
   const [errors, setErrors] = useState<StoreProfileErrors>({});
   function revalidate(field: StoreProfileField, next: StoreProfileDraft): void {
     const fieldError = validateDraft(next).errors[field];

@@ -14,17 +14,19 @@ const STORE_NAME = 'Hamburgueria do Bairro';
 const HOME_TITLE = 'Falta só trazer seus números';
 const STEP_TIMEOUT_MS = 20_000;
 
-function waitForPath(page, path, label) {
+/** Espera a URL da página chegar a `path` (também usado pelo fluxo `plan`). */
+export function waitForPath(page, path, label) {
   return page.waitFor(`location.pathname === ${JSON.stringify(path)}`, STEP_TIMEOUT_MS, label);
 }
 
-function waitForText(page, text) {
+/** Espera o texto aparecer na página. */
+export function waitForText(page, text) {
   const expression = `document.body.innerText.includes(${JSON.stringify(text)})`;
   return page.waitFor(expression, STEP_TIMEOUT_MS, text);
 }
 
 /** Preenche o passo 1 como o dono faria: digita, toca nos cartões e no botão. */
-async function fillStoreStep(page) {
+export async function fillStoreStep(page) {
   await page.typeInto('input[name="name"]', STORE_NAME);
   await page.typeInto('input[name="city"]', 'Campinas');
   await page.click('text=Hamburgueria');

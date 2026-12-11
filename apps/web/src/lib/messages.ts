@@ -72,6 +72,32 @@ export const messages = {
     menuType: 'Escolha o tipo de cardápio.',
     channels: 'Marque pelo menos um lugar onde você vende.',
   },
+  planStep: {
+    documentTitle: 'Passo 2 de 3 · Plano do iFood — Audry',
+    title: 'Qual é o seu plano no iFood?',
+    body: 'Com o plano e a comissão, a Audry vê se o iFood cobrou mais do que o combinado.',
+    commissionLabel: 'Comissão do seu contrato',
+    commissionHint: 'Valor de referência. Confira no seu contrato.',
+    // Variação do texto do UI-SPEC: sem valor de referência da API, a dica não diz "Valor de referência".
+    commissionHintNoReference: 'Confira no seu contrato.',
+    skip: 'Faço depois',
+    unknownPlan: 'Não sei meu plano',
+    unknownNotice:
+      'Tudo bem. Marcamos como plano a confirmar. Quando achar, volte aqui ou em Minha loja.',
+    submit: 'Continuar para as promoções',
+    back: 'Voltar ao passo anterior',
+    // Texto novo (não está no UI-SPEC): assunto do HelpLink do passo 2.
+    helpTopic: 'onde achar o seu plano no iFood',
+    validFromLabel: 'Vale desde',
+    validFromToggle: 'Mudou de plano? Informe desde quando',
+  },
+  planStepErrors: {
+    planType: 'Escolha um plano, ou toque em “Faço depois”.',
+    commission: 'Digite um número de 0 a 100. Exemplo: 12,5.',
+    // Texto novo (não está no UI-SPEC): data do "Vale desde" recusada (Minha loja, plan 01-14).
+    validFrom: 'Confira a data. Ela não pode ser no futuro nem antes do cadastro da loja.',
+  },
+  ifoodPlanTypes: { basic: 'Plano Básico', delivery: 'Plano Entrega' },
   menuTypes: {
     burger: 'Hamburgueria',
     acai: 'Açaí',
@@ -94,6 +120,11 @@ export const messages = {
     menuTypeLabel: 'Cardápio',
     channelsLabel: 'Onde vende',
     editStore: 'Editar minha loja',
+    planLabel: 'Plano',
+    planValue: (planName: string, percent: string): string => `${planName} · comissão ${percent}%`,
+    planPending: 'Plano a confirmar',
+    planPendingBody: 'Sem o plano, a Audry não consegue dizer se a comissão veio certa.',
+    informPlan: 'Informar plano',
     loadFailed: 'Não deu para carregar agora. Seus dados estão salvos. Tente de novo.',
     // Texto novo (não está no UI-SPEC): assunto do HelpLink da Início.
     helpTopic: 'primeiros passos na Audry',

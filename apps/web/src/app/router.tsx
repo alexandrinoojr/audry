@@ -2,6 +2,7 @@ import { createBrowserRouter, type RouteObject } from 'react-router';
 import { ConfirmMagicLinkPage } from '../features/auth/containers/ConfirmMagicLinkPage';
 import { LoginPage } from '../features/auth/containers/LoginPage';
 import { HomePage } from '../features/home/containers/HomePage';
+import { OnboardingPlanStep } from '../features/onboarding/containers/OnboardingPlanStep';
 import { OnboardingStoreStep } from '../features/onboarding/containers/OnboardingStoreStep';
 import { OnboardingRedirect } from '../features/session/containers/OnboardingRedirect';
 import { RequireSession } from '../features/session/containers/RequireSession';
@@ -24,6 +25,7 @@ export const APP_ROUTES: RouteObject[] = [
         children: [
           { index: true, element: <HomePage /> },
           { path: 'cadastro/1', element: <OnboardingStoreStep /> },
+          { path: 'cadastro/2', element: <OnboardingPlanStep /> },
         ],
       },
     ],
