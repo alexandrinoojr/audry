@@ -39,7 +39,50 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. No primeiro login o dono informa nome da loja, cidade, tipo de cardápio e canais, depois o plano do iFood (Básico ou Entrega) com a comissão do contrato e as promoções que ele mesmo ativou, e a rota de onboarding cria perfil, loja e vínculo de membro; ele edita plano e promoções em "Minha loja"; os artigos 2 (plano do iFood) e 3 (promoções) do manual estão publicados.
   5. Como usuário da loja A, qualquer tentativa de ler, alterar ou apagar dados da loja B falha (RLS ativa em 100% das tabelas e rota com ID de outra loja responde 404), provado por teste automatizado que roda na CI.
   6. O visitante abre a landing de vendas (site estático `apps/site`), vê o produto explicado com animações em HTML/CSS das telas (dados fictícios, `prefers-reduced-motion` respeitado), os planos com "15 dias grátis, sem cartão" e a garantia, e toca em "Entrar" no canto superior direito para chegar ao login; Lighthouse ≥ 90 em desempenho e acessibilidade, com os textos aprovados pelo dono.
-**Plans**: TBD
+**Plans:** 16 plans
+
+Plans:
+**Wave 1**
+- [ ] 01-01-PLAN.md — Manifestos do monorepo com versões exatas e checkpoint de legitimidade das dependências
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 01-02-PLAN.md — Worker único (app + /api) com headers seguros, config falha fechada, erros/logs e gitleaks no pré-commit
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 01-03-PLAN.md — Supabase local: papéis, profiles/stores/members com RLS, onboarding atômico, sessão ativa e Auth em pt-BR
+- [ ] 01-04-PLAN.md — Tokens da marca e landing Astro (seções, planos de site.ts, _headers, SEO, csp-lint)
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 01-06-PLAN.md — Sessão BFF: código do e-mail, cookies, /me, refresh com rotação, logout, CSRF e Origin
+- [ ] 01-07-PLAN.md — Animações A1–A3, imagem OG, Lighthouse ≥ 90 e aprovação dos textos pelo dono (D-17)
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [ ] 01-05-PLAN.md — `pnpm test` nos pacotes, plano vigente em packages/auditoria e CI do GitHub Actions
+- [ ] 01-08-PLAN.md — Limite de envios por Durable Object, Google por PKCE e confirmação do link mágico
+- [ ] 01-09-PLAN.md — Login no app (código, Google, link), sessão só em cookies, sair da conta e guarda de UI
+- [ ] 01-10-PLAN.md — Manual 1–3, páginas /ajuda, adendo da ADR-001, redação de requisitos e guia de setup do dono
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [ ] 01-11-PLAN.md — Passo 1 do cadastro, POST /onboarding, Início e leitura da loja com 404 anti-IDOR
+
+**Wave 7** *(blocked on Wave 6 completion)*
+- [ ] 01-12-PLAN.md — Plano do iFood: histórico com RLS, comissão de referência, passo 2 e linha na Início
+
+**Wave 8** *(blocked on Wave 7 completion)*
+- [ ] 01-13-PLAN.md — Promoções: tabelas com RLS, encerrar/remover, passo 3 e conclusão do cadastro
+
+**Wave 9** *(blocked on Wave 8 completion)*
+- [ ] 01-14-PLAN.md — Minha loja, casca do app com sair em toda tela, telas de erro, manifesto e prova IDOR de todas as rotas
+
+**Wave 10** *(blocked on Wave 9 completion)*
+- [ ] 01-15-PLAN.md — Deploy do dev: config, checkpoint [BLOCKING] do dono (contas, segredos, db push) e smoke remoto
+
+**Wave 11** *(blocked on Wave 10 completion)*
+- [ ] 01-16-PLAN.md — Prints do manual, teste em Android/iPhone, revisão de segurança §9 e memória viva
+
+**Cross-cutting constraints:** <!-- gsd:generated -->
+- Rótulos de botão em 320 px quebram em até 2 linhas e nunca são cortados (UI Considerations: long-text interactive-control)
+
 **UI hint**: yes
 
 ### Phase 2: Importação do relatório
