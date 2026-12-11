@@ -1,8 +1,6 @@
 import { OnboardingCreatedSchema } from '@audry/contracts/onboarding';
 import { describe, expect, it } from 'vitest';
-import { createCsrfToken } from '../src/shared/security/csrf-token';
-import { buildValidTestEnv } from './fakes/fake-env';
-import { APP_TEST_ORIGIN, OWNER_IDENTITY, TestApi } from './fakes/test-deps';
+import { APP_TEST_ORIGIN, mutationHeaders, OWNER_IDENTITY, TestApi } from './fakes/test-deps';
 
 const ONBOARDING_PATH = '/api/v1/onboarding';
 
@@ -14,16 +12,6 @@ function validStoreBody(): Record<string, unknown> {
     city: 'Campinas',
     menuType: 'burger',
     channels: { ifood: true, whatsapp: false, counter: false },
-  };
-}
-
-async function mutationHeaders(cookie: string): Promise<Record<string, string>> {
-  const csrfKey = buildValidTestEnv().CSRF_SIGNING_KEY ?? '';
-  return {
-    origin: APP_TEST_ORIGIN,
-    'content-type': 'application/json',
-    'x-csrf-token': await createCsrfToken(OWNER_IDENTITY.sessionId, csrfKey),
-    cookie,
   };
 }
 

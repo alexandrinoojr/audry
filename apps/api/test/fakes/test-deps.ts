@@ -4,6 +4,7 @@ import type { VerifiedAccessToken } from '../../src/modules/auth/application/tok
 import { createConfigLoader } from '../../src/shared/config';
 import type { AppEnv } from '../../src/shared/http/app-env';
 import type { RequestServices } from '../../src/shared/http/request-services';
+import { createCsrfToken } from '../../src/shared/security/csrf-token';
 import { FakeAuthGateway } from './fake-auth-gateway';
 import { FakeClock } from './fake-clock';
 import { buildValidTestEnv, type TestEnv } from './fake-env';
@@ -80,6 +81,20 @@ export function preLoginHeaders(extra: Record<string, string> = {}): Record<stri
     'x-audry-client': 'web',
     'content-type': 'application/json',
     ...extra,
+  };
+}
+
+/**
+ * Headers de uma mutação com sessão (`protectedMutation`): Origin, JSON, X-CSRF-Token ligado à
+ * sessão do dono e o Cookie do access. Exemplo: await mutationHeaders(api.signIn())
+ */
+export async function mutationHeaders(cookie: string): Promise<Record<string, string>> {
+  const csrfKey = buildValidTestEnv().CSRF_SIGNING_KEY ?? '';
+  return {
+    origin: APP_TEST_ORIGIN,
+    'content-type': 'application/json',
+    'x-csrf-token': await createCsrfToken(OWNER_IDENTITY.sessionId, csrfKey),
+    cookie,
   };
 }
 
