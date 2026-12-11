@@ -4,10 +4,10 @@ current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
 stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-12-11T13:37:26.846Z"
+last_updated: "2026-12-11T13:43:41.597Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: db41880a634d5e2dcc1d9fdaf013303edb0d1bca
+state_head: 8c980fcec5bcfca098ea813c29ce0f1cc0c4baf9
 progress:
   total_phases: 10
   completed_phases: 0
@@ -70,6 +70,7 @@ Recent decisions affecting current work:
 - [Roadmap]: Lucro (Fase 5) depende só da importação, mas fica depois da Recuperação para fechar primeiro o caminho do valor achado
 - [Roadmap]: E-mail encaminhado (IMPT-06) é uma fase própria e pequena (Fase 7); Avisos ficam por último (Fase 10)
 - [Phase 01]: wrangler pinned to 4.172.1 and jsdom to 31.1.0 (24 h minimumReleaseAge); owner approved full dependency list (T-01-SC)
+- [Phase 01]: packageManager pinned to pnpm@12.17.0 (owner-approved): Windows App Control blocks the pnpm 12.29.0 native exe
 
 ### Pending Todos
 
