@@ -1,0 +1,63 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": null,
+  "phases": [
+    {
+      "number": "1",
+      "name": "Fundação + Conta e loja",
+      "status": "pending"
+    },
+    {
+      "number": "2",
+      "name": "Importação do relatório",
+      "status": "pending"
+    },
+    {
+      "number": "3",
+      "name": "Achados",
+      "status": "pending"
+    },
+    {
+      "number": "4",
+      "name": "Recuperação guiada",
+      "status": "pending"
+    },
+    {
+      "number": "5",
+      "name": "Lucro de verdade e simulador de preço",
+      "status": "pending"
+    },
+    {
+      "number": "6",
+      "name": "PWA: app no celular",
+      "status": "pending"
+    },
+    {
+      "number": "7",
+      "name": "Relatório por e-mail encaminhado",
+      "status": "pending"
+    },
+    {
+      "number": "8",
+      "name": "Assinatura, teste grátis e planos",
+      "status": "pending"
+    },
+    {
+      "number": "9",
+      "name": "Ajuda, privacidade e exclusão de conta",
+      "status": "pending"
+    },
+    {
+      "number": "10",
+      "name": "Avisos: push, WhatsApp e e-mail",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 1 of 10 · 0% · executing"
+  },
+  "updated_at": "2026-12-11T09:46:31.897Z"
+}
