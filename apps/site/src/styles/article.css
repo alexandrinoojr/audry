@@ -1,0 +1,46 @@
+/*
+  Corpo dos artigos do manual (/ajuda/SLUG). O HTML vem do Markdown de docs/manual, sem
+  classes, então o estilo é por elemento dentro de .manual-article, sempre com os tokens do
+  tema café (@apply), sem valor arbitrário e sem style= (CSP sem 'unsafe-inline').
+*/
+@layer components {
+  .manual-article > * + * {
+    @apply mt-4;
+  }
+
+  .manual-article h1 {
+    @apply text-heading font-bold text-text;
+  }
+
+  .manual-article h2 {
+    @apply mt-12 text-heading font-bold text-text;
+  }
+
+  .manual-article h3 {
+    @apply mt-8 text-body font-bold text-text;
+  }
+
+  .manual-article ol {
+    @apply list-decimal pl-6;
+  }
+
+  .manual-article ul {
+    @apply list-disc pl-6;
+  }
+
+  .manual-article li + li {
+    @apply mt-2;
+  }
+
+  .manual-article a {
+    @apply font-bold text-link underline;
+  }
+
+  .manual-article img {
+    @apply rounded-lg border border-border;
+  }
+
+  .manual-article > p:last-child {
+    @apply mt-12 text-label text-text-muted;
+  }
+}

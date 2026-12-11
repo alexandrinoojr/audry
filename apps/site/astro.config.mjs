@@ -1,6 +1,6 @@
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'astro/config';
+import { defineConfig, passthroughImageService } from 'astro/config';
 import { edgeFiles } from './integrations/edge-files.ts';
 import { parseSiteBuildEnv } from './src/build-env.ts';
 
@@ -14,6 +14,14 @@ export default defineConfig({
   site: buildEnv.siteUrl,
   build: {
     inlineStylesheets: 'never',
+  },
+  // Páginas /ajuda (manual em Markdown): o realce de código gera style= inline e quebraria a
+  // CSP; e as imagens dos artigos passam sem otimização, sem depender do sharp (nativo).
+  markdown: {
+    syntaxHighlight: false,
+  },
+  image: {
+    service: passthroughImageService(),
   },
   vite: {
     plugins: [tailwindcss()],

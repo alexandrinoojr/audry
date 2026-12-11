@@ -1,0 +1,26 @@
+---
+// Casca de um artigo do manual (/ajuda/SLUG, bloco 11): reaproveita a BaseLayout (CSP, SEO,
+// canonical, "pular para o conteúdo") e o cabeçalho da landing com o "Entrar". As âncoras do
+// cabeçalho voltam para as seções da landing ("/#secao"). Largura de leitura (max-w-prose).
+// O h1 é o "#" do próprio Markdown, então esta casca não cria outro.
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  siteUrl: string;
+  appUrl: string;
+}
+
+const { title, description, siteUrl, appUrl } = Astro.props;
+---
+
+<BaseLayout title={`${title} · Ajuda da Audry`} description={description} siteUrl={siteUrl}>
+  <SiteHeader slot="header" appUrl={appUrl} sectionLinkBase="/" />
+  <article class="manual-article mx-auto max-w-prose px-4 py-12 md:px-6">
+    <slot />
+  </article>
+  <SiteFooter slot="footer" appUrl={appUrl} />
+</BaseLayout>

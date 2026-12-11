@@ -1,0 +1,29 @@
+---
+// Uma página estática por artigo do manual (bloco 11, regra 3): é o que o "?" de cada tela do
+// app abre (VITE_SITE_URL + /ajuda/ + slug). O slug é o nome do arquivo em docs/manual sem a
+// extensão, por exemplo /ajuda/01-primeiros-passos.
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import { parseSiteBuildEnv } from '../../build-env.ts';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { readArticleDescription, readArticleTitle } from '../../lib/manual-article.ts';
+
+export const getStaticPaths = (async () => {
+  const articles = await getCollection('manual');
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}) satisfies GetStaticPaths;
+
+const { article } = Astro.props;
+const markdown = article.body ?? '';
+const { Content } = await render(article);
+const { appUrl, siteUrl } = parseSiteBuildEnv(process.env);
+---
+
+<ArticleLayout
+  title={readArticleTitle(markdown)}
+  description={readArticleDescription(markdown)}
+  siteUrl={siteUrl}
+  appUrl={appUrl}
+>
+  <Content />
+</ArticleLayout>
