@@ -23,3 +23,9 @@ allowBuilds:
 # Recusa resolver para uma versão com menos garantias de proveniência do que a anterior (T-01-02).
 # minimumReleaseAge fica no padrão do pnpm 12 (1440 min = 24 h).
 trustPolicy: no-downgrade
+
+# Exceção única, só nesta versão exata (aprovada pelo dono em 2026-12-11, plan 01-02):
+# o time chrome-devtools-npm do Google publica a linha 157.x do chromium-bidi à mão, sem
+# proveniência, e ela chega por @lhci/cli -> lighthouse -> puppeteer-core. Não use curinga.
+trustPolicyExclude:
+  - 'chromium-bidi@157.0.8090-0'
