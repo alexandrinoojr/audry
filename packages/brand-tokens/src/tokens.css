@@ -1,0 +1,108 @@
+/*
+  Tema café da Audry: fonte única de cores, espaçamento, tipografia, raios e larguras
+  para o Tailwind 4 do app (apps/web) e do site (apps/site).
+
+  Uso: depois de `@import "tailwindcss";`, faça `@import "@audry/brand-tokens/tokens.css";`.
+  Exemplo: `<p class="bg-background text-text p-4">` (fundo leite, texto espresso, 16px).
+
+  `@theme static` emite todas as variáveis no CSS final, mesmo as que nenhuma classe usa
+  (o gerador de imagens e testes leem as cores por nome). Cada namespace é zerado antes
+  (`initial`) para que só estes tokens gerem classes: `p-5`, `text-red-500` ou `rounded-sm`
+  simplesmente não existem. Valores arbitrários entre colchetes são proibidos (skill frontend).
+  Origem dos valores: docs/design/identidade-visual.md, skill frontend §0 e 01-UI-SPEC.md.
+*/
+@theme static {
+  --color-*: initial;
+  --spacing: initial;
+  --spacing-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --container-*: initial;
+  --shadow-*: initial;
+
+  /* Cores (nomes da skill frontend §0; termo do UI-SPEC no comentário) */
+  --color-text: #2b1a12; /* espresso: texto principal */
+  --color-text-muted: #7a6656; /* texto-suave: dicas, texto secundário, borda de campo */
+  --color-brand: #7a5135; /* torrado: marca, mascote, botão primary, selecionado */
+  --color-brand-strong: #4e3020; /* torrado-escuro: hover e pressionado do primary */
+  --color-link: #6a4329; /* torrado-link: links, secondary, ghost, anel de foco */
+  --color-surface: #ffffff; /* surface: cartões, campos, texto do botão primary */
+  --color-surface-soft: #f3e9dd; /* cafe-com-leite: dicas, seções alternadas, garantia */
+  --color-background: #fbf7f2; /* leite: fundo do app e da landing */
+  --color-border: #e2cfb6; /* crema: bordas decorativas, trilhos, skeleton */
+  --color-surface-inverse: #2b1a12; /* espresso: menu lateral e rodapé */
+  --color-text-inverse: #fbf7f2; /* leite: texto sobre espresso */
+  --color-text-inverse-muted: #e2cfb6; /* crema: texto secundário e foco sobre espresso */
+
+  /* Verde é sempre dinheiro. */
+  --color-feedback-money: #3f7d4e; /* folha: número achado, lucro, "Recuperado" */
+  --color-feedback-money-text: #2c5a37; /* folha escuro: texto de dinheiro */
+  --color-feedback-money-bg: #e3eedf; /* folha claro: fundo do selo money */
+
+  /* Vermelho é sempre perda. */
+  --color-feedback-loss: #b3261e; /* cereja: perda, prejuízo, botão danger */
+  --color-feedback-loss-text: #8e1d17; /* cereja escuro: texto de perda */
+  --color-feedback-loss-bg: #f6e1dc; /* cereja claro: fundo do selo loss */
+
+  --color-feedback-warning: #c98a2e; /* caramelo: só faixa decorativa, nunca texto */
+  --color-feedback-warning-text: #6a4210; /* caramelo escuro: texto de atenção */
+  --color-feedback-warning-bg: #f3e0bd; /* caramelo claro: fundo do selo warning */
+
+  /*
+    Erro de formulário (decisão 11 do dono, pendente): trocar aqui para mudar a cor de erro.
+    Todo componente de erro usa só estes dois tokens, nunca feedback-loss, para que a troca
+    (por exemplo, espresso + ícone) aconteça em um lugar só. Hoje apontam para o cereja.
+  */
+  --color-error-text: #8e1d17;
+  --color-error-border: #b3261e;
+
+  /* Espaçamento fechado, base 4px: p-3 = 12px; nada fora da escala gera classe. */
+  --spacing-0: 0rem;
+  --spacing-1: 0.25rem; /* 4px */
+  --spacing-2: 0.5rem; /* 8px */
+  --spacing-3: 0.75rem; /* 12px */
+  --spacing-4: 1rem; /* 16px */
+  --spacing-6: 1.5rem; /* 24px */
+  --spacing-8: 2rem; /* 32px */
+  --spacing-12: 3rem; /* 48px, também altura de controle lg */
+  --spacing-16: 4rem; /* 64px */
+  --spacing-24: 6rem; /* 96px */
+  --spacing-11: 2.75rem; /* 44px: só altura de alvo de toque md (exceção declarada no UI-SPEC) */
+
+  /* Tipografia: quatro tamanhos e dois pesos (UI-SPEC, Typography). */
+  --font-sans:
+    "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+  --text-label: 0.875rem; /* 14px: rótulos, dicas, erros, selos, legendas */
+  --text-label--line-height: 1.5;
+  --text-body: 1rem; /* 16px: corpo, campos, botões */
+  --text-body--line-height: 1.5;
+  --text-heading: 1.875rem; /* 30px: h1 do app, h2 da landing, preço */
+  --text-heading--line-height: 1.2;
+  --text-display: 3rem; /* 48px: número de destaque, h1 da landing a partir de md */
+  --text-display--line-height: 1.2;
+  --text-display--letter-spacing: -0.02em;
+
+  /* Raios: md campo/botão, lg cartão, xl tela desenhada, 2xl moldura; rounded-full é nativo. */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+
+  /* Larguras máximas de conteúdo (max-w-prose é nativo, 65ch). */
+  --container-md: 28rem; /* login */
+  --container-xl: 36rem; /* cadastro */
+  --container-3xl: 48rem; /* páginas do app */
+  --container-5xl: 64rem; /* landing */
+
+  /* Única sombra: folha, diálogo e moldura do celular (espresso a 12%). */
+  --shadow-overlay: 0 8px 24px rgb(43 26 18 / 0.12);
+}
+
+/* Área segura do iPhone (barra de abas e rodapé fixo), sem valor arbitrário. */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
