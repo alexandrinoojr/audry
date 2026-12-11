@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 1
+open_count: 3
 waived_count: 0
 fixed_count: 1
-total_count: 2
-last_updated: 2026-12-11T19:53:04.122Z
+total_count: 4
+last_updated: 2026-12-11T20:18:09.721Z
 ---
 
 # Broken Windows Ledger
@@ -17,6 +17,8 @@ last_updated: 2026-12-11T19:53:04.122Z
 |----|-------|------|------|------|-------------|--------|--------|-------------|-------------|
 | 1 | 01 | unrun-verify | packages/db/vitest.integration.config.ts |  | 01-03: pnpm db:start e pnpm test:db (isolamento, catalogo RLS, onboarding, perfil, sessao) nao rodaram: Docker Desktop parado na execucao; rodar com o Docker aberto antes de fechar a fase | fixed |  | 2026-12-11T14:48:07.267Z | 2026-12-11T15:20:27.980Z |
 | 2 | 01 | stub | apps/web/src/app/router.tsx | 7 | SignedInPlaceholder na rota / autenticada; trocado pelo cadastro (01-11) e pela casca do app (01-14) | open |  | 2026-12-11T19:53:04.122Z |  |
+| 3 | 01 | stub | apps/web/src/features/home/components/StoreSummaryCard.tsx |  | Editar minha loja aponta para /minha-loja, tela que so nasce na plan 01-14 (ate la o router nao tem a rota) | open |  | 2026-12-11T20:18:08.847Z |  |
+| 4 | 01 | stub | apps/web/src/features/session/onboarding-step-path.ts |  | nextStep plan leva a / ate a tela /cadastro/2 nascer na plan 01-12 | open |  | 2026-12-11T20:18:09.721Z |  |
 
 ````json
 [
@@ -43,6 +45,32 @@ last_updated: 2026-12-11T19:53:04.122Z
     "status": "open",
     "reason": "",
     "recorded_at": "2026-12-11T19:53:04.122Z",
+    "resolved_at": null,
+    "milestone": null
+  },
+  {
+    "id": 3,
+    "kind": "stub",
+    "phase": "01",
+    "file": "apps/web/src/features/home/components/StoreSummaryCard.tsx",
+    "line": null,
+    "description": "Editar minha loja aponta para /minha-loja, tela que so nasce na plan 01-14 (ate la o router nao tem a rota)",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-11T20:18:08.847Z",
+    "resolved_at": null,
+    "milestone": null
+  },
+  {
+    "id": 4,
+    "kind": "stub",
+    "phase": "01",
+    "file": "apps/web/src/features/session/onboarding-step-path.ts",
+    "line": null,
+    "description": "nextStep plan leva a / ate a tela /cadastro/2 nascer na plan 01-12",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-11T20:18:09.721Z",
     "resolved_at": null,
     "milestone": null
   }

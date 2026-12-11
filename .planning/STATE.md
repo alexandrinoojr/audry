@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-09-PLAN.md
-last_updated: "2026-12-11T19:53:15.808Z"
+stopped_at: Completed 01-11-PLAN.md
+last_updated: "2026-12-11T20:19:49.808Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: 212acbf7c9565d4589d769e9741b778d8c60a8d5
+state_head: "0baa2b4ffc4859692e9a6f7e8af2f4f2df3ae8f7"
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 10
+  completed_plans: 11
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 11 of 16
+Plan: 12 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -66,6 +66,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P05 | 25min | 2 tasks | 7 files |
 | Phase 01 P10 | 45min | 3 tasks | 20 files |
 | Phase 01 P09 | 50min | 3 tasks | 58 files |
+| Phase 01 P11 | 22 min | 3 tasks | 70 files |
 
 ## Accumulated Context
 
@@ -104,6 +105,8 @@ Recent decisions affecting current work:
 - [Phase 01]: 01-10: CONTA-04 wording says __Host- access and __Secure- refresh with restricted Path; CSRF is a session-bound HMAC header, not a cookie
 - [Phase 01]: api-client renova a sessão em qualquer 401 fora de /auth/* (o cookie de access some junto com o JWT em 15 min); onSessionLost só quando o refresh responde SESSION_EXPIRED
 - [Phase 01]: Cliente HTTP injetado por contexto (AppProviders/useApiClient); ui-guard.test.ts trava convenções de UI em apps/web/src
+- [Phase 01]: 01-11: mínimo de um canal num .refine do channels (Zod 4 não roda o refine do objeto quando outro campo falhou); nextStep plan leva a / até a 01-12 criar /cadastro/2
+- [Phase 01]: 01-11: GET /api/v1/stores/:storeId responde o mesmo 404 para id malformado, inexistente e de outro dono; nome e foto do perfil só do JWT verificado (foto só de lh3.googleusercontent.com)
 
 ### Pending Todos
 
@@ -131,6 +134,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11T19:53:15.687Z
-Stopped at: Completed 01-09-PLAN.md
+Last session: 2026-12-11T20:19:49.675Z
+Stopped at: Completed 01-11-PLAN.md
 Resume file: None
