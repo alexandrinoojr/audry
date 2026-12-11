@@ -25,7 +25,9 @@ A Audry nunca pede a senha do seu Portal do iFood. Você mesmo olha e digita aqu
 3. Confira esse número no seu contrato. Se for diferente, troque pelo seu. Use vírgula, por exemplo: 12,5.
 4. Toque em **Continuar para as promoções**.
 
-O valor de referência é só um ponto de partida. Quem manda é o número do seu contrato.
+O valor de referência é só um ponto de partida. Quem manda é o número do seu contrato. Se o campo vier vazio, digite a comissão do seu contrato.
+
+O plano informado no cadastro vale desde o dia em que você cadastrou a loja.
 
 ## Não sabe o seu plano?
 
