@@ -86,11 +86,27 @@ export function apiErrorBody(code: string, fields?: Record<string, string>): unk
   return { error: { code, traceId: 'trace-test', ...(fields === undefined ? {} : { fields }) } };
 }
 
-/** Corpo válido de `GET /me` (MeResponseSchema). */
-export function meBody(csrfToken = 'csrf-test'): unknown {
+/** Loja fictícia do dono de teste (UUID v4 válido). */
+export const TEST_STORE = {
+  id: '33333333-3333-4333-8333-333333333333',
+  name: 'Hamburgueria do Bairro',
+} as const;
+
+/** O que muda entre sessões de teste: a loja e o passo do cadastro. */
+export interface MeBodyOptions {
+  readonly store?: { readonly id: string; readonly name: string } | null;
+  readonly nextStep?: 'store' | 'plan' | 'home';
+}
+
+/**
+ * Corpo válido de `GET /me` (MeResponseSchema). Sem opções: sessão sem loja, no passo 1.
+ * Exemplo: meBody('csrf', { store: TEST_STORE, nextStep: 'home' })
+ */
+export function meBody(csrfToken = 'csrf-test', options: MeBodyOptions = {}): unknown {
   return {
     user: { id: '11111111-1111-4111-8111-111111111111', email: 'dono@exemplo.com' },
-    store: null,
+    store: options.store ?? null,
+    nextStep: options.nextStep ?? 'store',
     csrfToken,
   };
 }

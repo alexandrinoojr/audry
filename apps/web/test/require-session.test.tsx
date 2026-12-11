@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { messages } from '../src/lib/messages';
-import { apiErrorBody, FakeApiFetch, meBody } from './fakes/fake-api-fetch';
+import { apiErrorBody, FakeApiFetch, meBody, TEST_STORE } from './fakes/fake-api-fetch';
 import { renderApp } from './render-app';
 
 describe('RequireSession', () => {
@@ -17,12 +17,13 @@ describe('RequireSession', () => {
   });
 
   it('com sessão mostra a área logada e guarda o CSRF do /me', async () => {
+    const session = { store: TEST_STORE, nextStep: 'home' } as const;
     const fake = new FakeApiFetch()
-      .on('GET /me', { status: 200, body: meBody('csrf-da-sessao') })
+      .on('GET /me', { status: 200, body: meBody('csrf-da-sessao', session) })
       .on('POST /auth/logout', { status: 204 });
     const { apiClient } = renderApp('/', fake);
 
-    expect(await screen.findByRole('heading', { name: 'Audry' })).toBeDefined();
+    expect(await screen.findByRole('heading', { name: messages.home.title })).toBeDefined();
     await apiClient.request('/auth/logout', { method: 'POST', body: {} });
     expect(fake.calls.at(-1)?.headers.get('x-csrf-token')).toBe('csrf-da-sessao');
   });
