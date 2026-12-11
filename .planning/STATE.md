@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-08-PLAN.md
-last_updated: "2026-12-11T19:34:24.701Z"
+stopped_at: Completed 01-05-PLAN.md
+last_updated: "2026-12-11T19:37:48.174Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: ec6145f0839493b43547d930473d38f9cdaa0ab1
+state_head: 243040a9debbe9b1fb6c081a8d4474edc6dc39bc
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 7
+  completed_plans: 8
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 8 of 16
+Plan: 9 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -63,6 +63,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P06 | 81min | 3 tasks | 62 files |
 | Phase 01 P07 | 40min | 3 tasks | 27 files |
 | Phase 01 P08 | 70min | 3 tasks | 37 files |
+| Phase 01 P05 | 25min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -94,6 +95,8 @@ Recent decisions affecting current work:
 - [Phase 01]: 01-08: limite por e-mail aplicado no handler (enforceRateLimits) depois do parseJsonBody; limitBy so para regras por IP
 - [Phase 01]: 01-08: AuthThrottle (DO SQLite, um objeto por chave) com alarme que apaga o objeto ao fim da janela; falha do contador = 500 fail closed
 - [Phase 01]: 01-08: otp:ip 30/10 min adicionado (skill seguranca 2.4.4); mlc:ip 10/10 min e refresh:ip 30/10 min sao suposicao em AUTH_RATE_LIMITS
+- [Phase 01]: 01-05: CI fixa actions por SHA do commit (tag anotada via ^{}) e confere o gitleaks 8.30.1 com sha256sum -c; o job test tambem instala o gitleaks para o teste do hook
+- [Phase 01]: 01-05: selectEffectiveIfoodPlan em packages/auditoria escolhe o plano com maior validFromDate <= data; recusa datas fora de AAAA-MM-DD ou inexistentes
 
 ### Pending Todos
 
@@ -121,6 +124,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11T19:34:24.398Z
-Stopped at: Completed 01-08-PLAN.md
+Last session: 2026-12-11T19:37:48.054Z
+Stopped at: Completed 01-05-PLAN.md
 Resume file: None
