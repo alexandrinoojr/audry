@@ -10,7 +10,11 @@ const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MANUAL_DIR = join(REPO_ROOT, 'docs', 'manual');
 const BLOCK_11_PATH = join(REPO_ROOT, 'docs', 'funcionalidades', '11-manual-do-usuario.md');
 
-const PUBLISHED_ARTICLE_SLUGS = ['01-primeiros-passos'] as const;
+const PUBLISHED_ARTICLE_SLUGS = [
+  '01-primeiros-passos',
+  '02-plano-do-ifood',
+  '03-promocoes',
+] as const;
 
 // O domínio próprio do app e do site ainda não existe (D-12): só links relativos são aceitos.
 // Quando o domínio chegar, os hosts do app e do site entram aqui, e nenhum outro.
@@ -69,6 +73,10 @@ describe('manual do usuário: artigos publicados', () => {
       expect(existsSync(join(MANUAL_DIR, `${slug}.md`))).toBe(true);
     });
 
+    it('está listado no README do manual com link relativo', () => {
+      expect(readFileSync(join(MANUAL_DIR, 'README.md'), 'utf8')).toContain(`](./${slug}.md)`);
+    });
+
     it('começa com "# " e o título exato do bloco 11', () => {
       const firstLine = readArticle(slug).split('\n')[0];
       expect(firstLine).toBe(`# ${requiredTitles.get(articleNumber(slug))}`);
@@ -107,6 +115,26 @@ describe('manual do usuário: artigos publicados', () => {
         expect(existsSync(join(MANUAL_DIR, imagePath ?? ''))).toBe(true);
       }
     });
+  });
+});
+
+// Textos que as decisões do dono exigem em cada artigo (D-03, D-06, D-08, D-09, decisão 8).
+const REQUIRED_SNIPPETS: Readonly<Record<string, readonly string[]>> = {
+  '01-primeiros-passos': ['Portal do iFood', 'Entrar com Google', 'Código de 6 dígitos'],
+  '02-plano-do-ifood': ['Não sei meu plano', 'Confira', 'Vale desde', 'Plano a confirmar'],
+  '03-promocoes': ['Encerrar promoção', 'Remover promoção', 'Não ativei nenhuma promoção'],
+};
+
+describe('manual do usuário: textos obrigatórios', () => {
+  it.each(Object.entries(REQUIRED_SNIPPETS))('%s tem os textos das telas', (slug, snippets) => {
+    const markdown = readArticle(slug);
+    for (const snippet of snippets) {
+      expect(markdown).toContain(snippet);
+    }
+  });
+
+  it('o artigo do plano não promete o envio do print (fase 2)', () => {
+    expect(readArticle('02-plano-do-ifood')).not.toMatch(/\bprint\b|envie a imagem/i);
   });
 });
 

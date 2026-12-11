@@ -10,7 +10,7 @@ const DIST_DIR = dirname(process.env.SITE_DIST_INDEX ?? 'dist/index.html');
 const MANUAL_DIR = resolve(DIST_DIR, '..', '..', '..', 'docs', 'manual');
 
 // Os artigos que precisam estar no ar nesta fase; os demais NN-*.md também viram página.
-const REQUIRED_ARTICLE_SLUGS = ['01-primeiros-passos'];
+const REQUIRED_ARTICLE_SLUGS = ['01-primeiros-passos', '02-plano-do-ifood', '03-promocoes'];
 
 function publishedSlugs(): string[] {
   return readdirSync(MANUAL_DIR)
