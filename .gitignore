@@ -1,0 +1,17 @@
+# Memória cognitiva dos agentes (repositório Git próprio)
+.ai/
+
+# Dependências e build
+node_modules/
+dist/
+.wrangler/
+
+# Segredos (nunca versionar)
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Configuração pessoal do Claude Code e do GSD
+.claude/settings.local.json
+.claude/.gsd-staging/

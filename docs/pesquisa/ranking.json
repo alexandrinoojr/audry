@@ -1,0 +1,1309 @@
+[
+ {
+  "code": "precificacao_cmv",
+  "n": 47,
+  "likes": 321,
+  "roles": {
+   "dono": 46,
+   "outro": 1
+  },
+  "solvable": {
+   "sim": 19,
+   "nao": 3,
+   "parcial": 25
+  },
+  "score": 31.5,
+  "resumos": [
+   "Custos pequenos (palito, alumínio, álcool) esquecidos no preço",
+   "Restaurante familiar sem lucro por preços mal calculados",
+   "Com todas as taxas e frete grátis o preço do lanche fica muito alto",
+   "Perdido em ficha técnica, planilha, retirada e ponto de equilíbrio.",
+   "Campanha inteligente derrubou ticket médio e eliminou o lucro",
+   "Não anota custos nem usa planilha, não sabe se tem lucro",
+   "Dificuldade para precificar produtos, noites sem dormir",
+   "Vendeu bem mas sem saber precificar direito"
+  ],
+  "exemplos": [
+   {
+    "likes": 65,
+    "role": "dono",
+    "texto": "Faltou colocar mais custos. Palito dos churrascos, papel alumínio, farofa , álcool e etc. Tudo isso é gasto e tem que entrar no preço total da venda"
+   },
+   {
+    "likes": 49,
+    "role": "outro",
+    "texto": "Essa mulher é o orgulho dos responsáveis técnicos.  Minha tia teve restaurante por 10 anos, não teve um ano que teve lucro, muito pelo contrário, dava prejuízo mas como era na cozinha de casa ela achava já lucro custear a comida do dia pq toda a família tb almoçava, mas ela se afeiçoava aos clientes, tinha gente que ela vendia uma porção de lasanha"
+   },
+   {
+    "likes": 46,
+    "role": "dono",
+    "texto": "Muito obrigada pelas dicas Lidiane💕💕, simm eu precifiquei com as taxas e coloquei ainda o valor da entrega gratis na precificacao, mas quando adicionamos todos os custos o lanche fica muitoo elevado o preço, pensei em deixar um preço mais baixinho pra conquistar alguns clientes e avaliações no início. Mas após seu comentário vou rever a precificaca"
+   },
+   {
+    "likes": 17,
+    "role": "dono",
+    "texto": "Faz mais vídeos nessa área da gestão  financeira, vai me ajudar muito e tu explica bem.  Ficha técnica, planilha Como vc faz pra tirar todo mês o seu salário.  Qto tenho q vender por mês pra manter o meu negócio, e como fazer esse cálculo. como vender salgados mais baratos.  Tenho visto q não só eu, mais tem muita gente nesse ramo q tá perdido ness"
+   },
+   {
+    "likes": 14,
+    "role": "dono",
+    "texto": "Aqui pra mim campanha inteligente fez vender mais porém caiu o ticket médio, e me trouxe vendas que não compensavam, exemplo em vez de sair 40 pedidos saia 55 porém meu ticket medio era 70 e começou a vir muitos pedidos de 20, 15, 30. Só de embalagens + motoboys e mercadoria ja foi meu lucro, ainda dava mais trabalho para meus funcionários, dia de "
+   }
+  ]
+ },
+ {
+  "code": "movimento_fraco",
+  "n": 43,
+  "likes": 207,
+  "roles": {
+   "dono": 43
+  },
+  "solvable": {
+   "parcial": 26,
+   "nao": 17
+  },
+  "score": 13.0,
+  "resumos": [
+   "Poucas vendas no iFood e demora no pagamento das vendas",
+   "Vendas de açaí caíram a zero, contas chegando",
+   "Loja nova no iFood vende uma vez por mês",
+   "Tráfego pago do iFood caro e converte pouco comparado ao WhatsApp",
+   "Posição da loja no iFood despencou e vendas pararam",
+   "Tempo de entrega alto e medo de perder vendas ao mudar frete",
+   "Hamburgueria com impulsionamento mas dias sem vendas; sem tração.",
+   "130 visitas por dia mas conversão de apenas 4,5%"
+  ],
+  "exemplos": [
+   {
+    "likes": 28,
+    "role": "dono",
+    "texto": "Bom dia; também sou nova no Ifood ja tem 4 meses, por incrível que pareça a plataforma nos faz pensar que somos burr0s que não estamos sabendo fazer as divulgações; estou a 4 meses estudando o Ifood e fazendo tudo conforme; e o que acontece é que quando eu vendo duas marmitas no dia é alegria kkkkkkkk Só vejo que as pessoas passam pelos mesmos prob"
+   },
+   {
+    "likes": 18,
+    "role": "dono",
+    "texto": "Eu tenho uma venda de açaí.  Vendia todos os dias super bem. Mas semana passada comecei a nao vender nada. Estou aqui orando a deus e foi essa oração que achei. Sei que deus vai me ajudar e minhas coisas vao melhorar. Eu ja estava desanimada. Querendo desistir, chorava todos os dias. E as contas chegando toda hora. Mas eu creio que Deus vai nos abe"
+   },
+   {
+    "likes": 16,
+    "role": "dono",
+    "texto": "Eu sou nova no Ifood, vendo uma vez por mês, e olhe lá. Mas não me atraso chego bem antes do tempo estipulado, não tenho cancelamento e 5 estrelas. E preciso vender mas lá"
+   },
+   {
+    "likes": 16,
+    "role": "dono",
+    "texto": "Trafego pago dentro do ifood muito caro credo. Não esta pensando no empreendedor, mas sim de encher o bolso. Absurdo este valor todo, terrívelmente cruel. Já consegui mais de 555 visitas pelo trafego pago no whatsapp empresa por menos de r$ 7,00 em 2 dias. Para mim não vale a pena fazer este trafego pago no ifood. Se 555 viram o meu anúncio e somen"
+   },
+   {
+    "likes": 16,
+    "role": "dono",
+    "texto": "Infelizmente isso não é o acontece de fato,NUNCA vamos conseguir entender ás métricas do Iffod, hoje 12/11/2022 Estou há mais de dois anos casdastada no Ifood, reverti minha loja para outro produto a 3 meses,com entrega grátis, alguns dias com razoável vendas,depois que começaram a colocar minhas avaliações que não são ruins e minha nota na loja,co"
+   }
+  ]
+ },
+ {
+  "code": "outro",
+  "n": 80,
+  "likes": 547,
+  "roles": {
+   "dono": 48,
+   "entregador": 27,
+   "outro": 1,
+   "cliente": 4
+  },
+  "solvable": {
+   "parcial": 23,
+   "nao": 57
+  },
+  "score": 11.5,
+  "resumos": [
+   "Clientes esperam cancelar para ficar com o lanche sem pagar",
+   "Sozinha não dava conta de preparar, montar marmitas e atender pedidos",
+   "GPS travou e perdeu as chamadas no primeiro dia",
+   "Trabalhando sozinha, fechou loja cedo e atrasou pedidos",
+   "Fechou loja no iFood por prejuízo",
+   "Cliente não desce para pegar pedido e entregador não é compensado",
+   "Refri derrama, pedidos incompletos e devolução sem pagamento",
+   "Atualização forçada do gestor no pico travou e perdeu pedidos"
+  ],
+  "exemplos": [
+   {
+    "likes": 145,
+    "role": "entregador",
+    "texto": "Sou entregador do ifood e isso acontece muitas vezes porque os clientes esperam o pedido ser cancelado pra depois descer e falar que estavam ocupados, fazendo com que o entregador dê o lanche, assim ele ganha o lanche sem pagar, porque como foi cancelado, o app estorna o valor, mas como já sabemos desse golpe que o cliente tenta dar na plataforma e"
+   },
+   {
+    "likes": 81,
+    "role": "dono",
+    "texto": "Ha 2 anos segui suas dicas, virei 5 estrelas no ifood, porem faltou apoio, 4 pessoas morando em casa e ninguem me ajudava, so consumia, acabei parando, nao dava conta em preparar, montar marmita e atender motoboy e os pedidos do ifood, mas fico feliz pq foi uma otima esperiencia, sei que a qualquer hora posso recomecar, pq realmente foi um sucesso "
+   },
+   {
+    "likes": 74,
+    "role": "entregador",
+    "texto": "No meu primeiro dia eu fiquei disponível tocou em 12min aceitei e tive a desprazer do meu GPS não funcionar simplesmente travou não ia perdi a chamada e tocou de novo com quase 7min aceitei e de novo SEM SINAL de GPS 😢 voltei pra casa frustada mais no final eu agradeci a Deus não reclamei talvez foi algum livramento não era pra ser aquele dia, comp"
+   },
+   {
+    "likes": 71,
+    "role": "dono",
+    "texto": "Karen, estou na mesma que vc, hoje tive que fechar minha loja antes das 13:00h, pois não estava dando conta de tantos pedidos que chegaram, como vc trabalho sozinha, terminei chateada por não poder atender mais pessoas e ter atrasado alguns pedidos, estou pensando em comprar um réchaud de mesa pra facilitar o serviço, pq daí consigo focar só na fri"
+   },
+   {
+    "likes": 25,
+    "role": "dono",
+    "texto": "Olá boa noite tenho uma loja no Ifood mas tive de fecha-la pois eu estava tomando prejuízo"
+   }
+  ]
+ },
+ {
+  "code": "cancelamento_fraude_dono_paga",
+  "n": 68,
+  "likes": 412,
+  "roles": {
+   "dono": 67,
+   "outro": 1
+  },
+  "solvable": {
+   "parcial": 22,
+   "nao": 46
+  },
+  "score": 11.0,
+  "resumos": [
+   "Cliente cancela pedido já entregue em até dois dias, dono paga",
+   "Endereços falsos, cancelamentos maliciosos e 1 estrela por concorrentes prejudicam restaurante.",
+   "Clientes ficam com a comida e ainda dão 1 estrela",
+   "Clientes aplicam golpe com IA, restaurante fotografa pedidos como prova",
+   "Restaurante sofreu golpe duas vezes; iFood assumiu desta vez.",
+   "iFood reembolsa golpe de cliente sem ouvir o restaurante",
+   "Bloqueios de promoções por suposto uso indevido de cupons por golpistas",
+   "Três lojas sofrem semanalmente com clientes golpistas e nota ruim"
+  ],
+  "exemplos": [
+   {
+    "likes": 56,
+    "role": "dono",
+    "texto": "É uma vergonha a porcaria do próprio Ifood ensinar os clientes a dar golpe nos restaurantes sou dono de delivery e estou sofrendo com isso a pessoa faz o pedido fazemos a entrega e depois de um tempo percebemos que aquele pedido foi cancelado gerando muitos prejuízos. Envés dessa empresa lixo proteger os restaurantes para não cair em golpes ela mes"
+   },
+   {
+    "likes": 51,
+    "role": "dono",
+    "texto": "Algumas pessoas mal intencionadas ou concorrentes querendo nos prejudicar, fazem pedidos com endereços que não existem. O motoboy não encontra e eles pedem cancelamento do pedido para dar prejuízo no restaurante. Outros dão avaliação 1 estrela só para prejudicar nossa nota. Muitos fazem ofensas no chat quando o pedido demora quando o motoboy não en"
+   },
+   {
+    "likes": 40,
+    "role": "dono",
+    "texto": "Isso não existe mais, os ladrões de comida além de ficarem com o produto nos dão 1 estrela e falam o que quiserem agora, pessoas da concorrência sacaneando, tá difícil, mas Deus é bom o tempo todo 👑"
+   },
+   {
+    "likes": 40,
+    "role": "outro",
+    "texto": "Sobre os clientes que dão golpe com IA para colocar defeito e receber de volta - tem uma aqui no youtube que ela começou a tirar foto de todos os pedidos para poder conseguir provar que era golpe dos clientes e não ser prejudicada. :face-purple-wide-eyes:"
+   },
+   {
+    "likes": 15,
+    "role": "dono",
+    "texto": "Aqui em Fortaleza-ce está acontecendo muito isso, principalmente no bairro granja Portugal, Meu restaurante já levou Golpe duas vezez, graças a Deus que o Ifood Se responsabilizou!"
+   }
+  ]
+ },
+ {
+  "code": "comissao_alta_app",
+  "n": 66,
+  "likes": 767,
+  "roles": {
+   "dono": 66
+  },
+  "solvable": {
+   "parcial": 19,
+   "nao": 47
+  },
+  "score": 9.5,
+  "resumos": [
+   "Taxa iFood de 27% e repasse demorado apertam capital de giro",
+   "Comissão de 27% e taxa de entregadores corroem a margem no iFood",
+   "iFood cobra comissão sobre o frete mesmo com taxa grátis",
+   "Pedidos caíram; 70% do retorno foi pagar para aparecer; lucro baixo.",
+   "Venda de 610 rendeu repasse de 315",
+   "iFood habilitava cupons bancados pelo restaurante sem autorização",
+   "Taxas do iFood impedem preço competitivo; cliente avalia como caro",
+   "Lojista paga cupons e promoções do iFood, custo oculto"
+  ],
+  "exemplos": [
+   {
+    "likes": 125,
+    "role": "dono",
+    "texto": "Estar no Ifood é sempre melhor do que não estar né! Mas que é salgado é! No plano com os entregadores dele as taxas chegam à absurdos 27%!!!! Pensa! Todo o SEU esforço pra plataforma abocanhar quase 1/3 do seu suor! Eu acho isso surreal sério! Sem contar que vc só vai se recapitalizar muitos dias depois. Vc não vende hoje pra receber amanhã pra com"
+   },
+   {
+    "likes": 79,
+    "role": "dono",
+    "texto": "\"Estou no meu 4º mês trabalhando com o Ifood e gostaria de compartilhar minhas impressões. A taxa de R$ 150,00 para os motoboys e a comissão de 27% sobre cada produto vendido são valores significativos que impactam a margem de lucro da minha loja. Esse valor de 150 poderia ser pago somente quando a loja atingisse 1800 líquido, mas não é é quando se"
+   },
+   {
+    "likes": 65,
+    "role": "dono",
+    "texto": "Problema que mesmo dando o desconto da taxa grátis, o ifood ainda  cobra comissão em cima da do frete 🤡."
+   },
+   {
+    "likes": 55,
+    "role": "dono",
+    "texto": "Tenho doceria a mais de três anos e de um tempo pra cá,os pedidos caíram drasticamente. Contratei um consultor do Ifood( bem conhecido) os pedidos voltaram e 70%foi pra pagar para aparecer nas listas. Voltei a trabalhar sozinha com poucos pedidos e a lucratividade está em torno de 50%. Não tenho mais perdidinhos de uma unidade com entrega grátis +s"
+   },
+   {
+    "likes": 49,
+    "role": "dono",
+    "texto": "Fiz uma venda de 610 ifood só me passou 315 ,e um absurdo ,ifood e marmelada ,estamos fazendo um # fora ifood já somos 4 mil pessoas, e vamos divulgar em toda rede social jornal # fora ifood"
+   }
+  ]
+ },
+ {
+  "code": "pedidos_whatsapp_manual",
+  "n": 10,
+  "likes": 25,
+  "roles": {
+   "dono": 10
+  },
+  "solvable": {
+   "sim": 7,
+   "parcial": 3
+  },
+  "score": 8.5,
+  "resumos": [
+   "Não deu conta de responder 15 clientes no Messenger e perdeu vendas",
+   "Caixa sobrecarregado com app, WhatsApp, telefone e vários portais, esquece de despachar",
+   "Clientes chegam pelo WhatsApp mas não consegue converter em vendas",
+   "Sem conseguir responder todos pedidos de WhatsApp no horário de pico",
+   "Perde pedidos sem atendente e não consegue configurar impressora",
+   "Quer automatizar WhatsApp para cotar medidas e frete sem custo mensal",
+   "Atender vários clientes no WhatsApp ao mesmo tempo vira bagunça",
+   "Clientes pedem no Instagram com loja fechada, pedidos cancelados"
+  ],
+  "exemplos": [
+   {
+    "likes": 22,
+    "role": "dono",
+    "texto": "Falhei esses dias.eu estava np trabalho anunciei no Facebook fiz arte e fui trabalhar.problema  e que não consegui dar conta de  responder os 15 clientes no menseger, e quando vi fiquei frustrada comigo mesma Porque deixei telefone no anúncio.concluido pela demora de responder os clientes  perdi 2 clientes pela demora. Triste mais aprendi a licao"
+   },
+   {
+    "likes": 1,
+    "role": "dono",
+    "texto": "Esse negócio do Ifood não notificar... Já fiz muitas vezes. Foi sem querer, claro. Às vezes o restaurante estava tão cheio de pedidos, clientes reclamando no whatsapp, no telefone e ainda precisando atender pessoalmente... Aí quem ficava no caixa, vulgo eu, tinha que fazer muitas coisas ao mesmo tempo e dar conta de tudo. Não era fácil não. E então"
+   },
+   {
+    "likes": 1,
+    "role": "dono",
+    "texto": "Ai gente !! Tá vindo meus clientes pelo Whats mas não consigo converter bem e são clientes quentes 😢"
+   },
+   {
+    "likes": 1,
+    "role": "dono",
+    "texto": "Ola gostaria de tirar algumas duvidas , tenho um estabelecimento  meu delivery e muito bom so que ja tenho um cardapio digital e meus clientes nunca querem pedir por la somente via watssap mesmo , minha duvida e se a I.A erra muito ao tirar pedido . ? Pois estou com um serio problema em horario de pico nao estou conseguindo responder todos . E poss"
+   },
+   {
+    "likes": 0,
+    "role": "dono",
+    "texto": "A questão é, nem todo mundo consegue fazer isso, eu não gosto de informática, tô perdendo pedido, porque tô sem atendente, quero contratar o ano tai, já comprei impressora, porém formatar é outra história, não consigo, é achar alguém aqui em santo André tá difícil, não tem mais profissional prestando serviço, tá muito difícil."
+   }
+  ]
+ },
+ {
+  "code": "fluxo_caixa_financeiro",
+  "n": 10,
+  "likes": 10,
+  "roles": {
+   "dono": 10
+  },
+  "solvable": {
+   "parcial": 2,
+   "sim": 6,
+   "nao": 2
+  },
+  "score": 7.0,
+  "resumos": [
+   "Falta saber exatamente o que entra e sai do caixa",
+   "Mercadinho vende pouco, capital de giro acabando",
+   "Misturou dinheiro pessoal e da empresa na cantina",
+   "Comerciante mistura despesas e lucro, sem controle de fluxo de caixa",
+   "Juros do crédito do iFood viram bola de neve",
+   "iFood passa repasse para 30 dias, prejudica caixa semanal",
+   "Taxa grátis vendeu muito mas sem lucro; sem ela, sem pedidos",
+   "Planilha de entradas e saídas quebra quando esposa insere dados."
+  ],
+  "exemplos": [
+   {
+    "likes": 3,
+    "role": "dono",
+    "texto": " @eduardogomes765  testa sim esse metodo dando certo retorna aq, eu continuo tirando da empressa sem tirar salario, ja fui atras do contador que acredito q va me ajuda sabe? Pra mim falta isso saber exatamente oq entra e oque sai organização"
+   },
+   {
+    "likes": 2,
+    "role": "dono",
+    "texto": "Abri mão de 12 anos de empresa, com um salário de 4000 para abrir meu mercadinho. Infelizmente o dinheiro que tinha não deu pra montar um mercado com muita coisa, e estou vendendo apenas 250 reais por dia em média após um mês de inauguração. Tive 6000 de faturamento mas apenas 1200 de lucro. Paguei 2000 de aluguel e contas e 1800 de salario para um"
+   },
+   {
+    "likes": 2,
+    "role": "dono",
+    "texto": "Obrigado pelas dicas! Eu tenho uma Cantina de academia \"ATITUDE FIT\" e estava passando por problemas, iniciei organizado e acabei misturando dinheiro pessoal e da empresa. Hoje estudo bastante a parte financeira para iniciar novos investimentos passivos e seguir investindo na empresa. Seus vídeos são excelentes e o conteúdo é passado com bastante c"
+   },
+   {
+    "likes": 1,
+    "role": "dono",
+    "texto": "Olha só, estou com uma pessoa com dúvida numa situação  Ela tem um comércio de espetinhos, cremes, sopas, sanduíches, entre outros. Ela não sabe como proceder as finanças,  é tudo bagunçado, não separa as despesas, nem o que lucrou, nem o apurado. Que saber como ela pode ver isso, falar pra ela em fluxo de caixa, mas não sei e é o correto o que eu "
+   },
+   {
+    "likes": 1,
+    "role": "dono",
+    "texto": "com a taxa de juros que o ifood cobra pegar um credito com eles é uma bola de neve sem volta"
+   }
+  ]
+ },
+ {
+  "code": "repasse_financeiro_app",
+  "n": 48,
+  "likes": 134,
+  "roles": {
+   "dono": 45,
+   "entregador": 3
+  },
+  "solvable": {
+   "parcial": 10,
+   "nao": 38
+  },
+  "score": 5.0,
+  "resumos": [
+   "Repasse não recebido e suporte só robô",
+   "Repasses semanais do iFood vêm com valores faltando",
+   "Repasse semanal agendado nunca sai da análise, recebe só mensal",
+   "Crédito de R$800 por pedido fraudado não caiu em 3 meses.",
+   "Loja bloqueada por restrição financeira sem aviso; chamado demora dias.",
+   "Repasse não caiu e chamados não resolvem",
+   "Restaurante e repasse bloqueados sem motivo e sem contato",
+   "Repasse consta pago mas não caiu na conta; loja fechada"
+  ],
+  "exemplos": [
+   {
+    "likes": 18,
+    "role": "dono",
+    "texto": "Não recebo o repasse e tá tudo certo na minha conta, e não tem suporte no aplicativo pra fazer reclamação, do consigo falar com um robô que não resolve nada, app lixo"
+   },
+   {
+    "likes": 14,
+    "role": "dono",
+    "texto": "Nos meus anos de ifood minha experiência é a seguinte: Vc não é livre, vc precisa cumprir horários e dias se não baixam sua nota. Taxa de porcentagem é alta, vc precisa estar atento aos preços praticados por sua loja. Problema com entregador vc vai ter. (Mas a Maioria são bons) Tem que olhar os pagamentos toda semana pois eles depositam errado, sem"
+   },
+   {
+    "likes": 8,
+    "role": "dono",
+    "texto": "Eu alterei meu repasse pra semanal e fica agendado pra receber por mês eu olho no banco digital do Ifood fica em análise pra receber por semana e nunca sai do análise e acaba que vou receber por mês aí tenho que dar meus pulo pra coloca material já tou pra desistir do Ifood tou desanimado já com Ifood"
+   },
+   {
+    "likes": 7,
+    "role": "dono",
+    "texto": "Infelizmente ja foram 6 pedidos na minha loja de bebidas e optei por não trabalhar com whisky. Tenho 1 pedido que já fez 3 meses e não conseguir receber ainda. O ifood alega que ja gerou um crédito que esta aprovado mas esse credito não caiu. aproximadamente 800,00 resolvi optar por nao deixar whisky a venda na loja do ifood. Apenas na loja do uber"
+   },
+   {
+    "likes": 7,
+    "role": "dono",
+    "texto": " @ifoodparaparceiros  esta acontecendo a mesma coisa comigo, poderiam falar antes, para dá oportunidade de tentar resolver o suposto erro, esta falando que minha loja esta com restriçoes financeiras e so, abri um chamado e falaram de 2 a 5 dias pra responderem, o desespero que da, é absurdo fazerem isso sem dar qualquer chance de defesa, só bloquei"
+   }
+  ]
+ },
+ {
+  "code": "atraso_tempo_entrega",
+  "n": 41,
+  "likes": 208,
+  "roles": {
+   "cliente": 13,
+   "dono": 28
+  },
+  "solvable": {
+   "nao": 32,
+   "parcial": 9
+  },
+  "score": 4.5,
+  "resumos": [
+   "Pedido saiu para entrega mas motoboy sumiu com a comida.",
+   "Entregas de valor alto atrasam ou alegam ninguém em casa",
+   "Pedido atrasou por acidente do motoboy e bolsa chegou suja",
+   "Entregadores iFood no interior recebem pouco, atrasam e loja fechou.",
+   "Entregador chega junto com o pedido, antes de ficar pronto",
+   "Entregador chega antes do pedido ficar pronto e pressiona restaurante",
+   "Pico de pedidos atrasa, motoboy ofende equipe de madrugada",
+   "Motoboy do iFood demora ou nem aparece, em entrega parceira e sob demanda"
+  ],
+  "exemplos": [
+   {
+    "likes": 49,
+    "role": "cliente",
+    "texto": "Uma vez apareceu que meu pedido tinha saído para entrega, mas nada de chegar. O restaurante me ligou e disse que o motoboy “roubou” a comida, ia notificar o IFood e depois me mandar novamente a comida kkkkkk"
+   },
+   {
+    "likes": 18,
+    "role": "cliente",
+    "texto": "Nunca havia tido problemas com eles, sempre pedi coisas pequenas, a partir do momento que comecei a pedir algo de valor, começaram com essa palhaçada, ou falam que não tinha ninguém em casa, ou atrasam, essas pessoas que trabalham na entrega e gostam de atrasar o lado das pessoas, deveriam ser demitidas."
+   },
+   {
+    "likes": 15,
+    "role": "cliente",
+    "texto": "7:55 já aconteceu comigo, eu fiz o pedido, demorou muuito tempo e chegounum motoboy e ele já veio explicando a demora, ele não era o motoboy que tinha vindo faze minha entrega, o outro tinha sofrido um acidente, mandaram outro motoboy que pegou a bolsa do outro no local do acidente e trouxe a bolsa ainda suja de sangue pra entregar meu pedido"
+   },
+   {
+    "likes": 13,
+    "role": "dono",
+    "texto": "Aqui na minha cidade, o serviço de entrega do Ifood é péssimo, os motoboys não gostam de rodar para o Ifood, porque recebem pouco, Minha loja vivia fechada. Os motoboys da cidade, por se interior, já rodam direto para as lojas de forma avulsa, cobram entre 6,00 a 10,00. O tempo de entrega é desanimador, atrasos absurdos, meu tempo de entrega era 80"
+   },
+   {
+    "likes": 13,
+    "role": "dono",
+    "texto": "trabalho fixo na hamburgueria o problema da demora é que la por exemplo deixamos cadastrado na plataforma aparece tempo de preparo 30min, normalmente leva uns 10 a 15min, mas toca o pedido nao da nem 1min vcs ja chegam, as vezes nem começou preparar, eles nao dao um atraso de tempo pra chamar vcs, chama junto com o pedido"
+   }
+  ]
+ },
+ {
+  "code": "endereco_cliente_contato",
+  "n": 20,
+  "likes": 1147,
+  "roles": {
+   "entregador": 13,
+   "cliente": 2,
+   "dono": 5
+  },
+  "solvable": {
+   "nao": 11,
+   "parcial": 9
+  },
+  "score": 4.5,
+  "resumos": [
+   "Cliente sem referência ou com telefone errado faz motoboy rodar bairro, comida chega fria",
+   "GPS mandou para rua errada em entrega da Shopee",
+   "Cliente mudou de bairro a 7 km após o pedido",
+   "Cliente não atende e pedido é descartado",
+   "Número de endereço errado na rota, só a etiqueta estava certa",
+   "Cliente não responde ao entregador na chegada e depois avalia mal.",
+   "Cliente com endereço errado ou ausente causa perda de tempo",
+   "Clientes não aparecem, entregador come o lanche e pode ser bloqueado."
+  ],
+  "exemplos": [
+   {
+    "likes": 868,
+    "role": "dono",
+    "texto": "Eu sou dono de restaurante no IFOOD e tem cliente incoveniente demais,a gente entrega em 20 minutos e diz que demorou,vc faz uma porção demorada,difícil de aprontar e quer entregar em 10 minutos,tem cliente que não dá ponto de referência tbm,o Motoboy roda um bairro inteiro pra entregar,pq cadastram o número errado no app,gasta a gasolina,entrega a"
+   },
+   {
+    "likes": 223,
+    "role": "entregador",
+    "texto": "Passei uns meses na Amazon, o sistema de entrega é muito organizado. Vc já recebe as bags pra colocar sempre na ordem inversa. Quando começa a entregar os primeiros pacotes sempre estão no começo além de ter uma etiqueta com o número do pacote pra vc saber qual entregar.  Shopee é várzea demais, entreguei 1 dia e desisti. Me colocaram ora uma favel"
+   },
+   {
+    "likes": 12,
+    "role": "entregador",
+    "texto": "Isso que ocorreu contigo no primeiro pedido me lembrou o que aconteceu comigo ontem de tarde. Fui entregar em um bairro e a mulher me mandou mensagem dizendo que tinha se mudado pra outro bairro com 7 km de distância. Ela perguntou se eu podia ir lá, informei que seria complicado, pois depois teria que voltar no outro bairro pra finalizar. Odeio te"
+   },
+   {
+    "likes": 10,
+    "role": "entregador",
+    "texto": "Na maioria das vezes o Ifood manda descartar o pedido.. numa dessas já voltei com uma sacola de picolé para casa uma vez, num calor da peste.. fiquei felizão kkk a entrega foi em um condomínio.. o controlador interfonou, ninguém atendeu, entrei em contato com o suporte do Ifood, eles também não conseguiram contato com a cliente, deu o tempo de espe"
+   },
+   {
+    "likes": 10,
+    "role": "entregador",
+    "texto": "Hoje sai com rota tinha uma que estava com número antigo rua bagunçada mais na etiqueta estava o número certo bom conferir na etiqueta no produto"
+   }
+  ]
+ },
+ {
+  "code": "dependencia_app_sem_canal_proprio",
+  "n": 13,
+  "likes": 79,
+  "roles": {
+   "dono": 13
+  },
+  "solvable": {
+   "nao": 4,
+   "parcial": 9
+  },
+  "score": 4.5,
+  "resumos": [
+   "Clientes são do iFood e taxas abusivas; quer levar clientes ao WhatsApp",
+   "Vender no iFood não paga contas, leva clientes para o WhatsApp",
+   "iFood não compensa; mais vantajoso atrair clientes ao WhatsApp",
+   "Plano entrega fecha loja sem motoboy e sem aviso",
+   "Recebe mais pedidos no iFood que no canal próprio Goomer",
+   "iFood cobra taxas abusivas e não dá visibilidade dos clientes",
+   "Preços diferentes entre WhatsApp e iFood, dúvida de conflito no cardápio digital",
+   "Quase sem pedidos no iFood, loja fecha na chuva; vende por Instagram"
+  ],
+  "exemplos": [
+   {
+    "likes": 45,
+    "role": "dono",
+    "texto": "Também estou no ifood, acho as taxas abusivas, pois e uma concorrência acirrada, mas e uma boa ferramenta para fica visível para os publico, mas o importante e trazer os clientes do Ifood para suas redes sociais, zap, instagram, pois galera os clientes não são nossos e sim do ifood, então sempre coloquem junto do pedido de vocês algum adesivo ou pa"
+   },
+   {
+    "likes": 11,
+    "role": "dono",
+    "texto": "Por essas e outras q vou sair da plataforma, os meus clientes do IFOOD eu trago p ZAP, fica bom p mim e p eles, e consigo até fazer promoções, e da desconto sem me prejudicar e sem forçar meu cliente a tal situação, tá cada dia mais difícil vender no IFOOD, muitos estão quebrando, no final de tudo teve um gasto absurdo c mercadoria, p trabalhar p I"
+   },
+   {
+    "likes": 8,
+    "role": "dono",
+    "texto": "É muito mais vantajoso usar uma campanha de marketing, seja ela qual for, para trazer clientes. Seja para uma lista de transmissão no whatsApp, ou para sua loja física. Ifood se tornou loucura, não compensa. É só tirar por você mesmo. O que você prefere, abrir o whatsapp e comprar um produto por 20,00, ou abrir o ifood e comprar o mesmo produto por"
+   },
+   {
+    "likes": 4,
+    "role": "dono",
+    "texto": "No Plano entrega nao tem como Modificar nada. hoje mesmo minha Loja Fechou porque nao tinha Motoboy, e Eles nao envia uma Notificação pra Avisar que ira Fechar. Difícil demais, Fui pro Plano Normal hoje voltei pro Plano entrega."
+   },
+   {
+    "likes": 3,
+    "role": "dono",
+    "texto": "Tenho uma hamburgueria e recebo mais pedidos no ifood do que no goomer como faço para trazer o cliente para o goomer?"
+   }
+  ]
+ },
+ {
+  "code": "estoque_desperdicio",
+  "n": 4,
+  "likes": 6,
+  "roles": {
+   "dono": 4
+  },
+  "solvable": {
+   "sim": 2,
+   "parcial": 2
+  },
+  "score": 3.0,
+  "resumos": [
+   "Site de pedidos não baixa estoque conforme quantidade vendida.",
+   "Marmita não congela, sobra é doada ou consumida",
+   "Donos esquecem de atualizar estoque e ficam com produto pronto sem vender",
+   "Recheios congelados diariamente e risco de sobra sem previsão de vendas"
+  ],
+  "exemplos": [
+   {
+    "likes": 3,
+    "role": "dono",
+    "texto": "Estou usando o consumer a um mes mais ou menos, só estou com um problema ou não to sabendo configurar, exemplo, configurei uma categoria de picolés, e os sabores, coloquei o estoque tudo direitinho, mas o site não vincula a quantidade que o cliente compra com a quantidade que tenho no estoque, tem como configurar isso?"
+   },
+   {
+    "likes": 2,
+    "role": "dono",
+    "texto": "O ruim de marmita é que não rola congelar, se vender vendeu se nao vendeu doa ou come, no começo é extremamente difícil começar pois é muito competitivo esse nicho. Se rolar um excelente marketing ai vai bem."
+   },
+   {
+    "likes": 1,
+    "role": "dono",
+    "texto": "Sim, o problema é q a maioria dos donos de loja esquecem que cadastraram estoque e aí quando zera lá no estoque ficam com produto pronto e não vendem pq nao atualizaram o estoque"
+   },
+   {
+    "likes": 0,
+    "role": "dono",
+    "texto": "​ @casaldodeliveryoficial  já quero desistir das pizzas pq congelo os recheios e todo dia eu retiro por volta das 15h pra ir descongelado e abrindo delivery as 17 h.    Pq nem todo dia sai pizza mais temos que abrir nosso delivery , então iodo dia colocar em.baixo e se não vender?  Né.  Vc falou que faz pouca qtde.  Então presunto mesmo.  Se não co"
+   }
+  ]
+ },
+ {
+  "code": "gestao_entregadores_proprios",
+  "n": 7,
+  "likes": 50,
+  "roles": {
+   "dono": 7
+  },
+  "solvable": {
+   "parcial": 5,
+   "nao": 2
+  },
+  "score": 2.5,
+  "resumos": [
+   "Difícil encontrar entregador na cidade; dono faz tudo sozinho",
+   "Entrega parceira demora uma hora, cancelamentos sem entregador, suporte robotizado",
+   "Difícil achar motoboy responsável, clientes reclamam quando falta entregador",
+   "Cidade sem apps, pagar entregador próprio é caro e instável",
+   "Loja fecha e cancelamentos sobem por falta de motoboy",
+   "Motoboys vão para plataformas; dono pequeno fica refém e sem entregador",
+   "Difícil achar motoboys de confiança, dono entrega sozinho"
+  ],
+  "exemplos": [
+   {
+    "likes": 20,
+    "role": "dono",
+    "texto": "A minha vontade é ter um entregador, mas sem brincadeira, é muito difícil encontrar entregador na minha cidade. Não tem entregador de aplicativo, e eu estou valendo por três, porque já trabalhei com entregadores. Lógico que não vai ter como eu fugir de ter um entregador, mesmo que seja ruim, mas vou levar ao máximo até onde eu conseguir entregar.  "
+   },
+   {
+    "likes": 19,
+    "role": "dono",
+    "texto": "Mudei minha logística  para entrega parceira , pensa num serviço ruim , e nem vou fazer menção aqui do sob demanda , um serviço ruim e caro , 1 hora para aparecer entregador e ontem por exemplo houve cancelamento por não comparecer nenhum entregador na loja em 2 horas de espera, quando vai falar com o suporte é tudo robotizado que ficam repetindo a"
+   },
+   {
+    "likes": 4,
+    "role": "dono",
+    "texto": "Concordo com vc , as pessoas são muitos maldosa não tem impatia Isso que vc falou é mais pura verdade Domingo tive um imprevisto na minha loja , tenho dois motoboy um deles a esposa estava grávida e foi ganhar nenê Vcs sabem como é difícil encontrar motoboy responsável As pessoas começaram a reclamar até mesmo de pedido que havia acabado de chegar "
+   },
+   {
+    "likes": 4,
+    "role": "dono",
+    "texto": "Em cidade pequena, que não tem esses aplicativos, precisa de outras alternativas.  Uma alternativa que me sugeriram, foi pagar por entrega  Fica muito pouco e aparentemente, não vale a pena pro entregador E não segura ele com a gente  Principalmente para pequenos negócios iniciantes, q tem pouquíssimas saídas   Pensei então de pagar semanalmente um"
+   },
+   {
+    "likes": 3,
+    "role": "dono",
+    "texto": "Minha loja fica fechando, minha loja com cancelamentos aumentando por falta de motoboy e sou do centro… Ifood está com uma queda muito alta sinceramente"
+   }
+  ]
+ },
+ {
+  "code": "recompra_fidelizacao",
+  "n": 3,
+  "likes": 94,
+  "roles": {
+   "dono": 3
+  },
+  "solvable": {
+   "parcial": 1,
+   "sim": 2
+  },
+  "score": 2.5,
+  "resumos": [
+   "Clientes só compram com cupom, taxa grátis e mimos",
+   "Não consegue importar 2.500 contatos de WhatsApp para recuperar clientes",
+   "Cliente burlou cartão fidelidade com três compras mínimas seguidas"
+  ],
+  "exemplos": [
+   {
+    "likes": 94,
+    "role": "dono",
+    "texto": "Ifood criou um monstro.... Clientes agora só querem comprar com cupom, taxa grátis, mimos"
+   },
+   {
+    "likes": 0,
+    "role": "dono",
+    "texto": "Uma pergunta, por que não tem como importar meus contatos para a plataforma do Anota AI? Tenho 2.500 contatos no meu WhatsApp, de clientes que giram no meu delivery. Como que a unuca forma de importar esses contatos é de um em um?   tem alguma forma mais fácil, ate porque muitos desses clientes não compram há tempos, como são muitos contatos eu não"
+   },
+   {
+    "likes": 0,
+    "role": "dono",
+    "texto": "Esses dias um.cliemte fez três compras.em.seguida no valor mínimo para ganhar a grátis.do cartão fidelidade, fiquei com o prejuízo"
+   }
+  ]
+ },
+ {
+  "code": "avaliacao_injusta",
+  "n": 57,
+  "likes": 290,
+  "roles": {
+   "dono": 51,
+   "entregador": 5,
+   "outro": 1
+  },
+  "solvable": {
+   "nao": 53,
+   "parcial": 4
+  },
+  "score": 2.0,
+  "resumos": [
+   "Nova política deixa cliente mentir em avaliação e lojista sem defesa.",
+   "Avaliações mentirosas de uma estrela sem comentário",
+   "Avaliações negativas de má fé prejudicam entregador sem defesa",
+   "Sem entregador o cliente cancela e a nota da loja cai",
+   "Avaliações injustas com reembolso derrubam nota e recomendação da loja",
+   "Avaliação de IA do iFood com 1 estrela por pouco molho",
+   "Só entregador é penalizado por atraso; loja e cliente não",
+   "Bag pequena revira pizza e loja leva avaliação ruim"
+  ],
+  "exemplos": [
+   {
+    "likes": 44,
+    "role": "dono",
+    "texto": "Essa nova politica de avaliações foi a maior covardia que o ifood já fez. Como vc vai dar o poder do cliente maldoso fazer qualquer reclamação e vc ter que argumentar com ele mesmo? Recebi uma avaliação de um cara que recebeu o pedido e mentiu, falando que demorou 3 horas e não recebeu. A avaliação entrou pra mim. Tenho varias assim; Cliente pede i"
+   },
+   {
+    "likes": 34,
+    "role": "dono",
+    "texto": "Ifood tinha que olhar mais o lado dos restaurantes...tenho muitos problemas com reavaliações mentirosas...voce faz tudo certo recebe uma estrela e a pessoa nao deixa nenhum comentario tinha q ser obrigatorio escrever sobre a experiencia passada."
+   },
+   {
+    "likes": 24,
+    "role": "entregador",
+    "texto": "4:37 - É um ponto negativo mesmo da Uber, sou entregador e vivo sofrendo com negativos feitos de má fé por conta desses clientes miseráveis. Estou com 5 negativos errôneos e minha avaliação ferrada, sem chance de me explicar. Quero adotar um delivery para mim e acho que não será essa mer** de Uber falida, pois ela não valoriza seus entregadores que"
+   },
+   {
+    "likes": 20,
+    "role": "dono",
+    "texto": "A questão de tempo  e muito complexa vc coloca um um tempo baixo o que aconteceu varias veses aqui não tem entregador do ifood ai cliente cancela o pedido o ifood ate reebolsa mas ai sua loja fica com o pedido cancelado como si a culpa pelo atraso fosse sua aqui ja aconteceu de nota de cancelamento ser de 3 % porque cliente pede não tem entregador "
+   },
+   {
+    "likes": 15,
+    "role": "dono",
+    "texto": "​ @smlgd o prejuízo não é apenas o valor do pedido, mas tbm a nota do restaurante. As vezes por conta de 2 avaliações injustas de pedido de reembolso, o app entende que a loja dela não tem boa qualidade e faz ela ser menos recomendada, ou seja, por 2 ela pode perder uns 10 - 12 clientes"
+   }
+  ]
+ },
+ {
+  "code": "fiscal_mei_nota",
+  "n": 8,
+  "likes": 9,
+  "roles": {
+   "dono": 8
+  },
+  "solvable": {
+   "parcial": 4,
+   "nao": 4
+  },
+  "score": 2.0,
+  "resumos": [
+   "Cliente ameaça Procon por falta de nota fiscal no delivery",
+   "Sem CNPJ não entra no iFood e sem motoboy; vendas só a parentes",
+   "Problema para alterar MEI no portal do empreendedor",
+   "Aviso de IRRF código 8045 no fechamento; não sabe recolher.",
+   "Goomer exige CNPJ para cadastrar conta de recebimento, mas é isenta",
+   "Dúvida sobre emitir nota ou cupom fiscal ao vender no iFood sem contador",
+   "Dúvida sobre qual valor declarar no Simples: repasse, frete ou taxa",
+   "MEI com atividade errada impede cadastro no iFood"
+  ],
+  "exemplos": [
+   {
+    "likes": 6,
+    "role": "dono",
+    "texto": "um cliente ja comprou aqui 3x e ja avisei ele que nao emitimos nota fiscal serie D  desde o primeiro pedido ele ja sabia, e agora diz ele que vai procurar os direitos dele no procon . isso pode dar algum problema pro meu delivery ?"
+   },
+   {
+    "likes": 2,
+    "role": "dono",
+    "texto": "Oii abre semana passada meu delivery em casa. Mas não consigo colocar no Ifood delivery pq não tenho CNPJ aqui na minha cidade é obrigada usar CNPJ é no Rio grande do Sul. Então abre assim mesmo mas não consegui motoboy q quisece fazer as teve arrumei um moço q faz de bicicleta. Mas nessas 2 semana vende só pro meus parente postei no Instagram no F"
+   },
+   {
+    "likes": 1,
+    "role": "dono",
+    "texto": "Estou com problema em alterar o meu mei no site portaldoempreendedor.gov.com"
+   },
+   {
+    "likes": 0,
+    "role": "dono",
+    "texto": "Oi, por favor preciso de ajuda, minha loja tem mais de 2 anos, e nunca vi isso, e em detalhes não aparece esse valor que apareceu para você! Porém no fechamento do mês quando vejo todo o faturamento aparece a mensagem falando sobre IRRF referente ao mês, falando que de minha responsabilidade o recolhimento. Cod 8045 no meu CNPJ, como faço isso agor"
+   },
+   {
+    "likes": 0,
+    "role": "dono",
+    "texto": "O goomer tá me cobrando o número de inscrição do meu CNPJ pra poder cadastrar minha conta pra recebe, mas eu n tenho esse número, pq sou isenta, e não consigo cadastrar minha conta pra receber"
+   }
+  ]
+ },
+ {
+  "code": "entregador_espera_restaurante",
+  "n": 28,
+  "likes": 141,
+  "roles": {
+   "entregador": 22,
+   "dono": 6
+  },
+  "solvable": {
+   "nao": 26,
+   "parcial": 2
+  },
+  "score": 1.0,
+  "resumos": [
+   "Demora do restaurante, cliente que faz esperar e corridas ruins",
+   "Restaurante não pode chamar motoboy antes, entregador reclama da espera",
+   "Falta acionar entregador só quando pronto e golpe de cancelamento após recebimento.",
+   "Horário de pico causa caos e demora na retirada",
+   "Tempo de preparo longo faz entregador esperar; não controla tempo.",
+   "Muito tempo perdido esperando em lojas e clientes",
+   "Espera comida ficar pronta e cliente reclama do atraso.",
+   "Esperas de 20-40 min em BK e Mc e metas rígidas"
+  ],
+  "exemplos": [
+   {
+    "likes": 22,
+    "role": "entregador",
+    "texto": "Eu comecei no ifood ha um mês atrás!! Fui aprendendo esses macetes sozinho!! E eu faço somente aos finais de semana!! Principalmente aos domingos, e tem  três coisas que são muitos chatas!! Demora do restaurante pra liberar o pedido, cliente que faz o entregador esperar muito!! E o app ficar jogando só corrida ruim que não vale a pena o deslocament"
+   },
+   {
+    "likes": 22,
+    "role": "dono",
+    "texto": "Quero deixar uma sugestão para o ifood principalmente para quem trabalha com pastel que tem que montar na hora os entregadores não gostam de esperar porque o ifood não deixa o próprio restaurante pedir o motoboy alguns minutos antes de está pronto o produto porque já tivemos 3 ocorrência aqui no nosso estabelecimento. Essa seria minha sugestão. As "
+   },
+   {
+    "likes": 17,
+    "role": "dono",
+    "texto": " @007LUKSMAGNO  Dentre muitas coisas que tem que melhorar no Ifood, eu destaco duas: 1°-  Colicar o recurso para o estabelecimento poder configurar o tempo de preparo e só acionar o entregador só quando o produto estiver pronto, isso será bom para todo mundo (Estabelecimento, entregador e Ifood).  2°- Resolver o problema do golpe do cancelamento de"
+   },
+   {
+    "likes": 14,
+    "role": "entregador",
+    "texto": "Em horário de pico é um caos para retirar pedido ai, muitos motoboys evitam pela longa demora"
+   },
+   {
+    "likes": 9,
+    "role": "dono",
+    "texto": "Verdade nós que tinhamos que definir o tempo de preparo porque eu vendo salgados de festa porções só para a fritadeira esquentar demora 15 minutos aí o entregador chega e eu ainda estou esquentando a gordura,para uma porção de 1 pessoa vou gastar 25 minutos,para uma porção para 3 pessoas uns 40 minutos e para uma porção para 4 pessoas uns 45 minuto"
+   }
+  ]
+ },
+ {
+  "code": "suporte_app_nao_resolve",
+  "n": 105,
+  "likes": 204,
+  "roles": {
+   "dono": 84,
+   "cliente": 8,
+   "outro": 3,
+   "entregador": 10
+  },
+  "solvable": {
+   "nao": 104,
+   "parcial": 1
+  },
+  "score": 0.5,
+  "resumos": [
+   "Opção de cancelar pedido sumiu do app",
+   "iFood não ajuda pequeno empreendedor e perecíveis dão prejuízo",
+   "Chamado não funciona, sistema com bugs e canais de suporte sem resposta",
+   "Saldo na carteira iFood não pode ser usado e chat não resolve.",
+   "Atendimento péssimo ao lojista, cancelamentos, golpes e avaliações sem moderação",
+   "Restaurante bloqueado por problemas financeiros sem detalhes e perdendo vendas",
+   "Suporte iFood leva 40 minutos para desalocar entrega com endereço errado.",
+   "Loja fechada com pedido em preparo e app sem opção de cancelar"
+  ],
+  "exemplos": [
+   {
+    "likes": 28,
+    "role": "cliente",
+    "texto": "Não aparece mais a opção de \"quero cancelar o meu pedido\",  não ajudou em nada."
+   },
+   {
+    "likes": 18,
+    "role": "dono",
+    "texto": "Mayara, é a mais pura verdade e o pior é que o Ifood não te ajuda em nada,  quando fala que o Ifood não vende sozinho pode ser, mas infelizmente o Ifood não trata o empreendedor de início como deveria se tratado. Já a área de alimento tem um prejuizo a mais, pois o prazo de vencimento de produtos perecíveis são curtos e por isso que o Ifood deveria"
+   },
+   {
+    "likes": 17,
+    "role": "dono",
+    "texto": "Existe um botão para abertura de chamado que não leva a nada, não existe uma maneira de fazer isso, está complicado, várias partes do sistema com bugs, diz que tem uma página de suporte, mas nenhum canal funciona, ai fica difícil, falam pra entrar em contato no Instagram e lá eles falam que o contato não deve ser por lá...."
+   },
+   {
+    "likes": 16,
+    "role": "cliente",
+    "texto": "Hj a tarde coloquei um saldo na carteira do ifood de 62,00 pra comprar as coisas aqui pra casa e o único dinheiro que eu tinha e não consigo usar, agora meu filho tá sem leite e faltando as coisas e só recebo sexta. Foda isso, aplicativo ladrão, e no chat ninguém resolve nada."
+   },
+   {
+    "likes": 13,
+    "role": "dono",
+    "texto": "Tenho loja no ifood, e eles tem MUITO a melhorar principalmente com o LOJISTA, atendimento pessimo, cancelamentos absurdos, golpes dentro do ifood, avaliações sem nexo e sem moderação, tenho certeza que se não melhororarem vão ser engolidos pelas concorrentes que estão vindo."
+   }
+  ]
+ },
+ {
+  "code": "entregador_ganho_baixo",
+  "n": 101,
+  "likes": 1895,
+  "roles": {
+   "entregador": 101
+  },
+  "solvable": {
+   "nao": 101
+  },
+  "score": 0.0,
+  "resumos": [
+   "Rotas agrupadas pagam pouco por entrega; mercado e farmácia demoram",
+   "iFood fica com 50% da taxa de entrega do entregador de bike",
+   "Taxa de R$4,20 sem poder recusar rebaixa ganho dos motoboys.",
+   "De bike carregou 30kg de mercado e cliente reclamou da demora",
+   "Custos de manutenção da moto consomem ganho do motoboy",
+   "Ganho baixo e custo alto da moto tornam entrega inviável",
+   "Rota agrupada rende só R$13 por hora após custos",
+   "iFood reduziu taxa de entrega de R$7 para R$3"
+  ],
+  "exemplos": [
+   {
+    "likes": 798,
+    "role": "entregador",
+    "texto": "Salve mano! Dicas de um entregador mais experiente: Não pega mercado, farmácia e petz que é roubada , demora muito e vc pode ter que levar muita coisa! Também não pego rota do Mac porque a bebida vem no copo e vai derramar e vc vai ser mal avaliado pelo cliente e afeta no seu score. Fora que demora muito, pra mim não compensa. Avalie bem o valor da"
+   },
+   {
+    "likes": 204,
+    "role": "entregador",
+    "texto": "IFood tomando 50% da taxa de entrega dos cara é muita sacanagem pqp. Uma taxa em cima do restaurante ok, agora em cima do entregador DE BIKE ainda é fod4"
+   },
+   {
+    "likes": 101,
+    "role": "entregador",
+    "texto": "Lutamos pra subir a taxa pra 7,50 e acham normal eles deixar a taxa 4,20 sem poder recusar? Mano acho tiração elogiar isso pae, sem maldade mesmo, se toca sem parar e pq tem trampo vei, fazer esse entrega+ e rebaixar todos os motoca \"ai mais deu pra fazer 150 em 6h de trampo\". Vou dizer por SP capital, vc coloca 3 app pra rodar vc nao fica parado, "
+   },
+   {
+    "likes": 84,
+    "role": "entregador",
+    "texto": "Po guerreiro, é isso que sinto na pele. Porém um pouco pior, porque eu vou na modalidade Bike. To fugindo de mercado, a última carreguei 30kg nas costas e o cliente ainda reclamou da demora, detalhe: de bike.  Eu cancelo todas de mercado e para economizar a energia, eu não fico me movimentando. Entreguei aqui, eu estaciono aqui e respiro, pq pra pe"
+   },
+   {
+    "likes": 70,
+    "role": "entregador",
+    "texto": "Essa vida de motoboy n é fácil parceiro, trampo já faz 6 anos, e os custos para manter a motoca está muito elevado. Só faço apenas 1 revisão por ano, troca de pneus 1 vez por ano, relação 1 vez por ano, e todos os dias tenho q buscar trazer o pão para as crianças. Se eu fosse fazer revisão a cada 5 mil km, n sobraria nem o valor de tomar um sorvete"
+   }
+  ]
+ },
+ {
+  "code": "entregador_bloqueio_conta",
+  "n": 80,
+  "likes": 206,
+  "roles": {
+   "entregador": 80
+  },
+  "solvable": {
+   "nao": 80
+  },
+  "score": 0.0,
+  "resumos": [
+   "Bloqueado por uso indevido após relatar acidente com o celular",
+   "Score cai ao recusar corrida; pedidos de mercado grande para moto",
+   "Suporte libera o entregador, mas saúde da conta mostra conduta incorreta",
+   "Alertas injustos do iFood, sem suporte humano para defesa",
+   "Bloqueado 8h por usar outro veículo, facial repetitiva",
+   "CPF já cadastrado e conta suspensa sem nunca ter sido motorista",
+   "Conta suspensa por acusação de cancelar pedidos que não cancelou",
+   "Bloqueio e saúde da conta caem por cancelamentos de rotas atrasadas."
+  ],
+  "exemplos": [
+   {
+    "likes": 61,
+    "role": "entregador",
+    "texto": "Ontem Aconteceu um incidente, estava a caminho do cliente com pedido, porem o celular caiu do suporte e caiu na pista, o carro passou por cima ficando com a tela toda quebrada, cheguei em casa baixei o app no celular da mulher,  entrei na opção sofri um acidente, fui atendido por um pessoal do ifood, expliquei o incidente, finalizaram minha rota, p"
+   },
+   {
+    "likes": 18,
+    "role": "entregador",
+    "texto": "A rappi continua desse jeito e mais, erro de localização, os chavinha tira pedido da sua tela, pedido cancelado mas continua tocando para os motocas e depois tem pedir pra tirar e sua taxa de finalização cai, vc faz 10 corridas não aumenta 1% na taxa de score mas se recusar uma corrida ou desalocar por qualquer motivo cai 2% muito frustante. Toca m"
+   },
+   {
+    "likes": 16,
+    "role": "entregador",
+    "texto": "E porque agante aciona o suporte por algum problema exemplo \"cliente não encontrado\", aí o suporte libera a gente e depois na saúde da conta mostra q agimos incorretamente???"
+   },
+   {
+    "likes": 14,
+    "role": "entregador",
+    "texto": "Sou intregador de Salvador aconteu comigo já tomei 3 alerta trabalhando certo nunca fiquei com lanche de ninguém e o aifood mandando alerta dizendo que eu coloquei o código e fiquei com o lanche o maior problema do aifood é que não tem uma loja física para nós defender dependemos 100% de robô isso é complicado cada vez mas quem trabalha certo o aif"
+   },
+   {
+    "likes": 9,
+    "role": "entregador",
+    "texto": "eu rodo com uma fan 125 como bike, o ifood me bloqueou por 8h, disse que identificou que eu estava com outro veículo. Ifood é muito chato cara, plataforma cheio de bobeira, demora a liberar conta e ainda é cheio de facial. Eu não tenho CNH e não vou tirar correndo só pra rodar em ifood."
+   }
+  ]
+ },
+ {
+  "code": "cliente_qualidade_comida",
+  "n": 6,
+  "likes": 103,
+  "roles": {
+   "cliente": 6
+  },
+  "solvable": {
+   "nao": 6
+  },
+  "score": 0.0,
+  "resumos": [
+   "Pizza chegou amassada na caixa",
+   "Batata frita derramada na embalagem",
+   "Pizza chegou após 2h, fria e desmontada",
+   "Lanche diferente do anúncio, frio e mal feito",
+   "Grampo dentro do açaí e lanche derramado",
+   "Marmita pequena e ruim de restaurante bem avaliado"
+  ],
+  "exemplos": [
+   {
+    "likes": 70,
+    "role": "cliente",
+    "texto": "Lembrei de quando pedi uma pizza e ela veio toda amassada num canto da caixa. Na avaliação, eu coloquei que parecia que o motoboy tinha vindo empinando a moto para fazer a entrega. No dia seguinte, o dono da pizzaria veio aqui trazer outra pizza sem avisar e pediu para eu abrir a caixa na frente dele para ver se estava inteira. Quase morri de vergo"
+   },
+   {
+    "likes": 26,
+    "role": "cliente",
+    "texto": "Assistindo o vídeo e pensando: \"humm nunca precisei reclamar dos meus lanches\"  Eu terminando de assistir esperando meu lanche... Quando abro, TODA BATATA FRITA DERRAMADA DENTRO DA EMBALAGEM 🤡🤡🤡"
+   },
+   {
+    "likes": 4,
+    "role": "cliente",
+    "texto": "Pedi um reembolso porque esperei 2 horas a minha pizza e quando chegou 00:00 a pizza veio fria, borrachuda e o recheio todo na caixa. E não foi a primeira vez que tive problema nesse estabelecimento, então fiz a solicitação e além deles devolverem meu dinheiro me deram um cupom de 10 reais, o dinheiro caiu na mesma hora na minha conta 40,00. Conta "
+   },
+   {
+    "likes": 3,
+    "role": "cliente",
+    "texto": "Tem lanche que não vem conforme está no anúncio, comida fria e mal feita, tempero ruim e outras coisas ! Eu sou cliente e pagar um valor alto em um prato com pouca qualidade é inadmissível porém sei que tem pessoas que se aproveitam da situação para aplicar golpes e prejudicar os empresários do seguimento, espero que cada um consiga de forma justa "
+   },
+   {
+    "likes": 0,
+    "role": "cliente",
+    "texto": "Desculpa moça esses dias pedi um açai na minha cidade ,para me entregar veio um grampo dentro do açai. Se eu não sou chato em mastigar e demorar pra tomar o sorvete ,poderia ficar ruim pra mim. Igual quando o lache vem bagunçado ou derramado na sacola da entrega! Sem falar que comprar no ifood a entrega sai mais em conta na minha cidade e com promo"
+   }
+  ]
+ },
+ {
+  "code": "pedido_errado_faltando",
+  "n": 31,
+  "likes": 198,
+  "roles": {
+   "cliente": 27,
+   "outro": 1,
+   "dono": 2,
+   "entregador": 1
+  },
+  "solvable": {
+   "nao": 31
+  },
+  "score": 0.0,
+  "resumos": [
+   "Entregador quis que aceitasse pedido com itens faltando.",
+   "Entrega confirmada falsamente, sem solução da loja",
+   "Marmita veio sem frango; item chegou depois e comida fria",
+   "Pedido não entregue e prazo de reembolso no app expira",
+   "Refrigerante pedido não veio e entregador transferiu culpa.",
+   "Veio 3 de 4 sanduíches e iFood estornou tudo sem contato da loja",
+   "Itens faltando pela segunda vez e reembolso negado.",
+   "Pedidos de promoção chegam faltando itens e com baixa qualidade"
+  ],
+  "exemplos": [
+   {
+    "likes": 98,
+    "role": "cliente",
+    "texto": "Falo é nada sem saber dos fatos, entregador já veio entregar pra mim e quis tirar onda da minha cara e do meu sobrinho estando todo errado querendo me fazer aceitar faltando monte de coisas do pedido, mas só fiz ele perder o emprego me sujar com pessoas que não vale nada pra quê, mas foi o único até hoje maioria tudo gente boa e estão de parabéns p"
+   },
+   {
+    "likes": 20,
+    "role": "cliente",
+    "texto": "Já me aconteceu isso. Comprei um lanche no Mc Donald e gastei quase R$ 100 reais. Apareceu no app que o entregador estava chegando. Fui para o portao com celular na mao e de repente apareceu uma mensagem verde confirmando a entrega que nunca aconteceu. Reclamei, denunciei, fui na loja física, falei com o gerente e nao deu em nada. Perdi meu dinheir"
+   },
+   {
+    "likes": 18,
+    "role": "cliente",
+    "texto": "lembrei de quando pedi uma marmita de frango e veio só arroz e feijão... sem frango :(( liguei la e o motoboy veio entregar só o frango, qnd chegou o resto ja tava frio, mal dia"
+   },
+   {
+    "likes": 13,
+    "role": "cliente",
+    "texto": "Estou passando por esse drama também. Da impressão que é uma tentativa de golpe. Porque se passar a data que dizem que entregou não tem como fazer o pedido de reembolso no app. Ai fica mais complicado. Eu corri e já fiz o pedido de reembolso pra ver o que vai dá.😡"
+   },
+   {
+    "likes": 12,
+    "role": "cliente",
+    "texto": "Milho me nota🙏🏻🙏🏻🙏🏻😂😂 pedi uma marmita de churrasco e de quebra uma lata de Coca Cola, passados 30 minutos escuto a buzina do motoqueiro. Quando abro o portão estava o motoqueiro e a namorada na garupa com a bolsa térmica. Ela desceu tirou a mochila 🎒 me olho de cima em baixo tirou a marmita e quando fui dar uns passos perto da moto ela falou alto "
+   }
+  ]
+ },
+ {
+  "code": "cliente_reembolso_negado",
+  "n": 41,
+  "likes": 430,
+  "roles": {
+   "cliente": 41
+  },
+  "solvable": {
+   "nao": 41
+  },
+  "score": 0.0,
+  "resumos": [
+   "Pedido incompleto, reembolso negado pela loja e iFood",
+   "Reembolso de pedido nunca entregue não volta há dois meses",
+   "Entregador cancelou e levou lanche; iFood não reembolsou",
+   "Cliente não localizado, pedido descartado sem reembolso",
+   "Item faltante e iFood negou estorno duas vezes",
+   "Pedido nunca chegou, loja fechada e sem canal de reembolso",
+   "Entrega sem comprovação na portaria; reembolso negado",
+   "Açaí atrasado e derretido; iFood resistiu a reembolsar frete"
+  ],
+  "exemplos": [
+   {
+    "likes": 125,
+    "role": "cliente",
+    "texto": "Fiz um pedido e veio incompleto, pedi o reembolso e foi negado pela loja e o ifood encerrou a conversa, acho um absurdo o descaso dos dois lados com o consumidor, quero o extorno!"
+   },
+   {
+    "likes": 67,
+    "role": "cliente",
+    "texto": "Ifood Rouba os fregueses, já estou a 2 meses esperando meu reembolso, o motoboy foi com meu lanche pra casa, o BK cancelou o pedido 4hrs depois e meu dinheiro não voltou, já mandei várias msg e nada."
+   },
+   {
+    "likes": 26,
+    "role": "cliente",
+    "texto": "Só decepção com o ifood excluindo o app pra nunca mais!!! Cheguei no portão pra pegar o pedido e o entregador disse que o pedido foi cancelado e foi embora levando o meu lanche que eu paguei com o meu dinheiro! Me senti assaltado e humilhado! E não me devolveram meu dinheiro! Pq disseram que eu demorei a receber o pedido! Sendo que deram o prazo at"
+   },
+   {
+    "likes": 21,
+    "role": "cliente",
+    "texto": "Quando o cliente não é localizado e o pedido é descartado, o prejuízo fica pro cliente. A minha esposa já deu o mole de fazer o pedido e dormir, o pedido era no cartão de crédito registrado no aplicativo do Ifood. No dia seguinte ela viu que o valor foi descontado, com uma mensagem na tela informando que não haveria  reembolso."
+   },
+   {
+    "likes": 21,
+    "role": "cliente",
+    "texto": "O ifood não faz valer o direito do consumidor! Tive um item faltante no meu pedido, o entregador disse que meu item estava amarrado no pedido de outra cliente, era uma Coca-Cola de 2L. Meu estorno deste item foi negado pelo ifood. Reclamei no reclame aqui e o ifood negou o estorno novamente e ameaçou bloquear minha conta. É um descaso gigante! Vou "
+   }
+  ]
+ },
+ {
+  "code": "entregador_seguranca",
+  "n": 13,
+  "likes": 178,
+  "roles": {
+   "entregador": 13
+  },
+  "solvable": {
+   "nao": 13
+  },
+  "score": 0.0,
+  "resumos": [
+   "Foi furtado fazendo entrega de bike, desistiu",
+   "Motoboys roubados, agredidos e mortos no trânsito.",
+   "Risco de acidente em marginal é o que quebra a profissão",
+   "Conta nova com pagamento na entrega sem limite favorece golpe",
+   "Pedidos de valor alto frequentemente golpe, rodando de graça",
+   "Restaurantes fake e esquemas de metas geram rotas falsas",
+   "Acidente, entregas canceladas e nota da conta caiu pela metade",
+   "Golpe na Lalamove com frigobar e motorista no prejuízo"
+  ],
+  "exemplos": [
+   {
+    "likes": 83,
+    "role": "entregador",
+    "texto": "Cara, já fiz iFood de bike e era bem sofrido. Até que, um dia, fui furtado enquanto estava indo buscar um pedido. Depois disso, desanimei e fui trabalhar com CLT.  Passou um tempo e a empresa fechou. Hoje em dia, vendo kits de paçoca no farol. Faço kits com 6 paçocas por R$ 10. Na média, consigo vender entre 10 e 15 kits por hora.  Meu custo por ki"
+   },
+   {
+    "likes": 43,
+    "role": "entregador",
+    "texto": "Eu sou motoboy e sei que tem muitos que se passam por nós pra roubar as pessoas. Porem, nós sempre estamos nas ruas em baixo de chuva, sol, frio pra levarmos nosso pao de cada dia pra casa. Somos roubados,  agredidos. E muitos são mortos no transito. Entao mais respeito com os motoboys."
+   },
+   {
+    "likes": 28,
+    "role": "entregador",
+    "texto": "Cara na minha humilde opnião,faço entrega a quase 3 anos,não nego,da pra fazer uma renda boa,é ótimo a sensação de liberdade tanbem e etc,mais o oque quebra é o risco,eu rodo são paulo todo,guarulhos,osasco,pego muita marginal em horario de pico,e é cada livramento kk mais acho que as 2 profissões deve ser algo temporario,só pra se levantar ou se q"
+   },
+   {
+    "likes": 7,
+    "role": "entregador",
+    "texto": "E aí mano beleza. Passei por isso a um tempo atrás. Isso aí é problema do app, no sentido de que o app libera para conta nova pagamento na entrega e sem limite de valor. É complicado para nós entregadores  que estamos na rua e não sabemos quem é quem. Eu não entreguei quando aconteceu porém tive que leva no papo enrola até ver uma viatura e meti ma"
+   },
+   {
+    "likes": 5,
+    "role": "entregador",
+    "texto": "Enio, vou te dar um conselho, NUNCA pegue esses pedidos de valor alto que sempre dão problema, aqui em São Paulo, direto os entregadores dão golpe e também os clientes, quando vem esse valor, tem estabelecimento que não manda e você roda de graça, um conselho não vai se não, vai gastar gasolina a toa, aqui em São Paulo as entregas são muito distant"
+   }
+  ]
+ },
+ {
+  "code": "cliente_atendimento_ruim",
+  "n": 12,
+  "likes": 946,
+  "roles": {
+   "cliente": 12
+  },
+  "solvable": {
+   "nao": 12
+  },
+  "score": 0.0,
+  "resumos": [
+   "Pizza não chegou e pizzaria a chamou de golpista",
+   "Pedido cancelado com entregador escondido perto de casa",
+   "Pedido marcado como entregue sem chegar e chat sem retorno",
+   "iFood cancela pedido de quem está com fome",
+   "Problema sem solução desde julho, atendimento terrível",
+   "Loja demora semanas em dar retorno e atrasa pedido",
+   "Pedido não entregue, itens faltando e burocracia para resolver",
+   "Celular não chegou e loja não sabe localizar o pedido"
+  ],
+  "exemplos": [
+   {
+    "likes": 869,
+    "role": "cliente",
+    "texto": "Pedi uma pizza que nunca chegou. fui reclamar e a atendente disse que entregaram para um rapaz que estava na calçada e disse que estava esperando a entrega e me chamou de golpista. Eu fiquei louca e peguei um cabo de vassoura que estava na garagem, coloquei no carro e fui lá  Cheguei com o cabo na mão e vieram dois motoboys me segurar e a dona da P"
+   },
+   {
+    "likes": 51,
+    "role": "cliente",
+    "texto": "Aconteceu  comigo. Comprei um lanche no McDonald's, o entregador chegou perto da minha casa, o aplicativo informou que ele tinha chegado e eu não  via o entregador e o McDonald's cancelou meu pedido. Na segunda vez do mesmo jeito, só que aí eu fui procurar o entregador e ele estava escondido perto da minha casa. Na segunda vez da mesma forma"
+   },
+   {
+    "likes": 15,
+    "role": "cliente",
+    "texto": "Olá! Pela segunda vez estou tendo péssima experiência com o IFood. A segunda foi ontem, quando fiz um pedido de farmácia, depois de 60 minutos veio a notificação de que o pedido estava entregue, sendo que não recebi nada. Entrei em contato pelo chat e veio uma mensagem automática às 21:23 pedindo uns instantes para resolver. São 10:30 do dia seguin"
+   },
+   {
+    "likes": 7,
+    "role": "cliente",
+    "texto": "IFODE né... o cara com fome e eles ainda cancelam o bagulho.."
+   },
+   {
+    "likes": 2,
+    "role": "cliente",
+    "texto": "Eu estou desde do mês de julho tentando resolver esse problema, mas o atendimento do IFood pelo site/app é terrível"
+   }
+  ]
+ },
+ {
+  "code": "cliente_taxa_cara",
+  "n": 6,
+  "likes": 7,
+  "roles": {
+   "dono": 2,
+   "outro": 1,
+   "cliente": 3
+  },
+  "solvable": {
+   "nao": 6
+  },
+  "score": 0.0,
+  "resumos": [
+   "Taxa de entrega extremamente alta; cupons pioram tratamento do pedido",
+   "Taxa de entrega de 22-26 reais inviável e iFood não permite ajustar",
+   "Taxa de entrega do iFood chega a 18 reais",
+   "Lanche simples quase R$20 por causa das taxas",
+   "Taxa de entrega de 22-26 reais inviável e iFood não permite ajustar",
+   "Deliveries caros e porções menores; local favorito fechou."
+  ],
+  "exemplos": [
+   {
+    "likes": 3,
+    "role": "cliente",
+    "texto": "Bom dia, meu amigo! Sempre usei Ifood normalmente. Resisti durante muito tempo para comprar cupons de desconto. Certo dia achei por bem experimentar tal serviço, para minimizar o valor da taxa de entrega, que acho extremamente alta. Ao fazer pedidos utilizando cupons de descontos, tive a sensação de que alguns restaurantes não tratavam dos pedidos "
+   },
+   {
+    "likes": 2,
+    "role": "dono",
+    "texto": " @akaua_cast   faltou a opção então cardápio pra cada modalidade, entrega própria e entrega parceira, assim seria viável praticar preço justo, pois tipo uma pessoa na área de entrega iFood com taxa de 22 reais, 26 reais, é inviável, pois o iFood não deixa mexer nas taxas, ou deveria ao menos da opção, por exemplo, de dá incentivo da loja maior para"
+   },
+   {
+    "likes": 1,
+    "role": "outro",
+    "texto": "Poderia me fala sobre a taxa de entrega da rappi porque do ifood  e muito altaa  no ifood dependendo da distancia cobra 18 reais"
+   },
+   {
+    "likes": 1,
+    "role": "cliente",
+    "texto": "Complicado que depois tem a taxa do iFood, e o preço do lanche começa a ficar enorme. Quase 20 reais num pão, carne e queijo de 100g"
+   },
+   {
+    "likes": 0,
+    "role": "dono",
+    "texto": " @ifoodparaparceiros  temos sim sugestão inclusive varias veja:  faltou a opção então cardápio pra cada modalidade, entrega própria e entrega parceira, assim seria viável praticar preço justo, pois tipo uma pessoa na área de entrega iFood com taxa de 22 reais, 26 reais, é inviável, pois o iFood não deixa mexer nas taxas, ou deveria ao menos da opçã"
+   }
+  ]
+ },
+ {
+  "code": "golpe_pix_comprovante",
+  "n": 1,
+  "likes": 0,
+  "roles": {
+   "outro": 1
+  },
+  "solvable": {
+   "nao": 1
+  },
+  "score": 0.0,
+  "resumos": [
+   "Recebe mensagens de golpe de entrega cobrando taxas"
+  ],
+  "exemplos": [
+   {
+    "likes": 0,
+    "role": "outro",
+    "texto": "E ainda recebemos mensagens de golpe de entrega , cobrando taxas."
+   }
+  ]
+ }
+]
