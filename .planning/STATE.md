@@ -1,6 +1,13 @@
 ---
-gsd_state_version: '1.0'
+gsd_state_version: "1.0"
+current_phase: 1
+current_phase_name: Fundação + Conta e loja
 status: planning
+stopped_at: Phase 1 context gathered
+last_updated: "2026-12-11T05:53:24.464Z"
+last_activity: 2026-12-11
+last_activity_desc: Roadmap criado (10 fases, 72/72 requisitos v1 mapeados)
+state_head: d5567a557de98e56afa5d6dbcac9629d79b4d9c2
 progress:
   total_phases: 10
   completed_phases: 0
@@ -82,6 +89,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11
-Stopped at: Roadmap criado, aguardando aprovação do dono
-Resume file: None
+Last session: 2026-12-11T05:53:24.428Z
+Stopped at: Phase 1 context gathered
+Resume file: .planning/phases/01-funda-o-conta-e-loja/01-CONTEXT.md
