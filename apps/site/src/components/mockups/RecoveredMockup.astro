@@ -1,0 +1,35 @@
+---
+// Animação A2 (UI-SPEC A): o achado "Cobraram mais que o seu plano — R$ 612" começa com o selo
+// "Contestado" e, depois de 1.200 ms, troca para "Recuperado" com a linha "Você já recuperou".
+// Os dois selos estão no HTML, na mesma célula (recovery-badges); por padrão só o
+// "Recuperado" aparece (estado final). A troca existe só no bloco de movimento do
+// animations.css, sob [data-play] (o site.js marca quando o bloco entra na tela).
+import { siteContent } from '../../content/site.ts';
+import { formatWholeReais } from '../../lib/format-money.ts';
+import StatusBadge from '../StatusBadge.astro';
+
+const { finding, contestedLabel, statusLabel, scoreLabel } = siteContent.recovery.mockup;
+const recoveredAmount = formatWholeReais(finding.amountCents);
+---
+
+<div class="flex flex-col gap-4" data-animate>
+  <div class="flex flex-col gap-3 rounded-lg border border-border p-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="text-label font-bold wrap-anywhere">{finding.label}</span>
+      <span class="text-label font-bold text-feedback-money-text tabular-nums">
+        {recoveredAmount}
+      </span>
+    </div>
+    <div class="recovery-badges">
+      <span class="recovery-badge-before">
+        <StatusBadge tone="warning" icon="alert">{contestedLabel}</StatusBadge>
+      </span>
+      <span class="recovery-badge-after">
+        <StatusBadge tone="money" icon="check">{statusLabel}</StatusBadge>
+      </span>
+    </div>
+  </div>
+  <p class="recovery-score text-body font-bold text-feedback-money-text">
+    {scoreLabel} <span class="tabular-nums">{recoveredAmount}</span>
+  </p>
+</div>

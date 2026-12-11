@@ -1,0 +1,62 @@
+---
+// Animação A3 (UI-SPEC A): lucro por canal com barras que crescem (800 ms, escalonadas), o
+// lucro do mês = soma dos canais e um prato com prejuízo ("−", texto cereja escuro e selo
+// "Prejuízo": cor nunca é o único sinal). A largura final de cada barra vem de classe em
+// quintos (barWidthClass, nunca style=); a animação só escala a barra (transform), sem CLS.
+import { siteContent } from '../../content/site.ts';
+import { barWidthClass } from '../../lib/bar-width.ts';
+import {
+  formatReaisWithCents,
+  formatSignedReais,
+  formatWholeReais,
+} from '../../lib/format-money.ts';
+import { sumCents } from '../../lib/money-math.ts';
+import StatusBadge from '../StatusBadge.astro';
+
+const { channels, monthTotalLabel, lossExample, lossBadge } = siteContent.profit.mockup;
+const channelProfits = channels.map((row) => row.profitCents);
+const largestProfitCents = Math.max(...channelProfits);
+const monthProfitCents = sumCents(channelProfits);
+---
+
+<div class="flex flex-col gap-4" data-animate>
+  <ul class="flex flex-col gap-3">
+    {
+      channels.map((row) => (
+        <li class="profit-row flex flex-col gap-1 text-label">
+          <div class="flex items-center justify-between gap-4">
+            <span>{row.channel}</span>
+            <span class="font-bold text-feedback-money-text tabular-nums">
+              {formatSignedReais(row.profitCents, formatWholeReais)}
+            </span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-border">
+            <div
+              class:list={[
+                'profit-bar h-2 rounded-full bg-feedback-money',
+                barWidthClass(row.profitCents, largestProfitCents),
+              ]}
+            />
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="profit-after flex items-center justify-between gap-4 border-t border-border pt-3 font-bold">
+    <span>{monthTotalLabel}</span>
+    <span class="text-feedback-money-text tabular-nums">
+      {formatSignedReais(monthProfitCents, formatWholeReais)}
+    </span>
+  </p>
+  <div
+    class="profit-after flex flex-wrap items-center justify-between gap-2 rounded-lg bg-feedback-loss-bg p-3 text-label"
+  >
+    <span class="font-bold text-feedback-loss-text">
+      {lossExample.label}
+      <span class="tabular-nums">
+        {formatSignedReais(lossExample.profitCents, formatReaisWithCents)}
+      </span>
+    </span>
+    <StatusBadge tone="loss" icon="alert">{lossBadge}</StatusBadge>
+  </div>
+</div>

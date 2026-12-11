@@ -70,6 +70,8 @@ export interface FindingsMockup extends ExampleMockup {
 
 export interface RecoveryMockup extends ExampleMockup {
   readonly finding: ExampleFinding;
+  /** Selo antes da troca na animação A2 (só aparece enquanto ela toca). */
+  readonly contestedLabel: string;
   readonly statusLabel: string;
   readonly scoreLabel: string;
 }
@@ -236,6 +238,7 @@ export const siteContent = {
     ],
     mockup: {
       finding: { label: 'Cobraram mais que o seu plano', amountCents: 61200 },
+      contestedLabel: 'Contestado',
       statusLabel: 'Recuperado',
       scoreLabel: 'Você já recuperou',
       screenReaderSummary:

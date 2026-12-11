@@ -1,11 +1,12 @@
 ---
 // Selo de situação (UI-SPEC: estado nunca só por cor): sempre rótulo + ícone.
-// money = folha (dinheiro recuperado); loss = cereja (prejuízo). Fundo claro + texto escuro.
+// money = folha (dinheiro recuperado); loss = cereja (prejuízo); warning = caramelo
+// ("Contestado" na animação A2). Fundo claro + texto escuro.
 import type { SiteIconName } from '../lib/site-icons.ts';
 import SiteIcon from './SiteIcon.astro';
 
 interface Props {
-  tone: 'money' | 'loss';
+  tone: 'money' | 'loss' | 'warning';
   icon: SiteIconName;
 }
 
@@ -13,6 +14,7 @@ const { tone, icon } = Astro.props;
 const toneClasses = {
   money: 'bg-feedback-money-bg text-feedback-money-text',
   loss: 'bg-feedback-loss-bg text-feedback-loss-text',
+  warning: 'bg-feedback-warning-bg text-feedback-warning-text',
 } as const;
 ---
 

@@ -8,6 +8,25 @@
   Só opacity, transform e visibility: nada muda de tamanho, então não há salto de layout (CLS).
 */
 
+/* A2: os dois selos dividem a mesma célula; parado, só o "Recuperado" (estado final) aparece. */
+.recovery-badges {
+  display: grid;
+  justify-items: start;
+}
+
+.recovery-badges > * {
+  grid-area: 1 / 1;
+}
+
+.recovery-badge-before {
+  visibility: hidden;
+}
+
+/* A3: a barra cresce a partir da esquerda até a largura final dada pela classe. */
+.profit-bar {
+  transform-origin: left center;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @keyframes audry-rise-in {
     from {
@@ -18,6 +37,27 @@
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+
+  /* Segura o estado de antes (visível) até o fim e então some: troca seca, sem piscar. */
+  @keyframes audry-hold-then-hide {
+    from {
+      visibility: visible;
+    }
+
+    to {
+      visibility: hidden;
+    }
+  }
+
+  @keyframes audry-bar-grow {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
     }
   }
 
@@ -32,5 +72,32 @@
 
   [data-play] .found-lines > li:nth-child(3) {
     animation-delay: 1600ms;
+  }
+
+  /* A2: "Contestado" por 1.200 ms; então "Recuperado" e a linha do placar aparecem. */
+  [data-play] .recovery-badge-before {
+    animation: audry-hold-then-hide 1200ms step-end both;
+  }
+
+  [data-play] .recovery-badge-after,
+  [data-play] .recovery-score {
+    animation: audry-rise-in 300ms ease-out 1200ms both;
+  }
+
+  /* A3: barras de 800 ms, 200 ms uma da outra; depois o lucro do mês e o prato com prejuízo. */
+  [data-play] .profit-bar {
+    animation: audry-bar-grow 800ms ease-out both;
+  }
+
+  [data-play] .profit-row:nth-child(2) .profit-bar {
+    animation-delay: 200ms;
+  }
+
+  [data-play] .profit-row:nth-child(3) .profit-bar {
+    animation-delay: 400ms;
+  }
+
+  [data-play] .profit-after {
+    animation: audry-rise-in 300ms ease-out 1200ms both;
   }
 }
