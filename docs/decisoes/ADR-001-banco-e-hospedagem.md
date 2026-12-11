@@ -23,7 +23,7 @@ O que o Audry precisa da infraestrutura:
 | Arquivos | **Supabase Storage** (bucket privado) | Relatórios enviados e planilhas de provas geradas |
 | API e jobs | **Cloudflare Workers** com Hono e TypeScript | Plano grátis generoso e uso comercial permitido. Cron Triggers para a sincronização diária, Queues para processar loja a loja, sem servidor para manter |
 | E-mail de entrada | **Cloudflare Email Routing** → Worker | O endereço `relatorio@dominio` recebe o e-mail do iFood e o Worker lê o anexo. Custo zero |
-| Front-end | **React + Vite + vite-plugin-pwa** no **Cloudflare Pages** | É um PWA estático, sem necessidade de servidor. Hospedagem grátis com uso comercial e domínio próprio |
+| Front-end | **React + Vite + vite-plugin-pwa** no **Cloudflare Pages** (substituído pelo adendo de 11/12/2026: Workers Static Assets no mesmo Worker da API) | É um PWA estático, sem necessidade de servidor. Hospedagem grátis com uso comercial e domínio próprio |
 | Notificações | Web Push (VAPID) e **WhatsApp Cloud API** (Meta) | O push é grátis. No WhatsApp se paga por mensagem de modelo enviada, e o volume por loja é baixo |
 | Pagamentos | A decidir no ADR-002 (Asaas, Mercado Pago ou Stripe) | Precisa de Pix e cartão recorrente no Brasil |
 | Monorepo | pnpm workspaces: `apps/web`, `apps/api`, `packages/auditoria`, `supabase/` | As regras de achado ficam num pacote puro, testável e compartilhado |
@@ -68,7 +68,7 @@ O Audry é **multitenant com banco e schema compartilhados** (modelo "pool"). To
 | Workers (API e jobs) | 100 mil requisições/dia e **10 ms de CPU por requisição** | 10 milhões de requisições e 30 milhões de ms de CPU por mês incluídos; excedente de US$ 0,30 por milhão de requisições e US$ 0,02 por milhão de ms de CPU; até 30 s de CPU por requisição |
 | Cron Triggers | Até 5 agendamentos, com o mesmo limite de CPU | Incluído, com até 15 min de CPU para crons de 1 hora ou mais |
 | Queues | — | 1 milhão de operações/mês incluídas; excedente de US$ 0,40 por milhão |
-| Pages (PWA estático) | Grátis, com tráfego estático sem custo | Igual |
+| Pages (PWA estático) (substituído pelo adendo de 11/12/2026: Workers Static Assets) | Grátis, com tráfego estático sem custo | Igual |
 | Email Routing | Grátis | Grátis |
 | Domínio (Registrar) | Preço de custo do registro, cerca de R$ 40 a R$ 80/ano para `.com.br` ou `.com` | Igual |
 
@@ -101,6 +101,27 @@ Esta decisão foi tomada ao adaptar as skills de segurança, back-end e banco ao
   - A `service_role` não é usada pela aplicação.
   - A Data API do schema `public` fica desligada.
 - **Custo:** o Hyperdrive está incluído no Workers Paid (US$ 5), então o custo não muda.
+
+## Adendo de 11/12/2026: app e API no mesmo Worker
+
+Decisões tomadas na pesquisa e na execução da fase 1 (D-12 e decisões do dono). Este adendo vale sobre a tabela da decisão e sobre o adendo do BFF onde eles divergem.
+
+- **(a) App servido pelo Worker, sem Cloudflare Pages.** Um único Worker serve a casca do app por **Workers Static Assets** e a API em `/api/*`, na mesma origem. Só `/api/*` passa pelo código do Worker (`run_worker_first: ["/api/*"]`); o resto sai da camada de assets, com o `_headers` (CSP e headers de segurança), inclusive no fallback do SPA.
+  - Motivo: mesma origem, sem CORS, e é o caminho que a Cloudflare recomenda para projetos novos (D-12, decisão 2 do dono).
+  - Em dev, o Worker fica em `*.workers.dev` até existir domínio próprio.
+- **(b) Landing num segundo Worker, só de assets.** O site estático (`apps/site`, Astro) é publicado num Worker separado, sem código, com o próprio `_headers`. As páginas do manual saem desse site em `/ajuda/SLUG`.
+- **(c) Cookie de refresh com `__Secure-` e `Path` restrito (decisão 1 do dono).** O refresh mora em `__Secure-audry-rt` com `Path=/api/v1/auth/refresh`, para só ir ao servidor na renovação. O prefixo `__Host-` exige `Path=/`, por isso não serve aqui. O cookie de acesso (`__Host-audry-at`) e o do fluxo de login (`__Host-audry-flow`) continuam `__Host-`; o CSRF é um HMAC ligado à sessão, enviado em header. Todos `HttpOnly; Secure; SameSite=Strict`, exceto o do fluxo do Google, que é `Lax` para sobreviver ao retorno do OAuth.
+- **(d) `AuthGateway` próprio sobre a API REST do Supabase Auth**, em vez de `@supabase/ssr`. O Worker fala com o GoTrue por uma interface nossa (PKCE do Google, código de 6 dígitos e link do e-mail, refresh e logout), e o JWT é validado por JWKS com ES256 fixo.
+- **(e) Limites de envio e de tentativa num Durable Object** (`AuthThrottle`, SQLite) atrás da interface `RateLimitStore`. O binding de Rate Limiting da Cloudflare não serve, porque só aceita janelas de 10 s ou 60 s (decisão 10 do dono).
+- **(f) `private.is_session_active` aprovado (decisão 4 do dono).** Função `SECURITY DEFINER` que confere, a cada requisição, se a sessão do JWT ainda existe. Assim o logout derruba o acesso na hora. O SQL que a aplicação envia como `audry_app` nunca cita `auth.*` nem `auth.uid()` (o papel não tem `USAGE` no schema `auth`); o filtro de loja usa `private.is_store_member()` e a RLS.
+- **(g) Hyperdrive com cache desligado** (`--caching-disabled`). Com RLS, a mesma consulta devolve linhas diferentes para cada usuário, então o cache de consultas é proibido.
+- **(h) Papel `audry_migrator` adiado para antes da produção (decisão 6 do dono).** Em dev, as migrations rodam com o usuário padrão do Supabase pela CLI; o papel dedicado entra antes do primeiro cliente.
+
+Outras decisões da fase 1, registradas aqui para referência:
+
+- **Nomes de tabela no plural** (decisão 9 do dono): `store_ifood_plans` (histórico do plano) e `store_campaigns` com `store_campaign_weekdays`. Ver [modelo-de-dados.md](../funcionalidades/modelo-de-dados.md).
+- **Ferramentas:** `pnpm@12.17.0` fixado (o executável nativo do 12.29 é bloqueado pelo controle de aplicativos do Windows); no Windows, o Astro usa o compilador WASM (wasm32) como alternativa ao binário nativo, só nos pacotes aprovados pelo dono.
+- **Posicionamento (decisão do dono sobre os textos da landing):** o iFood é o carro-chefe, mas a Audry sempre mostra a operação inteira do delivery (WhatsApp, balcão, pratos e gargalos). Isso não muda a infraestrutura.
 
 ## Consequências
 
