@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-05-PLAN.md
-last_updated: "2026-12-11T19:37:48.174Z"
+stopped_at: Completed 01-10-PLAN.md
+last_updated: "2026-12-11T19:41:20.414Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: 243040a9debbe9b1fb6c081a8d4474edc6dc39bc
+state_head: 1e0f7b18710c48eb70dd72afed7dcb8fd75440b2
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 8
+  completed_plans: 9
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 9 of 16
+Plan: 10 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -64,6 +64,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P07 | 40min | 3 tasks | 27 files |
 | Phase 01 P08 | 70min | 3 tasks | 37 files |
 | Phase 01 P05 | 25min | 2 tasks | 7 files |
+| Phase 01 P10 | 45min | 3 tasks | 20 files |
 
 ## Accumulated Context
 
@@ -97,6 +98,9 @@ Recent decisions affecting current work:
 - [Phase 01]: 01-08: otp:ip 30/10 min adicionado (skill seguranca 2.4.4); mlc:ip 10/10 min e refresh:ip 30/10 min sao suposicao em AUTH_RATE_LIMITS
 - [Phase 01]: 01-05: CI fixa actions por SHA do commit (tag anotada via ^{}) e confere o gitleaks 8.30.1 com sha256sum -c; o job test tambem instala o gitleaks para o teste do hook
 - [Phase 01]: 01-05: selectEffectiveIfoodPlan em packages/auditoria escolhe o plano com maior validFromDate <= data; recusa datas fora de AAAA-MM-DD ou inexistentes
+- [Phase 01]: 01-10: Manual articles have no frontmatter; /ajuda pages read title from the first '# ' and description from the first paragraph; slug = file name (same as help-articles.ts)
+- [Phase 01]: 01-10: ADR-001 addendum records Workers Static Assets (no Pages), __Secure- refresh cookie, AuthGateway, Durable Object limits, is_session_active, Hyperdrive no cache, audry_migrator deferred
+- [Phase 01]: 01-10: CONTA-04 wording says __Host- access and __Secure- refresh with restricted Path; CSRF is a session-bound HMAC header, not a cookie
 
 ### Pending Todos
 
@@ -124,6 +128,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11T19:37:48.054Z
-Stopped at: Completed 01-05-PLAN.md
+Last session: 2026-12-11T19:41:20.295Z
+Stopped at: Completed 01-10-PLAN.md
 Resume file: None
