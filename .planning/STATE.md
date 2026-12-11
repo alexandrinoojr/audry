@@ -1,18 +1,18 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 1
+current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Phase 1 UI-SPEC approved
-last_updated: "2026-12-11T09:46:31.769Z"
+stopped_at: Completed 01-01-PLAN.md
+last_updated: "2026-12-11T13:37:26.846Z"
 last_activity: 2026-12-11
-last_activity_desc: Roadmap criado (10 fases, 72/72 requisitos v1 mapeados)
-state_head: e2ba4852aff963187b364e1f214c43d73fffb755
+last_activity_desc: Phase 01 execution started
+state_head: db41880a634d5e2dcc1d9fdaf013303edb0d1bca
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 0
+  completed_plans: 1
   percent: 0
 ---
 
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-11)
 
 **Core value:** Mostrar ao dono, com provas, o dinheiro que o iFood ficou devendo ("A Audry achou R$ X") a partir do relatório que ele já tem, sem nunca pedir a senha do Portal.
-**Current focus:** Phase 1 — Fundação + Conta e loja
+**Current focus:** Phase 01 — Fundação + Conta e loja
 
 ## Current Position
 
-Phase: 1 (Fundação + Conta e loja) — READY TO EXECUTE
-Plan: 0 of 0 in current phase (a definir no /gsd-plan-phase)
+Phase: 01 (Fundação + Conta e loja) — EXECUTING
+Plan: 2 of 16
 Status: Ready to execute
-Last activity: 2026-12-11 — Roadmap criado (10 fases, 72/72 requisitos v1 mapeados)
+Last activity: 2026-12-11 — Phase 01 execution started
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -52,6 +52,11 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: -
 
 *Updated after each plan completion*
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 01 P01 | 110min | 2 tasks | 12 files |
 
 ## Accumulated Context
 
@@ -64,6 +69,7 @@ Recent decisions affecting current work:
 - [Roadmap]: PWA (Fase 6) vem depois de Achados e Lucro porque os atalhos "Ver achados" e "Simular preço" precisam dessas telas, e o Share Target precisa da importação
 - [Roadmap]: Lucro (Fase 5) depende só da importação, mas fica depois da Recuperação para fechar primeiro o caminho do valor achado
 - [Roadmap]: E-mail encaminhado (IMPT-06) é uma fase própria e pequena (Fase 7); Avisos ficam por último (Fase 10)
+- [Phase 01]: wrangler pinned to 4.172.1 and jsdom to 31.1.0 (24 h minimumReleaseAge); owner approved full dependency list (T-01-SC)
 
 ### Pending Todos
 
@@ -78,6 +84,7 @@ None yet.
 - [Phase 8]: Decidir o gateway (Asaas, Mercado Pago ou Stripe) no ADR-002 antes de planejar a fase
 - [Phase 9]: Os artigos 6 (API do iFood) e 12 (avisos) descrevem recursos que chegam depois; saem como versão "em breve" e o 12 é completado na Fase 10
 - [v2]: A homologação do módulo Financeiro do iFood corre em paralelo e destrava IFAPI-01..04; não bloqueia o v1
+- Plan 01-02 install: pinned pnpm 12.29.0 native exe (@pnpm/exe.win32-x64) is blocked by Windows App Control (os error 4551); corepack absent on Node 26. Owner must allow the binary or approve a pin change before pnpm install.
 
 ## Deferred Items
 
@@ -89,6 +96,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11T06:59:45.080Z
-Stopped at: Phase 1 UI-SPEC approved
-Resume file: .planning/phases/01-funda-o-conta-e-loja/01-UI-SPEC.md
+Last session: 2026-12-11T13:37:26.781Z
+Stopped at: Completed 01-01-PLAN.md
+Resume file: None

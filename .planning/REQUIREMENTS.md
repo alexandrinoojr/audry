@@ -9,7 +9,7 @@ Fonte de cada requisito: `docs/funcionalidades/<bloco>.md` (regras e critérios 
 
 ### Fundação (FUND)
 
-- [ ] **FUND-01**: O desenvolvedor roda `pnpm test` na raiz e o Vitest executa os testes de todos os pacotes (`apps/web`, `apps/api`, `packages/auditoria`, `packages/db`)
+- [x] **FUND-01**: O desenvolvedor roda `pnpm test` na raiz e o Vitest executa os testes de todos os pacotes (`apps/web`, `apps/api`, `packages/auditoria`, `packages/db`)
 - [ ] **FUND-02**: Todo push e PR para `development` e `main` roda na CI: lint, typecheck, testes, gitleaks e as migrations num Postgres descartável com o teste de isolamento entre lojas
 - [ ] **FUND-03**: O gitleaks roda no pre-commit e bloqueia commit com segredo
 - [ ] **FUND-04**: A API valida a configuração (`env`) com Zod na primeira requisição e falha fechada se faltar variável
@@ -165,7 +165,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FUND-01 | Phase 1 | Pending |
+| FUND-01 | Phase 1 | Complete |
 | FUND-02 | Phase 1 | Pending |
 | FUND-03 | Phase 1 | Pending |
 | FUND-04 | Phase 1 | Pending |
