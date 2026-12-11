@@ -27,6 +27,8 @@ export type StoreRecord = {
   readonly menuType: MenuType;
   readonly channels: StoreChannels;
   readonly onboardingCompletedAt: Date | null;
+  /** Data do cadastro (`created_at`) no fuso de São Paulo, `AAAA-MM-DD`: início do 1º plano. */
+  readonly createdDate: string;
 };
 
 type StoreRow = {
@@ -38,6 +40,7 @@ type StoreRow = {
   has_whatsapp_channel: boolean;
   has_counter_channel: boolean;
   onboarding_completed_at: Date | null;
+  created_date: string;
 };
 
 // Sem cláusula de retorno no INSERT: devolver a linha aplicaria a política stores_select, que só
@@ -53,7 +56,8 @@ const INSERT_STORE_SQL = `
 // are bound at CREATE POLICY time. is_store_member runs the same membership predicate as definer.
 const FIND_STORE_FOR_MEMBER_SQL = `
   SELECT s.id, s.name, s.city, s.menu_type, s.has_ifood_channel, s.has_whatsapp_channel,
-         s.has_counter_channel, s.onboarding_completed_at
+         s.has_counter_channel, s.onboarding_completed_at,
+         to_char(s.created_at AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS created_date
   FROM public.stores AS s
   WHERE s.id = $1
     AND private.is_store_member(s.id)`;
@@ -144,5 +148,6 @@ function toStoreRecord(row: StoreRow): StoreRecord {
       counter: row.has_counter_channel,
     },
     onboardingCompletedAt: row.onboarding_completed_at,
+    createdDate: row.created_date,
   };
 }
