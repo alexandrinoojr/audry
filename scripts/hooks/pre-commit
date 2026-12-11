@@ -1,0 +1,12 @@
+#!/bin/sh
+# Hook de pré-commit do Audry (FUND-03): bloqueia segredo no stage com o gitleaks.
+# Versionado em scripts/hooks/ e copiado para .git/hooks/ por scripts/install-git-hooks.mjs
+# (script "prepare"). Não usa core.hooksPath: o hook global do dono encadeia este arquivo.
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  # Falha fechada: sem o scanner, nenhum commit passa sem conferência.
+  echo "gitleaks não encontrado. Instale com: winget install Gitleaks.Gitleaks" >&2
+  exit 1
+fi
+
+exec gitleaks git --pre-commit --staged --redact --verbose --config .gitleaks.toml

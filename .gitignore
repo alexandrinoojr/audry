@@ -15,3 +15,10 @@ dist/
 # Configuração pessoal do Claude Code e do GSD
 .claude/settings.local.json
 .claude/.gsd-staging/
+
+# Saídas de ferramentas usadas pelas plans da fase 1
+apps/site/.astro/
+.lighthouseci/
+coverage/
+supabase/signing_keys.json
+*.tsbuildinfo

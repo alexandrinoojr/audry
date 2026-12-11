@@ -1,0 +1,17 @@
+# Configuração do gitleaks (pré-commit e CI). Regras padrão + allowlist SÓ por caminho, para
+# arquivos que carregam valores fictícios de propósito. Não acrescente regex de valor aqui.
+title = "Audry"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Arquivos com valores fictícios versionados de propósito"
+paths = [
+  # Senha fictícia do papel audry_app no Postgres local (nasce na plan 01-03).
+  '''^supabase/seed\.sql$''',
+  # Modelo do .dev.vars com valores "troque-por-..." (o .dev.vars real fica no .gitignore).
+  '''^apps/api/\.dev\.vars\.example$''',
+  # URLs do Postgres local com a senha fictícia, usadas só pelos testes de integração (plan 01-03).
+  '''^packages/db/test/helpers/local-database-urls\.ts$''',
+]
