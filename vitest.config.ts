@@ -4,6 +4,6 @@ import { defineConfig } from 'vitest/config';
 // Só entra no `projects` o pacote que já tem o próprio vitest.config.ts.
 export default defineConfig({
   test: {
-    projects: ['apps/*/vitest.config.ts', 'packages/*/vitest.config.ts'],
+    projects: ['apps/*/vitest.config.ts', 'packages/*/vitest.config.ts', 'tests/vitest.config.ts'],
   },
 });
