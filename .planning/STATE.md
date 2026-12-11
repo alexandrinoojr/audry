@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-04-PLAN.md
-last_updated: "2026-12-11T15:36:01.738Z"
+stopped_at: Completed 01-06-PLAN.md
+last_updated: "2026-12-11T16:02:46.136Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: d2462ac1b4bc9c8b5ae736b407e6c2b13b54cbf0
+state_head: 71648053b232953dbd32b47eccbc11ec548c1283
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 4
+  completed_plans: 5
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 5 of 16
+Plan: 6 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -60,6 +60,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P02 | 48min | 3 tasks | 53 files |
 | Phase 01 P03 | 14min | 3 tasks | 38 files |
 | Phase 01 P04 | 35min | 3 tasks | 56 files |
+| Phase 01 P06 | 81min | 3 tasks | 62 files |
 
 ## Accumulated Context
 
@@ -84,6 +85,8 @@ Recent decisions affecting current work:
 - [Phase 01]: Astro WASM compiler fallback on Windows (Smart App Control): only the 6 owner-approved packages; other wasm32 fallbacks (rolldown, satteri, sharp, tailwind oxide) in ignoredOptionalDependencies
 - [Phase 01]: Landing has 10 h2 (UI-SPEC sections 3-12); dist test checks all 10 in order
 - [Phase 01]: Guarantee band (soft) gets border-y to separate from the soft plans section
+- [Phase 01]: 01-06: AppDeps.createRequestServices monta os serviços por requisição (pg Client por requisição no Hyperdrive, preguiçoso); toda mutação com sessão usa ...protectedMutation (Origin, JSON, sessão, CSRF HMAC do session_id)
+- [Phase 01]: 01-06: Supabase local já assina ES256 (spike de JWKS); verificador com algorithms ['ES256'] em todo ambiente, sem plano B
 
 ### Pending Todos
 
@@ -99,6 +102,7 @@ None yet.
 - [Phase 9]: Os artigos 6 (API do iFood) e 12 (avisos) descrevem recursos que chegam depois; saem como versão "em breve" e o 12 é completado na Fase 10
 - [v2]: A homologação do módulo Financeiro do iFood corre em paralelo e destrava IFAPI-01..04; não bloqueia o v1
 - Plan 01-02 install: pinned pnpm 12.29.0 native exe (@pnpm/exe.win32-x64) is blocked by Windows App Control (os error 4551); corepack absent on Node 26. Owner must allow the binary or approve a pin change before pnpm install.
+- Decisão do dono (01-06): o GoTrue aceita o pai imediato do refresh ativo, e o reuso detectado não apaga auth.sessions (o access vale até 15 min). Proposta de migration em is_session_active aguardando a confirmação do esquema de refresh do projeto hospedado; ver deferred-items
 
 ## Deferred Items
 
@@ -110,6 +114,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11T15:36:01.653Z
-Stopped at: Completed 01-04-PLAN.md
+Last session: 2026-12-11T16:02:46.065Z
+Stopped at: Completed 01-06-PLAN.md
 Resume file: None
