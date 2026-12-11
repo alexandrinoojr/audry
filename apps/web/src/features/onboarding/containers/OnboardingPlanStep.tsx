@@ -5,7 +5,6 @@ import { Alert } from '../../../components/ui/Alert';
 import { Button } from '../../../components/ui/Button';
 import { HelpLink } from '../../../components/ui/HelpLink';
 import { ProgressSteps } from '../../../components/ui/ProgressSteps';
-import { Skeleton } from '../../../components/ui/Skeleton';
 import type { ApiError } from '../../../lib/api-error';
 import { helpArticleUrl } from '../../../lib/help-articles';
 import { messages } from '../../../lib/messages';
@@ -14,8 +13,7 @@ import { useDocumentTitle } from '../../../lib/use-document-title';
 import { useFocusOnMount } from '../../../lib/use-focus-on-mount';
 import { useMe } from '../../session/hooks/use-me';
 import { onboardingStepPath } from '../../session/onboarding-step-path';
-import { PlanForm } from '../../store/components/PlanForm';
-import { useIfoodReferencePlans } from '../../store/hooks/use-ifood-reference-plans';
+import { PlanForm, PlanFormSkeleton } from '../../store/components/PlanForm';
 import { useSaveIfoodPlan } from '../../store/hooks/use-save-ifood-plan';
 import { useStore } from '../../store/hooks/use-store';
 import {
@@ -54,9 +52,7 @@ export function OnboardingPlanStep() {
   const headingRef = useFocusOnMount<HTMLHeadingElement>();
   const storeId = useMe().data?.store?.id ?? null;
   const store = useStore(storeId);
-  // Espera a referência (ou a falha dela) para o cartão escolhido já trazer a comissão (D-06).
-  const references = useIfoodReferencePlans();
-  const isReady = storeId !== null && !store.isPending && !references.isPending;
+  const isReady = storeId !== null && !store.isPending;
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 pt-8 md:pb-8">
       <OnboardingHeader />
@@ -72,7 +68,7 @@ export function OnboardingPlanStep() {
         {isReady ? (
           <PlanStepForm storeId={storeId} initialPlan={store.data?.ifoodPlan ?? null} />
         ) : (
-          <PlanStepSkeleton />
+          <PlanFormSkeleton />
         )}
       </main>
     </div>
@@ -122,16 +118,5 @@ function StepExits(props: { readonly onBack: () => void; readonly onSkip: () => 
         {messages.planStep.skip}
       </Button>
     </>
-  );
-}
-
-function PlanStepSkeleton() {
-  return (
-    <div role="status" className="flex flex-col gap-4">
-      <span className="sr-only">{messages.global.loading}</span>
-      <Skeleton shape="title" />
-      <Skeleton shape="button" />
-      <Skeleton shape="button" />
-    </div>
   );
 }

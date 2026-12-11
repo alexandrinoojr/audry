@@ -18,6 +18,7 @@ import { FormActionBar } from '../../../components/ui/FormActionBar';
 import { Icon } from '../../../components/ui/Icon';
 import { Input } from '../../../components/ui/Input';
 import { RadioCardGroup } from '../../../components/ui/RadioCardGroup';
+import { Skeleton } from '../../../components/ui/Skeleton';
 import { messages } from '../../../lib/messages';
 import { saoPauloDate } from '../../../lib/sao-paulo-date';
 import { referenceRateFor, useIfoodReferencePlans } from '../hooks/use-ifood-reference-plans';
@@ -66,6 +67,25 @@ const NO_ERRORS: PlanFormErrors = {};
  * Exemplo: <PlanForm initialPlan={null} submitLabel="Continuar para as promoções" isSaving={false} serverErrors={{}} onSubmit={save} onUnknownPlan={openArticle} />
  */
 export function PlanForm(props: PlanFormProps) {
+  // Espera a referência (ou a falha dela) para o cartão escolhido já trazer a comissão (D-06).
+  const references = useIfoodReferencePlans();
+  if (references.isPending) return <PlanFormSkeleton />;
+  return <LoadedPlanForm {...props} />;
+}
+
+/** Esqueleto do formulário de plano (mesma altura dos cartões e do botão, sem salto). */
+export function PlanFormSkeleton() {
+  return (
+    <div role="status" className="flex flex-col gap-4">
+      <span className="sr-only">{messages.global.loading}</span>
+      <Skeleton shape="title" />
+      <Skeleton shape="button" />
+      <Skeleton shape="button" />
+    </div>
+  );
+}
+
+function LoadedPlanForm(props: PlanFormProps) {
   const form = usePlanForm(props.initialPlan);
   const refs = useFieldRefs();
   useServerErrors(props.serverErrors, form.setErrors, refs);
