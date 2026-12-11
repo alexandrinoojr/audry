@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { createApp } from '../src/app';
 import { createConfigLoader } from '../src/shared/config';
 import { buildValidTestEnv } from './fakes/fake-env';
+import { RecordingLogger } from './fakes/recording-logger';
 
 function buildTestApp() {
-  return createApp({ configLoader: createConfigLoader() });
+  return createApp({ configLoader: createConfigLoader(), logger: new RecordingLogger() });
 }
 
 describe('GET /api/v1/health', () => {

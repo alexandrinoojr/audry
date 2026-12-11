@@ -1,0 +1,13 @@
+# Modelo dos segredos locais do Worker. Copie para apps/api/.dev.vars (que está no .gitignore)
+# e troque cada valor. NUNCA commite o .dev.vars.
+# Gere cada chave com: openssl rand -base64 48
+# Os valores abaixo são fictícios de propósito.
+
+# Chave publicável do Supabase local: veja "pnpm exec supabase status -o env" (PUBLISHABLE_KEY).
+SUPABASE_PUBLISHABLE_KEY=troque-pela-chave-publicavel-local-aaaa
+CSRF_SIGNING_KEY=troque-por-32-caracteres-aleatorios-aaaaaaaa
+COOKIE_SIGNING_KEY=troque-por-32-caracteres-aleatorios-bbbbbbbb
+RATE_LIMIT_PEPPER=troque-por-32-caracteres-aleatorios-cccccccc
+
+# Só se o Supabase local não estiver no endereço padrão (o padrão já vem do wrangler.jsonc):
+# SUPABASE_URL=http://127.0.0.1:54321
