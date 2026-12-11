@@ -164,13 +164,18 @@ max_indexes = 5
 enabled = true
 # The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
 # in emails.
-site_url = "http://127.0.0.1:3000"
+site_url = "http://localhost:8787"
 # The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
 # external_url = ""
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-additional_redirect_urls = ["https://127.0.0.1:3000"]
+# Lista exata, sem curinga: o callback do Worker (wrangler dev, 8787) e o proxy do Vite (5173).
+additional_redirect_urls = [
+  "http://localhost:8787/api/v1/auth/callback",
+  "http://localhost:5173/api/v1/auth/callback",
+]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
-jwt_expiry = 3600
+# 15 min (skill seguranca §2.2): o logout imediato vem de private.is_session_active.
+jwt_expiry = 900
 # JWT issuer URL. If not set, defaults to auth.external_url.
 # jwt_issuer = ""
 # Path to JWT signing key. DO NOT commit your signing keys file to git.
@@ -204,7 +209,8 @@ password_requirements = ""
 
 [auth.rate_limit]
 # Number of emails that can be sent per hour. Requires auth.email.smtp to be enabled.
-email_sent = 2
+# Só local (Mailpit): o padrão 2/h trava os testes e o UAT. O limite de 5/h por e-mail é do Worker.
+email_sent = 100
 # Number of SMS messages that can be sent per hour. Requires auth.sms to be enabled.
 sms_sent = 30
 # Number of anonymous sign-ins that can be made per hour per IP address. Requires enable_anonymous_sign_ins = true.
@@ -227,22 +233,26 @@ web3 = 30
 [auth.email]
 # Allow/disallow the email provider. When false, users can't sign up or sign in with email.
 # To block new signups only, set enable_signup = false under [auth] instead.
+# Link mágico também cria a conta no primeiro acesso ([auth] enable_signup = true). Na CLI 3,
+# auth.email.enable_signup está obsoleto: `enabled` (abaixo) já cobre o provedor de e-mail.
 enabled = true
 # If enabled, a user will be required to confirm any email change on both the old, and new email
 # addresses. If disabled, only the new email is required to confirm.
 double_confirm_changes = true
 # If enabled, users need to confirm their email address before signing in.
-enable_confirmations = false
+# Confirmação de e-mail ligada (docs/seguranca/seguranca-supabase.md §4).
+enable_confirmations = true
 # If enabled, users will need to reauthenticate or have logged in recently to change their password.
 secure_password_change = false
 # If enabled, users will need to provide their current password to change their password, unless
 # they signed in with a one-time password, magic link, or recovery link.
 # require_current_password = true
 # Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
-max_frequency = "1s"
+max_frequency = "1m"
 # Number of characters used in the email OTP.
 otp_length = 6
 # Number of seconds before the email OTP expires (defaults to 1 hour).
+# O e-mail diz "O link vale por 1 hora e só funciona uma vez."
 otp_expiry = 3600
 
 # Use a production-ready SMTP server
@@ -254,6 +264,16 @@ otp_expiry = 3600
 # pass = "env(SENDGRID_API_KEY)"
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
+
+# E-mail de login em pt-BR, com link para /entrar/confirmar (só o botão da tela consome o token)
+# e o código de 6 dígitos para o PWA do iPhone. Para e-mail novo o Supabase usa o de confirmação.
+[auth.email.template.magic_link]
+subject = "Seu link de acesso à Audry"
+content_path = "./supabase/templates/magic_link.html"
+
+[auth.email.template.confirmation]
+subject = "Seu link de acesso à Audry"
+content_path = "./supabase/templates/confirmation.html"
 
 # Uncomment to customize email template
 # [auth.email.template.invite]
@@ -334,6 +354,10 @@ max_frequency = "5s"
 # `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
 # `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
 [auth.external]
+# Local: Google desligado; o login Google real é testado no audry-dev.
+[auth.external.google]
+enabled = false
+
 [auth.external.apple]
 enabled = false
 client_id = ""

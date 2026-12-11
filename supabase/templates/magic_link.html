@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seu link de acesso à Audry</title>
+  </head>
+  <!-- E-mail de login (link mágico) da Audry. Estilos inline porque é cliente de e-mail (fora da
+       CSP do app); sem imagem nem link de terceiros. O link abre a tela /entrar/confirmar, e só o
+       botão dessa tela consome o token (leitores de e-mail não gastam o link). -->
+  <body style="margin:0;padding:0;background-color:#FBF7F2;font-family:Arial,Helvetica,sans-serif;color:#2B1A12;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FBF7F2;">
+      <tr>
+        <td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background-color:#FFFFFF;border:1px solid #E2CFB6;border-radius:12px;">
+            <tr>
+              <td style="padding:32px 24px;">
+                <p style="margin:0 0 24px 0;font-size:24px;font-weight:700;color:#7A5135;">Audry</p>
+                <p style="margin:0 0 16px 0;font-size:18px;font-weight:700;">Seu link de acesso chegou</p>
+                <p style="margin:0 0 24px 0;font-size:16px;line-height:24px;">Toque no botão abaixo para entrar na Audry.</p>
+                <p style="margin:0 0 24px 0;">
+                  <a href="{{ .SiteURL }}/entrar/confirmar?token_hash={{ .TokenHash }}&amp;type=email" style="display:inline-block;padding:14px 24px;background-color:#7A5135;color:#FFFFFF;font-size:16px;font-weight:700;text-decoration:none;border-radius:8px;">Entrar na Audry</a>
+                </p>
+                <p style="margin:0 0 8px 0;font-size:16px;line-height:24px;">Ou digite o código: <strong style="font-size:20px;letter-spacing:4px;">{{ .Token }}</strong></p>
+                <p style="margin:0 0 24px 0;font-size:14px;line-height:20px;color:#7A6656;">O link vale por 1 hora e só funciona uma vez.</p>
+                <p style="margin:0;font-size:14px;line-height:20px;color:#7A6656;">Se você não pediu este e-mail, pode ignorar. Ninguém entra na sua conta sem o link ou o código.</p>
+              </td>
+            </tr>
+          </table>
+          <p style="margin:16px 0 0 0;font-size:13px;line-height:20px;color:#7A6656;max-width:480px;">A Audry nunca pede a senha do seu Portal do iFood.</p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
