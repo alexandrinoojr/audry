@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-12-11T14:33:56.008Z"
+stopped_at: Completed 01-03-PLAN.md (integration verification pending Docker)
+last_updated: "2026-12-11T14:49:46.996Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: 1b6af568ef42e16d00214802b5d4d46f8ec075e7
+state_head: 277123374c983af682c3bf498a4c551a00fcf27c
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 2
+  completed_plans: 3
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 3 of 16
+Plan: 4 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -58,6 +58,7 @@ Progress: [░░░░░░░░░░] 0%
 |------|----------|-------|-------|
 | Phase 01 P01 | 110min | 2 tasks | 12 files |
 | Phase 01 P02 | 48min | 3 tasks | 53 files |
+| Phase 01 P03 | 14min | 3 tasks | 38 files |
 
 ## Accumulated Context
 
@@ -75,6 +76,9 @@ Recent decisions affecting current work:
 - [Phase 01]: Owner-approved trustPolicyExclude only for chromium-bidi@157.0.8090-0 (lighthouse chain); trustPolicy no-downgrade kept
 - [Phase 01]: A3 confirmed locally: wrangler dev applies the _headers CSP to the SPA fallback; plan B not adopted, re-check on hosted deploy (01-15)
 - [Phase 01]: API errors return only { code, traceId, fields? }; Logger uses a closed LogFields allowlist copied field by field
+- [Phase 01]: 01-03: Politicas RLS sempre TO audry_app; INSERT em stores sem RETURNING com UUID gerado no app; onboarding serializado por lockProfile FOR UPDATE
+- [Phase 01]: 01-03: [api] auto_expose_new_tables=false alem de [api] enabled=false; [auth.email] enable_signup obsoleto na CLI 3.6 foi removido
+- [Phase 01]: 01-03: Requisitos CONTA-12/06/03/02 so serao marcados completos depois de pnpm test:db verde (Docker parado na execucao)
 
 ### Pending Todos
 
@@ -90,6 +94,7 @@ None yet.
 - [Phase 9]: Os artigos 6 (API do iFood) e 12 (avisos) descrevem recursos que chegam depois; saem como versão "em breve" e o 12 é completado na Fase 10
 - [v2]: A homologação do módulo Financeiro do iFood corre em paralelo e destrava IFAPI-01..04; não bloqueia o v1
 - Plan 01-02 install: pinned pnpm 12.29.0 native exe (@pnpm/exe.win32-x64) is blocked by Windows App Control (os error 4551); corepack absent on Node 26. Owner must allow the binary or approve a pin change before pnpm install.
+- 01-03: pnpm db:start e pnpm test:db nao rodaram (Docker Desktop parado); isolamento A->B (CONTA-12), catalogo de RLS, onboarding e sessao ainda sem prova contra o Postgres
 
 ## Deferred Items
 
@@ -101,6 +106,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11T14:33:55.943Z
-Stopped at: Completed 01-02-PLAN.md
+Last session: 2026-12-11T14:49:46.926Z
+Stopped at: Completed 01-03-PLAN.md (integration verification pending Docker)
 Resume file: None
