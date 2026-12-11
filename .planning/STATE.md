@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-07-PLAN.md
-last_updated: "2026-12-11T16:13:20.272Z"
+stopped_at: Completed 01-08-PLAN.md
+last_updated: "2026-12-11T19:34:24.701Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: 0ec63c51fc6139cc938e104deb010c781ffe1bc8
+state_head: ec6145f0839493b43547d930473d38f9cdaa0ab1
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 6
+  completed_plans: 7
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 7 of 16
+Plan: 8 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -62,6 +62,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P04 | 35min | 3 tasks | 56 files |
 | Phase 01 P06 | 81min | 3 tasks | 62 files |
 | Phase 01 P07 | 40min | 3 tasks | 27 files |
+| Phase 01 P08 | 70min | 3 tasks | 37 files |
 
 ## Accumulated Context
 
@@ -90,6 +91,9 @@ Recent decisions affecting current work:
 - [Phase 01]: 01-06: Supabase local já assina ES256 (spike de JWKS); verificador com algorithms ['ES256'] em todo ambiente, sem plano B
 - [Phase 01]: 01-07: Owner approved landing copy (2026-12-11, D-17) and broadened positioning beyond iFood to delivery-operation losses across iFood, WhatsApp and balcao, dish by dish; h1, guarantee (kept aggressive), Mais escolhido badge and og.png unchanged
 - [Phase 01]: 01-07: Meta description ceiling raised 155->160 chars and FAQ 6-8 -> 6-9 items to fit owner-approved verbatim copy (UI-SPEC limits superseded)
+- [Phase 01]: 01-08: limite por e-mail aplicado no handler (enforceRateLimits) depois do parseJsonBody; limitBy so para regras por IP
+- [Phase 01]: 01-08: AuthThrottle (DO SQLite, um objeto por chave) com alarme que apaga o objeto ao fim da janela; falha do contador = 500 fail closed
+- [Phase 01]: 01-08: otp:ip 30/10 min adicionado (skill seguranca 2.4.4); mlc:ip 10/10 min e refresh:ip 30/10 min sao suposicao em AUTH_RATE_LIMITS
 
 ### Pending Todos
 
@@ -117,6 +121,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11T16:13:20.174Z
-Stopped at: Completed 01-07-PLAN.md
+Last session: 2026-12-11T19:34:24.398Z
+Stopped at: Completed 01-08-PLAN.md
 Resume file: None
