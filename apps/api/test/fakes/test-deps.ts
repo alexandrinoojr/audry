@@ -11,6 +11,7 @@ import { FakeExecutionContext } from './fake-execution-context';
 import { FakeMeReader } from './fake-me-reader';
 import { FakeSessionStatus } from './fake-session-status';
 import { FakeStoreCreator } from './fake-store-creator';
+import { FakeStoreReader } from './fake-store-reader';
 import { FakeTokenVerifier } from './fake-token-verifier';
 import { InMemoryRateLimitStore } from './in-memory-rate-limit-store';
 import { RecordingLogger } from './recording-logger';
@@ -33,6 +34,7 @@ export type TestFakes = {
   readonly sessionStatus: FakeSessionStatus;
   readonly meReader: FakeMeReader;
   readonly storeCreator: FakeStoreCreator;
+  readonly storeReader: FakeStoreReader;
   /** Relógio do limitador e de tudo que depende da hora; o teste avança com advanceSeconds. */
   readonly clock: FakeClock;
   readonly rateLimitStore: InMemoryRateLimitStore;
@@ -49,6 +51,7 @@ export function buildTestFakes(): TestFakes {
     sessionStatus: new FakeSessionStatus(),
     meReader: new FakeMeReader(),
     storeCreator: new FakeStoreCreator(),
+    storeReader: new FakeStoreReader(),
   };
 }
 

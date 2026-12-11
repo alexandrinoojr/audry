@@ -1,4 +1,5 @@
 import type { DbClient } from './db-client';
+import { assertUuid } from './errors';
 
 /** Tipos de cardápio aceitos pelo banco (ck_stores_menu_type). */
 export type MenuType = 'burger' | 'acai' | 'meal_box' | 'pizza' | 'snack_bar' | 'other';
@@ -117,6 +118,18 @@ export async function findStoreForMember(
   const { rows } = await tx.query<StoreRow>(FIND_STORE_FOR_MEMBER_SQL, [storeId]);
   const row = rows[0];
   return row === undefined ? null : toStoreRecord(row);
+}
+
+/**
+ * Resumo da loja para a Início e Minha loja (`GET /api/v1/stores/:storeId`), lido dentro de
+ * `withUserTx`: filtro pelo id + membro + RLS, então loja alheia ou inexistente devolve null
+ * (a API responde 404 igual nos dois casos, CONTA-12). Id fora do formato UUID lança
+ * InvalidUuidError antes de ir ao banco (a rota já devolve 404 antes disso).
+ * Exemplo: const store = await withUserTx(db, userId, (tx) => readStoreSummary(tx, storeId));
+ */
+export async function readStoreSummary(tx: DbClient, storeId: string): Promise<StoreRecord | null> {
+  assertUuid('storeId', storeId);
+  return findStoreForMember(tx, storeId);
 }
 
 function toStoreRecord(row: StoreRow): StoreRecord {
