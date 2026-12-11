@@ -1,0 +1,26 @@
+{
+  "name": "@audry/site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lhci": "lhci autorun --config=./lighthouserc.json"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "@audry/brand-tokens": "workspace:*",
+    "@fontsource-variable/plus-jakarta-sans": "catalog:",
+    "astro": "7.5.0"
+  },
+  "devDependencies": {
+    "@lhci/cli": "0.17.0",
+    "@tailwindcss/vite": "4.3.5",
+    "jsdom": "catalog:",
+    "tailwindcss": "4.3.5"
+  }
+}

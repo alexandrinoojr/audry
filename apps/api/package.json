@@ -1,0 +1,24 @@
+{
+  "name": "@audry/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "types": "wrangler types"
+  },
+  "dependencies": {
+    "@audry/contracts": "workspace:*",
+    "@audry/db": "workspace:*",
+    "hono": "5.0.1",
+    "jose": "6.3.1",
+    "pg": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/pg": "catalog:",
+    "wrangler": "4.172.1"
+  }
+}

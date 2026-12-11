@@ -1,0 +1,25 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# Versões compartilhadas entre pacotes. Sempre exatas (sem ^ nem ~): ver scripts/check-pinned-deps.mjs.
+catalog:
+  react: 19.3.1
+  react-dom: 19.3.1
+  zod: 4.6.7
+  typescript: 6.0.3
+  vitest: 5.1.2
+  pg: 8.23.1
+  '@types/pg': 8.23.1
+  '@fontsource-variable/plus-jakarta-sans': 5.3.1
+  jsdom: 31.1.0
+
+# pnpm 12 bloqueia scripts de instalação por padrão; só estes três podem rodar (T-01-02).
+allowBuilds:
+  esbuild: true
+  workerd: true
+  sharp: true
+
+# Recusa resolver para uma versão com menos garantias de proveniência do que a anterior (T-01-02).
+# minimumReleaseAge fica no padrão do pnpm 12 (1440 min = 24 h).
+trustPolicy: no-downgrade

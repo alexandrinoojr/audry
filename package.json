@@ -1,0 +1,33 @@
+{
+  "name": "audry",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=26.13.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:db": "vitest run --config packages/db/vitest.integration.config.ts",
+    "lint": "biome ci .",
+    "format": "biome format --write .",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "check:secrets": "gitleaks git --redact -v --config .gitleaks.toml",
+    "check:deps": "node scripts/check-pinned-deps.mjs",
+    "db:start": "node scripts/db-start.mjs",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "dev:api": "pnpm --filter @audry/web build && pnpm --filter @audry/api dev",
+    "dev:web": "pnpm --filter @audry/web dev",
+    "dev:site": "pnpm --filter @audry/site dev",
+    "smoke:local": "node scripts/smoke-local.mjs",
+    "deploy:dev": "node scripts/deploy-dev.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "26.6.12",
+    "supabase": "3.6.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
