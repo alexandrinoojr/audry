@@ -1,0 +1,23 @@
+---
+// Hero (UI-SPEC A, seção 2): o h1 é o elemento de LCP; a animação A1 entra na plan 01-07.
+import { siteContent } from '../content/site.ts';
+import ButtonLink from './ButtonLink.astro';
+
+interface Props {
+  appUrl: string;
+}
+
+const { appUrl } = Astro.props;
+const { title, subtitle, ctaLabel, support } = siteContent.hero;
+---
+
+<section aria-labelledby="hero-titulo" class="bg-background">
+  <div
+    class="mx-auto flex max-w-5xl flex-col items-start gap-6 px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-24"
+  >
+    <h1 id="hero-titulo" class="max-w-3xl text-heading font-bold md:text-display">{title}</h1>
+    <p class="max-w-prose text-body text-text-muted">{subtitle}</p>
+    <ButtonLink href={`${appUrl}/entrar`} variant="primary">{ctaLabel}</ButtonLink>
+    <p class="max-w-prose text-label text-text-muted">{support}</p>
+  </div>
+</section>

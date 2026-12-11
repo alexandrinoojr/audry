@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "vitest run",
+    "test:dist": "vitest run --config vitest.dist.config.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lhci": "lhci autorun --config=./lighthouserc.json"
   },

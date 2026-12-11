@@ -1,0 +1,53 @@
+---
+// Casca HTML da landing (SITE-01, SITE-04): lang pt-BR, "pular para o conteúdo" como primeiro
+// foco, SEO (title, description, canonical, Open Graph) e CSS/fonte sempre em arquivo externo.
+// og.png (1200x630) nasce na plan 01-07.
+import fontLatinUrl from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import { siteContent } from '../content/site.ts';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  siteUrl: string;
+}
+
+const { title, description, siteUrl } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const ogImageUrl = new URL('/og.png', siteUrl).href;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content="#7A5135" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontLatinUrl} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  </head>
+  <body>
+    <a
+      href="#conteudo"
+      class="sr-only rounded-md bg-surface px-4 py-2 font-bold text-link focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+    >
+      {siteContent.skipLinkLabel}
+    </a>
+    <slot name="header" />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

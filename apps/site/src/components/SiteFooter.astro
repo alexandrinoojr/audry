@@ -1,0 +1,30 @@
+---
+// Rodapé (UI-SPEC A, seção 13): fundo espresso, logo em leite, "Entrar", aviso de marca e ano.
+// Sem links de política e termos até a Fase 9 (links mortos reprovam a revisão).
+import { siteContent } from '../content/site.ts';
+import Logo from './Logo.astro';
+
+interface Props {
+  appUrl: string;
+}
+
+const { appUrl } = Astro.props;
+const { signInLabel, trademarkNotice, copyrightOwner } = siteContent.footer;
+const buildYear = new Date().getFullYear();
+---
+
+<footer class="bg-surface-inverse text-text-inverse-muted pb-safe">
+  <div
+    class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-12 md:px-6 lg:px-8"
+  >
+    <Logo tone="dark" />
+    <a
+      href={`${appUrl}/entrar`}
+      class="inline-flex min-h-11 items-center self-start font-bold text-text-inverse underline focus-visible:outline-text-inverse-muted"
+    >
+      {signInLabel}
+    </a>
+    <p class="text-label">{trademarkNotice}</p>
+    <p class="text-label">© {buildYear} {copyrightOwner}</p>
+  </div>
+</footer>

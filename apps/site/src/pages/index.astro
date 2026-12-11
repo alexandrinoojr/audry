@@ -1,0 +1,20 @@
+---
+import { parseSiteBuildEnv } from '../build-env.ts';
+import HeroSection from '../components/HeroSection.astro';
+import PlansSection from '../components/PlansSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { siteContent } from '../content/site.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Landing de vendas (SITE-01): seções na ordem do UI-SPEC. URLs do app e do site vêm do
+// ambiente de build (PUBLIC_SITE_ENV/PUBLIC_SITE_URL/PUBLIC_APP_URL), lidas uma vez aqui.
+const { appUrl, siteUrl } = parseSiteBuildEnv(process.env);
+---
+
+<BaseLayout title={siteContent.seo.title} description={siteContent.seo.description} siteUrl={siteUrl}>
+  <SiteHeader slot="header" appUrl={appUrl} />
+  <HeroSection appUrl={appUrl} />
+  <PlansSection appUrl={appUrl} />
+  <SiteFooter slot="footer" appUrl={appUrl} />
+</BaseLayout>

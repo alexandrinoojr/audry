@@ -1,0 +1,45 @@
+---
+// Cabeçalho (UI-SPEC A, seção 1): logo à esquerda; âncoras só a partir de lg;
+// "Entrar" (secondary, 44px) no canto superior direito em todas as larguras, como <a> simples.
+import { siteContent } from '../content/site.ts';
+import ButtonLink from './ButtonLink.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  appUrl: string;
+}
+
+const { appUrl } = Astro.props;
+const { navLinks, signInLabel } = siteContent.header;
+---
+
+<header class="border-b border-border bg-background">
+  <div
+    class="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-4 px-4 py-2 md:px-6 lg:px-8"
+  >
+    <a href="/" class="inline-flex min-h-11 items-center rounded-md">
+      <Logo />
+    </a>
+    <div class="flex items-center gap-6">
+      <nav aria-label="Seções da página" class="hidden lg:block">
+        <ul class="flex items-center gap-6">
+          {
+            navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-flex min-h-11 items-center font-bold text-link hover:underline"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <ButtonLink href={`${appUrl}/entrar`} variant="secondary" size="md">
+        {signInLabel}
+      </ButtonLink>
+    </div>
+  </div>
+</header>

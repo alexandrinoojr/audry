@@ -1,0 +1,30 @@
+---
+// Moldura comum das seções da landing (UI-SPEC A): section com id e h2, largura max-w-5xl,
+// intervalo vertical de 48px (celular), 64px (tablet) e 96px (lg). tone alterna o fundo
+// entre leite (background) e cafe-com-leite (soft).
+interface Props {
+  id: string;
+  title: string;
+  tone: 'background' | 'soft';
+  bordered?: boolean;
+}
+
+const { id, title, tone, bordered = false } = Astro.props;
+const titleId = `${id}-titulo`;
+---
+
+<section
+  id={id}
+  aria-labelledby={titleId}
+  class:list={[
+    tone === 'background' ? 'bg-background' : 'bg-surface-soft',
+    bordered && 'border-y border-border',
+  ]}
+>
+  <div
+    class="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-24"
+  >
+    <h2 id={titleId} class="text-heading font-bold">{title}</h2>
+    <slot />
+  </div>
+</section>

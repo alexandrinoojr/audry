@@ -1,0 +1,28 @@
+/*
+  Estilo da landing: Tailwind restrito aos tokens do tema café (@audry/brand-tokens).
+  Sem <style> em componente, sem style= e sem classe com valor arbitrário (CSP sem
+  'unsafe-inline' e skill frontend). Este arquivo sai como CSS externo no build.
+*/
+@import "tailwindcss";
+@import "@audry/brand-tokens/tokens.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* Foco sempre visível (UI-SPEC, Layout): torrado-link no claro; o rodapé escuro troca a cor. */
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+}

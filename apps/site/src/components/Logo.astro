@@ -1,0 +1,23 @@
+---
+// Mascote (decorativo, alt vazio) + palavra "Audry" em 700. tone light = sobre fundo claro
+// (torrado), dark = sobre espresso (traço leite). SVGs vêm de @audry/brand-tokens.
+import mascotDarkUrl from '@audry/brand-tokens/assets/mascot-dark.svg?url';
+import mascotLightUrl from '@audry/brand-tokens/assets/mascot-light.svg?url';
+
+interface Props {
+  tone?: 'light' | 'dark';
+}
+
+const { tone = 'light' } = Astro.props;
+const mascotUrl = tone === 'light' ? mascotLightUrl : mascotDarkUrl;
+---
+
+<span class="inline-flex items-center gap-2">
+  <img src={mascotUrl} width="32" height="32" alt="" class="size-8" />
+  <span
+    class:list={[
+      'text-heading font-bold',
+      tone === 'light' ? 'text-brand' : 'text-text-inverse',
+    ]}>Audry</span
+  >
+</span>

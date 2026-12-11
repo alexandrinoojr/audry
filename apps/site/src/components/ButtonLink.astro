@@ -1,0 +1,33 @@
+---
+// Link com cara de botão (UI-SPEC, Button com href): navegação é sempre <a>, funciona sem JS.
+// primary = torrado com texto branco; secondary = borda torrado 2px e texto torrado-link.
+// size lg = 48px (padrão), md = 44px (cabeçalho). O rótulo quebra linha em vez de cortar.
+import type { ButtonVariant } from '../content/site.ts';
+
+interface Props {
+  href: string;
+  variant: ButtonVariant;
+  size?: 'lg' | 'md';
+  fullWidth?: boolean;
+}
+
+const { href, variant, size = 'lg', fullWidth = false } = Astro.props;
+
+const variantClasses: Record<ButtonVariant, string> = {
+  primary: 'bg-brand text-surface hover:bg-brand-strong',
+  secondary: 'border-2 border-brand text-link hover:bg-surface-soft',
+};
+const sizeClasses = { lg: 'min-h-12 px-6 py-2', md: 'min-h-11 px-4 py-1' } as const;
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex items-center justify-center rounded-md text-center text-body font-bold motion-safe:transition-colors motion-safe:duration-150',
+    variantClasses[variant],
+    sizeClasses[size],
+    fullWidth && 'w-full',
+  ]}
+>
+  <slot />
+</a>
