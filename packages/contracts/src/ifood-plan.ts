@@ -1,19 +1,16 @@
 import { z } from 'zod';
+import { DecimalRateSchema } from './decimal-rate';
 
 /** Planos do iFood aceitos (iguais ao CHECK ck_store_ifood_plans_plan_type do banco). */
 export const IFOOD_PLAN_TYPES = ['basic', 'delivery'] as const;
 
 export type IfoodPlanType = (typeof IFOOD_PLAN_TYPES)[number];
 
-// Fração decimal de 0 a 1 com até 4 casas, como o numeric(7,4) do banco: '0.23', '0.2300', '1'.
-// Texto e não número: 0.1 + 0.2 em ponto flutuante não é 0.3, e a taxa entra em conta de dinheiro.
-const COMMISSION_RATE_PATTERN = /^(?:0(?:\.\d{1,4})?|1(?:\.0{1,4})?)$/;
-
 /**
  * Comissão como fração decimal em texto (`'0.2300'` = 23%). A conversão 23 ↔ 0,23 é só
  * formatação de exibição no app (D-07). Exemplo: CommissionRateSchema.parse('0.125')
  */
-export const CommissionRateSchema = z.string().regex(COMMISSION_RATE_PATTERN);
+export const CommissionRateSchema = DecimalRateSchema;
 
 /**
  * Corpo de `PUT /api/v1/stores/:storeId/ifood-plan` (passo 2 e Minha loja). `validFromDate` é

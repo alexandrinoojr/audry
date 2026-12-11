@@ -6,7 +6,9 @@ import { createGotrueRestGateway } from './modules/auth/infra/gotrue-rest-gatewa
 import { createJwksTokenVerifier } from './modules/auth/infra/jwks-token-verifier';
 import { createDbMeReader } from './modules/me/infra/db-me-reader';
 import { createDbStoreCreator } from './modules/onboarding/infra/db-store-creator';
+import { createDbCampaignStore } from './modules/stores/infra/db-campaign-store';
 import { createDbIfoodPlanStore } from './modules/stores/infra/db-ifood-plan-store';
+import { createDbOnboardingCompleter } from './modules/stores/infra/db-onboarding-completer';
 import { createDbStoreReader } from './modules/stores/infra/db-store-reader';
 import { systemClock } from './shared/clock';
 import { createConfigLoader } from './shared/config';
@@ -50,6 +52,8 @@ export function createProductionRequestServices({ env, config }: RequestScope): 
     storeCreator: createDbStoreCreator(requestDb.get),
     storeReader: createDbStoreReader(requestDb.get, systemClock),
     ifoodPlanStore: createDbIfoodPlanStore(requestDb.get),
+    campaignStore: createDbCampaignStore(requestDb.get),
+    onboardingCompleter: createDbOnboardingCompleter(requestDb.get),
     rateLimitStore: createDurableObjectRateLimitStore(env.AUTH_THROTTLE),
     release: requestDb.release,
   };

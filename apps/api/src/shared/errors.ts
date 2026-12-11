@@ -31,6 +31,16 @@ export class ValidationError extends AppError {
   }
 }
 
+/**
+ * 422 de regra de negócio com código próprio e sem campo (ex.: CAMPAIGN_LIMIT_REACHED); o app
+ * mostra a frase do código. Exemplo: throw new UnprocessableError('CAMPAIGN_NOT_STARTED', msg)
+ */
+export class UnprocessableError extends AppError {
+  constructor(code: string, internalMessage: string) {
+    super(code, 422, internalMessage);
+  }
+}
+
 export class UnauthorizedError extends AppError {
   constructor(code: string, internalMessage: string) {
     super(code, 401, internalMessage);

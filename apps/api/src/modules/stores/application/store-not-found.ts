@@ -10,3 +10,14 @@ export function storeNotFound(storeId: string): NotFoundError {
     `store "${storeId}" not visible to this session; expected a member store UUID`,
   );
 }
+
+/**
+ * O MESMO 404 para promoção com id fora do formato, inexistente, de outra loja ou de loja alheia
+ * (cadeia loja → promoção, T-01-44). A mensagem é só interna.
+ * Exemplo: if (campaign === null) throw campaignNotFound(storeId, campaignId);
+ */
+export function campaignNotFound(storeId: string, campaignId: string): NotFoundError {
+  return new NotFoundError(
+    `campaign "${campaignId}" not visible in store "${storeId}"; expected a campaign UUID of a member store`,
+  );
+}

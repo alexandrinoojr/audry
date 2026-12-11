@@ -87,9 +87,11 @@ describe('StoreSummarySchema', () => {
       channels: { ifood: false, whatsapp: true, counter: false },
       onboardingCompletedAt: '2026-12-11T15:00:00.000Z',
       ifoodPlan: { planType: 'delivery', commissionRate: '0.2300', validFromDate: '2026-12-11' },
+      campaignCount: 2,
     };
 
     expect(StoreSummarySchema.safeParse(summary).success).toBe(true);
+    expect(StoreSummarySchema.safeParse({ ...summary, campaignCount: -1 }).success).toBe(false);
     expect(StoreSummarySchema.safeParse({ ...summary, ownerEmail: 'x@y.z' }).success).toBe(false);
   });
 
@@ -102,6 +104,7 @@ describe('StoreSummarySchema', () => {
       channels: { ifood: true, whatsapp: false, counter: false },
       onboardingCompletedAt: null,
       ifoodPlan: null,
+      campaignCount: 0,
     };
 
     expect(StoreSummarySchema.safeParse({ ...withoutPlan, ifoodPlan: null }).success).toBe(true);

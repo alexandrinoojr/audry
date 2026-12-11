@@ -6,11 +6,13 @@ import type { AppEnv } from '../../src/shared/http/app-env';
 import type { RequestServices } from '../../src/shared/http/request-services';
 import { createCsrfToken } from '../../src/shared/security/csrf-token';
 import { FakeAuthGateway } from './fake-auth-gateway';
+import { FakeCampaignStore } from './fake-campaign-store';
 import { FakeClock } from './fake-clock';
 import { buildValidTestEnv, type TestEnv } from './fake-env';
 import { FakeExecutionContext } from './fake-execution-context';
 import { FakeIfoodPlanStore } from './fake-ifood-plan-store';
 import { FakeMeReader } from './fake-me-reader';
+import { FakeOnboardingCompleter } from './fake-onboarding-completer';
 import { FakeSessionStatus } from './fake-session-status';
 import { FakeStoreCreator } from './fake-store-creator';
 import { FakeStoreReader } from './fake-store-reader';
@@ -38,6 +40,8 @@ export type TestFakes = {
   readonly storeCreator: FakeStoreCreator;
   readonly storeReader: FakeStoreReader;
   readonly ifoodPlanStore: FakeIfoodPlanStore;
+  readonly campaignStore: FakeCampaignStore;
+  readonly onboardingCompleter: FakeOnboardingCompleter;
   /** Relógio do limitador e de tudo que depende da hora; o teste avança com advanceSeconds. */
   readonly clock: FakeClock;
   readonly rateLimitStore: InMemoryRateLimitStore;
@@ -56,6 +60,8 @@ export function buildTestFakes(): TestFakes {
     storeCreator: new FakeStoreCreator(),
     storeReader: new FakeStoreReader(),
     ifoodPlanStore: new FakeIfoodPlanStore(),
+    campaignStore: new FakeCampaignStore(),
+    onboardingCompleter: new FakeOnboardingCompleter(),
   };
 }
 
