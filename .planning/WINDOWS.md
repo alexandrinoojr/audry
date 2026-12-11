@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 3
+open_count: 5
 waived_count: 0
-fixed_count: 1
-total_count: 4
-last_updated: 2026-12-11T20:18:09.721Z
+fixed_count: 2
+total_count: 7
+last_updated: 2026-12-11T20:46:15.158Z
 ---
 
 # Broken Windows Ledger
@@ -18,7 +18,10 @@ last_updated: 2026-12-11T20:18:09.721Z
 | 1 | 01 | unrun-verify | packages/db/vitest.integration.config.ts |  | 01-03: pnpm db:start e pnpm test:db (isolamento, catalogo RLS, onboarding, perfil, sessao) nao rodaram: Docker Desktop parado na execucao; rodar com o Docker aberto antes de fechar a fase | fixed |  | 2026-12-11T14:48:07.267Z | 2026-12-11T15:20:27.980Z |
 | 2 | 01 | stub | apps/web/src/app/router.tsx | 7 | SignedInPlaceholder na rota / autenticada; trocado pelo cadastro (01-11) e pela casca do app (01-14) | open |  | 2026-12-11T19:53:04.122Z |  |
 | 3 | 01 | stub | apps/web/src/features/home/components/StoreSummaryCard.tsx |  | Editar minha loja aponta para /minha-loja, tela que so nasce na plan 01-14 (ate la o router nao tem a rota) | open |  | 2026-12-11T20:18:08.847Z |  |
-| 4 | 01 | stub | apps/web/src/features/session/onboarding-step-path.ts |  | nextStep plan leva a / ate a tela /cadastro/2 nascer na plan 01-12 | open |  | 2026-12-11T20:18:09.721Z |  |
+| 4 | 01 | stub | apps/web/src/features/session/onboarding-step-path.ts |  | nextStep plan leva a / ate a tela /cadastro/2 nascer na plan 01-12 | fixed |  | 2026-12-11T20:18:09.721Z | 2026-12-11T20:46:15.158Z |
+| 5 | 01 | stub | apps/web/src/features/session/onboarding-step-path.ts |  | STEP_PATHS.promotions leva a / ate a tela /cadastro/3 nascer na plan 01-13 (Faco depois e Continuar caem na Inicio) | open |  | 2026-12-11T20:46:08.366Z |  |
+| 6 | 01 | stub | apps/web/src/features/home/components/StoreSummaryCard.tsx |  | Informar plano aponta para /minha-loja#plano, tela da plan 01-14 | open |  | 2026-12-11T20:46:09.201Z |  |
+| 7 | 01 | deviation | apps/web/src/features/onboarding/containers/OnboardingStoreStep.tsx |  | Voltar ao passo 1 com loja criada mostra os dados salvos, mas editar e enviar cai no 409 e segue sem salvar (nao ha rota de editar loja na fase 1) | open |  | 2026-12-11T20:46:10.328Z |  |
 
 ````json
 [
@@ -68,9 +71,48 @@ last_updated: 2026-12-11T20:18:09.721Z
     "file": "apps/web/src/features/session/onboarding-step-path.ts",
     "line": null,
     "description": "nextStep plan leva a / ate a tela /cadastro/2 nascer na plan 01-12",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-12-11T20:18:09.721Z",
+    "resolved_at": "2026-12-11T20:46:15.158Z",
+    "milestone": null
+  },
+  {
+    "id": 5,
+    "kind": "stub",
+    "phase": "01",
+    "file": "apps/web/src/features/session/onboarding-step-path.ts",
+    "line": null,
+    "description": "STEP_PATHS.promotions leva a / ate a tela /cadastro/3 nascer na plan 01-13 (Faco depois e Continuar caem na Inicio)",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-11T20:46:08.366Z",
+    "resolved_at": null,
+    "milestone": null
+  },
+  {
+    "id": 6,
+    "kind": "stub",
+    "phase": "01",
+    "file": "apps/web/src/features/home/components/StoreSummaryCard.tsx",
+    "line": null,
+    "description": "Informar plano aponta para /minha-loja#plano, tela da plan 01-14",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-11T20:46:09.201Z",
+    "resolved_at": null,
+    "milestone": null
+  },
+  {
+    "id": 7,
+    "kind": "deviation",
+    "phase": "01",
+    "file": "apps/web/src/features/onboarding/containers/OnboardingStoreStep.tsx",
+    "line": null,
+    "description": "Voltar ao passo 1 com loja criada mostra os dados salvos, mas editar e enviar cai no 409 e segue sem salvar (nao ha rota de editar loja na fase 1)",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-11T20:46:10.328Z",
     "resolved_at": null,
     "milestone": null
   }

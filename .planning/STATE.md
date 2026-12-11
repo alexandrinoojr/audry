@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-11-PLAN.md
-last_updated: "2026-12-11T20:19:49.808Z"
+stopped_at: Completed 01-12-PLAN.md
+last_updated: "2026-12-11T20:48:31.856Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: "0baa2b4ffc4859692e9a6f7e8af2f4f2df3ae8f7"
+state_head: 86c7e3b84c2e2d2fefea479066193b64cd337ba2
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 11
+  completed_plans: 12
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 12 of 16
+Plan: 13 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -67,6 +67,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P10 | 45min | 3 tasks | 20 files |
 | Phase 01 P09 | 50min | 3 tasks | 58 files |
 | Phase 01 P11 | 22 min | 3 tasks | 70 files |
+| Phase 01 P12 | 28min | 3 tasks | 66 files |
 
 ## Accumulated Context
 
@@ -107,6 +108,11 @@ Recent decisions affecting current work:
 - [Phase 01]: Cliente HTTP injetado por contexto (AppProviders/useApiClient); ui-guard.test.ts trava convenções de UI em apps/web/src
 - [Phase 01]: 01-11: mínimo de um canal num .refine do channels (Zod 4 não roda o refine do objeto quando outro campo falhou); nextStep plan leva a / até a 01-12 criar /cadastro/2
 - [Phase 01]: 01-11: GET /api/v1/stores/:storeId responde o mesmo 404 para id malformado, inexistente e de outro dono; nome e foto do perfil só do JWT verificado (foto só de lh3.googleusercontent.com)
+- [Phase 01]: 01-12: primeira linha do plano do iFood vale desde a data do cadastro da loja (Sao Paulo); mudancas desde a data pedida ou hoje, nunca futuro nem antes do cadastro
+- [Phase 01]: 01-12: comissao trafega como texto decimal 0 a 1 com 4 casas (CommissionRateSchema); 12,5 <-> 0.1250 so na exibicao
+- [Phase 01]: 01-12: nextStep ganhou promotions (loja com plano); STEP_PATHS.promotions aponta para / ate a 01-13 criar /cadastro/3
+- [Phase 01]: 01-12: com loja e cadastro aberto a guarda deixa andar entre as telas dos passos (Voltar e Faco depois)
+- [Phase 01]: 01-12: PlanForm espera a referencia da API antes de mostrar os cartoes (evita comissao vazia por corrida)
 
 ### Pending Todos
 
@@ -123,6 +129,7 @@ None yet.
 - [v2]: A homologação do módulo Financeiro do iFood corre em paralelo e destrava IFAPI-01..04; não bloqueia o v1
 - Plan 01-02 install: pinned pnpm 12.29.0 native exe (@pnpm/exe.win32-x64) is blocked by Windows App Control (os error 4551); corepack absent on Node 26. Owner must allow the binary or approve a pin change before pnpm install.
 - Decisão do dono (01-06): o GoTrue aceita o pai imediato do refresh ativo, e o reuso detectado não apaga auth.sessions (o access vale até 15 min). Proposta de migration em is_session_active aguardando a confirmação do esquema de refresh do projeto hospedado; ver deferred-items
+- Decisao do dono (01-12): voltar ao passo 1 com loja criada nao salva edicao (409); criar PATCH /stores/:storeId/settings ou deixar o passo 1 so leitura
 
 ## Deferred Items
 
@@ -134,6 +141,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11T20:19:49.675Z
-Stopped at: Completed 01-11-PLAN.md
+Last session: 2026-12-11T20:48:31.776Z
+Stopped at: Completed 01-12-PLAN.md
 Resume file: None
