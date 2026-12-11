@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-12-11T13:43:41.597Z"
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-12-11T14:33:56.008Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: 8c980fcec5bcfca098ea813c29ce0f1cc0c4baf9
+state_head: 1b6af568ef42e16d00214802b5d4d46f8ec075e7
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 2 of 16
+Plan: 3 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -57,6 +57,7 @@ Progress: [░░░░░░░░░░] 0%
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 01 P01 | 110min | 2 tasks | 12 files |
+| Phase 01 P02 | 48min | 3 tasks | 53 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,9 @@ Recent decisions affecting current work:
 - [Roadmap]: E-mail encaminhado (IMPT-06) é uma fase própria e pequena (Fase 7); Avisos ficam por último (Fase 10)
 - [Phase 01]: wrangler pinned to 4.172.1 and jsdom to 31.1.0 (24 h minimumReleaseAge); owner approved full dependency list (T-01-SC)
 - [Phase 01]: packageManager pinned to pnpm@12.17.0 (owner-approved): Windows App Control blocks the pnpm 12.29.0 native exe
+- [Phase 01]: Owner-approved trustPolicyExclude only for chromium-bidi@157.0.8090-0 (lighthouse chain); trustPolicy no-downgrade kept
+- [Phase 01]: A3 confirmed locally: wrangler dev applies the _headers CSP to the SPA fallback; plan B not adopted, re-check on hosted deploy (01-15)
+- [Phase 01]: API errors return only { code, traceId, fields? }; Logger uses a closed LogFields allowlist copied field by field
 
 ### Pending Todos
 
@@ -97,6 +101,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11T13:37:26.781Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-12-11T14:33:55.943Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
