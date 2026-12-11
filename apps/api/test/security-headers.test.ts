@@ -2,11 +2,11 @@ import { ApiErrorBodySchema } from '@audry/contracts/api-error';
 import type { Hono } from 'hono';
 import { describe, expect, it } from 'vitest';
 import { createApp } from '../src/app';
-import { createConfigLoader } from '../src/shared/config';
 import { RateLimitedError, ValidationError } from '../src/shared/errors';
 import type { AppEnv } from '../src/shared/http/app-env';
 import { buildValidTestEnv, withoutKey } from './fakes/fake-env';
 import { RecordingLogger } from './fakes/recording-logger';
+import { buildTestDeps } from './fakes/test-deps';
 
 const INTERNAL_DETAIL = 'detalhe-interno-que-nao-pode-vazar';
 
@@ -24,11 +24,7 @@ function registerFailingRoutes(app: Hono<AppEnv>): void {
 }
 
 function buildTestApp(logger = new RecordingLogger()) {
-  return createApp({
-    configLoader: createConfigLoader(),
-    logger,
-    extraRoutes: registerFailingRoutes,
-  });
+  return createApp(buildTestDeps({ logger, extraRoutes: registerFailingRoutes }));
 }
 
 async function requestPath(path: string, env = buildValidTestEnv()): Promise<Response> {

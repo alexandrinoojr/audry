@@ -1,10 +1,13 @@
 import type { MiddlewareHandler } from 'hono';
 import { Hono } from 'hono';
+import { createAuthRoutes } from './modules/auth/http/auth-routes';
 import { createHealthRoutes } from './modules/health/http/health-routes';
+import { createMeRoutes } from './modules/me/http/me-routes';
 import type { ConfigLoader } from './shared/config';
 import type { AppEnv } from './shared/http/app-env';
 import { buildErrorBody, createErrorHandler, readTraceId } from './shared/http/error-handler';
 import { assignTraceId } from './shared/http/request-context';
+import type { RequestServicesFactory } from './shared/http/request-services';
 import { applyApiSecurityHeaders } from './shared/http/security-headers';
 import type { Logger } from './shared/logger';
 
@@ -12,6 +15,8 @@ import type { Logger } from './shared/logger';
 export type AppDeps = {
   readonly configLoader: ConfigLoader;
   readonly logger: Logger;
+  /** Monta os serviços de cada requisição (gateway, verificador, banco). Testes: buildTestDeps. */
+  readonly createRequestServices: RequestServicesFactory;
   /** Só para testes: registra rotas extras (ex.: uma que lança erro). O app real não usa. */
   readonly extraRoutes?: (app: Hono<AppEnv>) => void;
 };
@@ -31,13 +36,33 @@ function requireValidConfig(deps: AppDeps): MiddlewareHandler<AppEnv> {
 }
 
 /**
- * Monta a API: headers → traceId → config → rotas /api/v1, com erro e 404 no mesmo envelope.
- * Exemplo: createApp({ configLoader: createConfigLoader(), logger }).request('/api/v1/health', {}, env)
+ * Disponibiliza `c.var.services` e, depois da resposta, fecha o que a requisição abriu (conexão
+ * do banco) no `waitUntil`. Os serviços são preguiçosos: /health não abre conexão.
+ */
+function provideRequestServices(deps: AppDeps): MiddlewareHandler<AppEnv> {
+  return async (c, next) => {
+    const services = deps.createRequestServices({ env: c.env, config: c.var.config });
+    c.set('services', services);
+    try {
+      await next();
+    } finally {
+      const closing = services.release();
+      if (closing !== null) c.executionCtx.waitUntil(closing);
+    }
+  };
+}
+
+/**
+ * Monta a API: headers → traceId → config → serviços → rotas /api/v1, com erro e 404 no mesmo
+ * envelope. Exemplo: createApp(buildTestDeps()).request('/api/v1/health', {}, env)
  */
 export function createApp(deps: AppDeps): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
   app.use('/api/*', applyApiSecurityHeaders, assignTraceId, requireValidConfig(deps));
+  app.use('/api/*', provideRequestServices(deps));
   app.route('/api/v1', createHealthRoutes());
+  app.route('/api/v1/auth', createAuthRoutes({ logger: deps.logger }));
+  app.route('/api/v1', createMeRoutes());
   deps.extraRoutes?.(app);
   app.notFound((c) => c.json(buildErrorBody('NOT_FOUND', readTraceId(c)), 404));
   app.onError(createErrorHandler(deps.logger));

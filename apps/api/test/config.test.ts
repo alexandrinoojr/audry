@@ -8,6 +8,7 @@ import {
   withoutKey,
 } from './fakes/fake-env';
 import { RecordingLogger } from './fakes/recording-logger';
+import { buildTestDeps } from './fakes/test-deps';
 
 type ErrorBody = { error: { code: string; traceId: string } };
 
@@ -19,7 +20,7 @@ function summarizeLog(logger: RecordingLogger): string {
 }
 
 async function requestHealth(env: TestEnv, logger: RecordingLogger): Promise<Response> {
-  const app = createApp({ configLoader: createConfigLoader(), logger });
+  const app = createApp(buildTestDeps({ configLoader: createConfigLoader(), logger }));
   return app.request('/api/v1/health', {}, env);
 }
 

@@ -37,9 +37,31 @@ export class UnauthorizedError extends AppError {
   }
 }
 
+/** 403; o código padrão é FORBIDDEN, e os guardas de Origin/CSRF passam o seu (ORIGIN_NOT_ALLOWED...). */
 export class ForbiddenError extends AppError {
+  constructor(internalMessage: string, code = 'FORBIDDEN') {
+    super(code, 403, internalMessage);
+  }
+}
+
+/** 400 para requisição malformada ou credencial de uso único recusada (ex.: CODE_INVALID). */
+export class BadRequestError extends AppError {
+  constructor(code: string, internalMessage: string) {
+    super(code, 400, internalMessage);
+  }
+}
+
+/** 415: mutação sem `Content-Type: application/json`. */
+export class UnsupportedMediaTypeError extends AppError {
   constructor(internalMessage: string) {
-    super('FORBIDDEN', 403, internalMessage);
+    super('UNSUPPORTED_MEDIA_TYPE', 415, internalMessage);
+  }
+}
+
+/** 503: dependência externa (ex.: Supabase Auth) fora do ar ou lenta demais. */
+export class ServiceUnavailableError extends AppError {
+  constructor(code: string, internalMessage: string) {
+    super(code, 503, internalMessage);
   }
 }
 

@@ -1,0 +1,27 @@
+import type { AuthGateway } from '../../modules/auth/application/auth-gateway';
+import type { SessionStatus } from '../../modules/auth/application/session-status';
+import type { TokenVerifier } from '../../modules/auth/application/token-verifier';
+import type { MeReader } from '../../modules/me/application/me-reader';
+import type { Config } from '../config';
+
+/**
+ * Serviços de uma requisição. O resto da API depende só destas interfaces; produção monta em
+ * `production-deps.ts` e os testes em `buildTestDeps` com fakes nomeados.
+ * `release()` devolve o fechamento da conexão do banco (para o `waitUntil`) ou null se nada abriu.
+ */
+export type RequestServices = {
+  readonly authGateway: AuthGateway;
+  readonly tokenVerifier: TokenVerifier;
+  readonly sessionStatus: SessionStatus;
+  readonly meReader: MeReader;
+  readonly release: () => Promise<void> | null;
+};
+
+/** O que a fábrica recebe: bindings do Worker (HYPERDRIVE) e a config já validada. */
+export type RequestScope = {
+  readonly env: Cloudflare.Env;
+  readonly config: Config;
+};
+
+/** Exemplo: const services = createRequestServices({ env: c.env, config: c.var.config }); */
+export type RequestServicesFactory = (scope: RequestScope) => RequestServices;

@@ -1,13 +1,8 @@
-import { type AppDeps, createApp } from './app';
-import { createConfigLoader } from './shared/config';
-import { createJsonLogger } from './shared/logger';
-
-/** Dependências reais do Worker. Testes montam as suas com fakes nomeados. */
-function createProductionDeps(): AppDeps {
-  return { configLoader: createConfigLoader(), logger: createJsonLogger() };
-}
+import { createApp } from './app';
+import { createProductionDeps } from './production-deps';
 
 // Um app por isolate: a config fica em cache no carregador e as rotas são montadas uma vez.
+// O que é de cada requisição (conexão do banco) nasce em createRequestServices.
 const app = createApp(createProductionDeps());
 
 export default {
