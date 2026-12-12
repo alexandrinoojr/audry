@@ -15,6 +15,7 @@ import { FakeMeReader } from './fake-me-reader';
 import { FakeOnboardingCompleter } from './fake-onboarding-completer';
 import { FakeSessionStatus } from './fake-session-status';
 import { FakeStoreCreator } from './fake-store-creator';
+import { FakeStoreProfileUpdater } from './fake-store-profile-updater';
 import { FakeStoreReader } from './fake-store-reader';
 import { FakeTokenVerifier } from './fake-token-verifier';
 import { InMemoryRateLimitStore } from './in-memory-rate-limit-store';
@@ -42,6 +43,7 @@ export type TestFakes = {
   readonly ifoodPlanStore: FakeIfoodPlanStore;
   readonly campaignStore: FakeCampaignStore;
   readonly onboardingCompleter: FakeOnboardingCompleter;
+  readonly storeProfileUpdater: FakeStoreProfileUpdater;
   /** Relógio do limitador e de tudo que depende da hora; o teste avança com advanceSeconds. */
   readonly clock: FakeClock;
   readonly rateLimitStore: InMemoryRateLimitStore;
@@ -62,6 +64,7 @@ export function buildTestFakes(): TestFakes {
     ifoodPlanStore: new FakeIfoodPlanStore(),
     campaignStore: new FakeCampaignStore(),
     onboardingCompleter: new FakeOnboardingCompleter(),
+    storeProfileUpdater: new FakeStoreProfileUpdater(),
   };
 }
 

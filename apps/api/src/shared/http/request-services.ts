@@ -7,6 +7,7 @@ import type { CampaignStore } from '../../modules/stores/application/campaign-st
 import type { OnboardingCompleter } from '../../modules/stores/application/complete-onboarding';
 import type { IfoodPlanStore } from '../../modules/stores/application/ifood-plan-store';
 import type { StoreReader } from '../../modules/stores/application/store-reader';
+import type { StoreProfileUpdater } from '../../modules/stores/application/update-store-profile';
 import type { Config } from '../config';
 import type { RateLimitStore } from '../rate-limit/rate-limit-store';
 
@@ -30,6 +31,8 @@ export type RequestServices = {
   readonly campaignStore: CampaignStore;
   /** Conclusão do cadastro (passo 3), sob RLS. */
   readonly onboardingCompleter: OnboardingCompleter;
+  /** Edição do perfil da loja (nome, cidade, cardápio, canais), sob RLS. */
+  readonly storeProfileUpdater: StoreProfileUpdater;
   /** Contadores dos limites de `/api/v1/auth` (Durable Object `AuthThrottle` em produção). */
   readonly rateLimitStore: RateLimitStore;
   readonly release: () => Promise<void> | null;

@@ -9,6 +9,7 @@ import { createDbStoreCreator } from './modules/onboarding/infra/db-store-creato
 import { createDbCampaignStore } from './modules/stores/infra/db-campaign-store';
 import { createDbIfoodPlanStore } from './modules/stores/infra/db-ifood-plan-store';
 import { createDbOnboardingCompleter } from './modules/stores/infra/db-onboarding-completer';
+import { createDbStoreProfileUpdater } from './modules/stores/infra/db-store-profile-updater';
 import { createDbStoreReader } from './modules/stores/infra/db-store-reader';
 import { systemClock } from './shared/clock';
 import { createConfigLoader } from './shared/config';
@@ -54,6 +55,7 @@ export function createProductionRequestServices({ env, config }: RequestScope): 
     ifoodPlanStore: createDbIfoodPlanStore(requestDb.get),
     campaignStore: createDbCampaignStore(requestDb.get),
     onboardingCompleter: createDbOnboardingCompleter(requestDb.get),
+    storeProfileUpdater: createDbStoreProfileUpdater(requestDb.get),
     rateLimitStore: createDurableObjectRateLimitStore(env.AUTH_THROTTLE),
     release: requestDb.release,
   };

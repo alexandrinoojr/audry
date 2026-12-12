@@ -10,6 +10,7 @@ import { createIfoodPlanRoutes } from './modules/stores/http/ifood-plan-routes';
 import { createOnboardingCompletionRoutes } from './modules/stores/http/onboarding-completion-routes';
 import { createReferenceRoutes } from './modules/stores/http/reference-routes';
 import { createStoreRoutes } from './modules/stores/http/store-routes';
+import { createStoreSettingsRoutes } from './modules/stores/http/store-settings-routes';
 import type { Clock } from './shared/clock';
 import type { ConfigLoader } from './shared/config';
 import type { AppEnv } from './shared/http/app-env';
@@ -80,6 +81,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   app.route('/api/v1', createReferenceRoutes());
   app.route('/api/v1', createCampaignRoutes({ clock: deps.clock }));
   app.route('/api/v1', createOnboardingCompletionRoutes());
+  app.route('/api/v1', createStoreSettingsRoutes());
   deps.extraRoutes?.(app);
   app.notFound((c) => c.json(buildErrorBody('NOT_FOUND', readTraceId(c)), 404));
   app.onError(createErrorHandler(deps.logger));
