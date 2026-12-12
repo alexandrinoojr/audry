@@ -97,6 +97,7 @@
   --container-xl: 36rem; /* cadastro */
   --container-3xl: 48rem; /* páginas do app */
   --container-5xl: 64rem; /* landing */
+  --container-sidebar: 16rem; /* menu lateral do app a partir de md (UI-SPEC, AppShell) */
 
   /* Única sombra: folha, diálogo e moldura do celular (espresso a 12%). */
   --shadow-overlay: 0 8px 24px rgb(43 26 18 / 0.12);
@@ -105,4 +106,17 @@
 /* Área segura do iPhone (barra de abas e rodapé fixo), sem valor arbitrário. */
 @utility pb-safe {
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+/*
+  Barra de abas do app no celular: 64px (h-16) + área segura. O conteúdo ganha esse respiro
+  embaixo (pb-tabbar) e o rodapé fixo dos formulários para logo acima da barra (bottom-tabbar),
+  sem valor arbitrário nem sobreposição no iPhone com a barra de gestos.
+*/
+@utility pb-tabbar {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+
+@utility bottom-tabbar {
+  bottom: calc(4rem + env(safe-area-inset-bottom));
 }

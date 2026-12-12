@@ -1,7 +1,7 @@
 import type { CampaignView } from '@audry/contracts/campaign';
-import { Alert } from '../../../components/ui/Alert';
 import { Button } from '../../../components/ui/Button';
 import { Icon } from '../../../components/ui/Icon';
+import { LoadFailedAlert } from '../../../components/ui/LoadFailedAlert';
 import { Skeleton } from '../../../components/ui/Skeleton';
 import { helpArticleUrl } from '../../../lib/help-articles';
 import { campaignCountLabel, messages } from '../../../lib/messages';
@@ -31,7 +31,7 @@ export interface PromotionListProps extends PromotionCardActions {
  */
 export function PromotionList(props: PromotionListProps) {
   if (props.status === 'pending') return <PromotionListSkeleton />;
-  if (props.status === 'error') return <PromotionListError onRetry={props.onRetry} />;
+  if (props.status === 'error') return <LoadFailedAlert onRetry={props.onRetry} />;
   if (props.campaigns.length === 0) return <PromotionListEmpty onAdd={props.onAdd} />;
   return (
     <section className="flex flex-col gap-4" aria-label={messages.onboarding.stepNames.promotions}>
@@ -66,17 +66,6 @@ function PromotionListSkeleton() {
           <Skeleton shape="text" />
         </div>
       ))}
-    </div>
-  );
-}
-
-function PromotionListError({ onRetry }: { readonly onRetry: () => void }) {
-  return (
-    <div className="flex flex-col items-start gap-4">
-      <Alert tone="error">{messages.home.loadFailed}</Alert>
-      <Button type="button" variant="secondary" onClick={onRetry}>
-        {messages.global.retry}
-      </Button>
     </div>
   );
 }

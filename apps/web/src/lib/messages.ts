@@ -217,6 +217,32 @@ export const messages = {
     // Texto novo (não está no UI-SPEC): assunto do HelpLink da Início.
     helpTopic: 'primeiros passos na Audry',
   },
+  shell: {
+    home: 'Início',
+    myStore: 'Minha loja',
+    // Texto novo (não está no UI-SPEC): nome da navegação principal para o leitor de tela.
+    navLabel: 'Menu principal',
+    openAccount: 'Abrir menu da conta',
+  },
+  myStore: {
+    // Texto novo (não está no UI-SPEC): título da aba de Minha loja.
+    documentTitle: 'Minha loja — Audry',
+    title: 'Minha loja',
+    // Edição do perfil da loja: acréscimo aprovado pelo dono em 2026-12-12 (fora do UI-SPEC).
+    profileTitle: 'Dados da loja',
+    nameLabel: 'Nome',
+    editProfile: 'Editar dados',
+    saveProfile: 'Salvar dados',
+    profileSaved: 'Dados salvos.',
+    planTitle: 'Plano do iFood',
+    validFrom: (date: string): string => `Vale desde ${date}`,
+    editPlan: 'Editar plano',
+    savePlan: 'Salvar plano',
+    planSaved: 'Plano salvo.',
+    discard: 'Descartar alteração',
+    promotionsTitle: 'Promoções',
+    addPromotion: 'Adicionar promoção',
+  },
   account: {
     title: 'Sua conta',
     signOut: 'Sair da conta',

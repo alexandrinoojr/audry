@@ -34,7 +34,7 @@ describe('HomePage (D-18)', () => {
     const storeCard = await screen.findByRole('region', { name: messages.home.storeCardTitle });
     const uploadCard = screen.getByRole('region', { name: messages.home.uploadTitle });
     const heading = screen.getByRole('heading', { level: 1, name: messages.home.title });
-    const eyebrow = screen.getByText(TEST_STORE.name);
+    const eyebrow = within(screen.getByRole('main')).getByText(TEST_STORE.name);
     const order = [eyebrow, heading, uploadCard, storeCard];
 
     for (const [index, node] of order.slice(1).entries()) {

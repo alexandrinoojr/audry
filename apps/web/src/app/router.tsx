@@ -1,4 +1,6 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
+import { AppShell } from '../components/ui/AppShell';
+import type { AppRouteHandle } from '../components/ui/page-help';
 import { ConfirmMagicLinkPage } from '../features/auth/containers/ConfirmMagicLinkPage';
 import { LoginPage } from '../features/auth/containers/LoginPage';
 import { HomePage } from '../features/home/containers/HomePage';
@@ -7,11 +9,19 @@ import { OnboardingPromotionsStep } from '../features/onboarding/containers/Onbo
 import { OnboardingStoreStep } from '../features/onboarding/containers/OnboardingStoreStep';
 import { OnboardingRedirect } from '../features/session/containers/OnboardingRedirect';
 import { RequireSession } from '../features/session/containers/RequireSession';
+import { helpArticleUrl } from '../lib/help-articles';
+import { messages } from '../lib/messages';
+
+// "?" das telas da casca (TopBar no celular, cabeçalho da página a partir de 768px).
+const HOME_HANDLE: AppRouteHandle = {
+  help: { topic: messages.home.helpTopic, href: helpArticleUrl('primeiros-passos') },
+};
 
 /**
  * Rotas do app (UI-SPEC, "Rotas e guardas"). `/entrar` e `/entrar/confirmar` são públicas; o resto fica sob
  * `RequireSession` (sem sessão → /entrar) e `OnboardingRedirect` (cadastro em aberto → passo certo;
- * concluído em /cadastro/* → /). As guardas só cuidam da UX: a autorização é sempre do back-end.
+ * concluído em /cadastro/* → /). Início e Minha loja ficam na casca do app (`AppShell`, D-19); o
+ * cadastro tem o cabeçalho próprio. As guardas só cuidam da UX: a autorização é sempre do back-end.
  * Exemplo nos testes: createMemoryRouter(APP_ROUTES, { initialEntries: ['/entrar'] })
  */
 export const APP_ROUTES: RouteObject[] = [
@@ -24,7 +34,12 @@ export const APP_ROUTES: RouteObject[] = [
       {
         element: <OnboardingRedirect />,
         children: [
-          { index: true, element: <HomePage /> },
+          {
+            element: <AppShell />,
+            children: [
+              { index: true, element: <HomePage />, handle: HOME_HANDLE },
+            ],
+          },
           { path: 'cadastro/1', element: <OnboardingStoreStep /> },
           { path: 'cadastro/2', element: <OnboardingPlanStep /> },
           { path: 'cadastro/3', element: <OnboardingPromotionsStep /> },
