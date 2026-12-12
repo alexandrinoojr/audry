@@ -1,5 +1,5 @@
 import { QueryClient } from '@tanstack/react-query';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { RouteErrorBoundary } from '../src/app/errors/RouteErrorBoundary';
@@ -52,11 +52,23 @@ function expectNotFoundScreen(): void {
 
 describe('404: rota desconhecida e loja de outra pessoa (T-01-48)', () => {
   it('rota desconhecida mostra "Não achamos essa página." com "Voltar ao início"', async () => {
-    renderApp('/rota-que-nao-existe');
+    renderApp('/rota-que-nao-existe', sessionWithStore(200));
     await screen.findByRole('heading', { level: 1, name: global.notFound });
 
     expectNotFoundScreen();
     expect(document.title).toBe(`${global.notFound} — Audry`);
+    expect(
+      screen.getAllByRole('button', { name: messages.account.signOut }).length,
+    ).toBeGreaterThan(0);
+  });
+
+  it('rota desconhecida sem sessão leva ao login, sem revelar nada', async () => {
+    const signedOut = new FakeApiFetch()
+      .on('GET /me', { status: 401, body: apiErrorBody('UNAUTHENTICATED') })
+      .on('POST /auth/refresh', { status: 401, body: apiErrorBody('UNAUTHENTICATED') });
+    const app = renderApp('/rota-que-nao-existe', signedOut);
+
+    await waitFor(() => expect(app.router.state.location.pathname).toBe('/entrar'));
   });
 
   it('GET da loja com 404 na Início mostra a MESMA tela, dentro da casca', async () => {

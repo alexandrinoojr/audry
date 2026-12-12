@@ -56,6 +56,9 @@ export const APP_ROUTES: RouteObject[] = [
                 handle: HOME_HANDLE,
                 errorElement: ROUTE_ERROR,
               },
+              // Rota desconhecida: a mesma tela da loja de outra pessoa (T-01-48), dentro da casca,
+              // então "Sair da conta" continua à mão (CONTA-05). Sem sessão, a guarda leva ao login.
+              { path: '*', element: <NotFoundPage />, handle: HOME_HANDLE },
             ],
           },
           { path: 'cadastro/1', element: <OnboardingStoreStep /> },
@@ -65,8 +68,6 @@ export const APP_ROUTES: RouteObject[] = [
       },
     ],
   },
-  // Rota desconhecida (logado ou não): a mesma tela da loja de outra pessoa (T-01-48).
-  { path: '*', element: <NotFoundPage /> },
 ];
 
 /** Router do navegador. Exemplo: const router = createAppRouter(); router.navigate('/entrar') */
