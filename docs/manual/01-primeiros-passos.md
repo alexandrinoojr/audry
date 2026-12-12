@@ -57,6 +57,27 @@ Depois do cadastro, você chega na tela **Início**.
 - Se o plano estiver como **Plano a confirmar**, toque em **Informar plano** para completar.
 - Para mudar plano ou promoções, toque em **Editar minha loja**.
 
+## Andar pela Audry
+
+- No celular, a barra de baixo tem **Início** e **Minha loja**. O botão da sua conta fica no alto, à direita.
+- No computador ou tablet, o menu fica do lado esquerdo, com o nome da loja e o seu e-mail no fim.
+
+## Mudar os dados da loja
+
+Errou o nome ou começou a vender no balcão? Dá para mudar a qualquer hora.
+
+1. Toque em **Minha loja**.
+2. Na parte **Dados da loja**, toque em **Editar dados**.
+3. Mude o nome, a cidade, o tipo de cardápio ou onde você vende.
+4. Toque em **Salvar dados**. A Audry mostra "Dados salvos."
+
+Para sair sem mudar nada, toque em **Descartar alteração**. Se voltar ao passo 1 durante o cadastro, o que você mudar também fica salvo.
+
+## Se a página não abrir
+
+- "Não achamos essa página." aparece quando o endereço não existe. Toque em **Voltar ao início**.
+- "Algo deu errado aqui. Tente de novo." aparece se a tela travar. Toque em **Recarregar a página**.
+
 ## Sair da conta
 
 Você pode sair em qualquer tela, até no meio do cadastro.
@@ -73,4 +94,4 @@ Se aparecer "Não deu para sair agora", confira a internet e tente de novo. Voc�
 - A Audry não guarda senha sua: você entra pelo Google ou pelo e-mail.
 - Se a sessão acabar, a Audry mostra "Sua sessão acabou. Entre de novo." É só entrar outra vez.
 
-Atualizado em 11/12/2026
+Atualizado em 12/12/2026
