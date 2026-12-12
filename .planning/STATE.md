@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-12-PLAN.md
-last_updated: "2026-12-11T20:48:31.856Z"
+stopped_at: Completed 01-13-PLAN.md
+last_updated: "2026-12-12T11:38:51.633Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: 86c7e3b84c2e2d2fefea479066193b64cd337ba2
+state_head: 2383eb469dada2aea41d21038011641a1217e138
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 12
+  completed_plans: 13
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 13 of 16
+Plan: 14 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -68,6 +68,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P09 | 50min | 3 tasks | 58 files |
 | Phase 01 P11 | 22 min | 3 tasks | 70 files |
 | Phase 01 P12 | 28min | 3 tasks | 66 files |
+| Phase 01 P13 | 40min | 3 tasks | 73 files |
 
 ## Accumulated Context
 
@@ -113,6 +114,10 @@ Recent decisions affecting current work:
 - [Phase 01]: 01-12: nextStep ganhou promotions (loja com plano); STEP_PATHS.promotions aponta para / ate a 01-13 criar /cadastro/3
 - [Phase 01]: 01-12: com loja e cadastro aberto a guarda deixa andar entre as telas dos passos (Voltar e Faco depois)
 - [Phase 01]: 01-12: PlanForm espera a referencia da API antes de mostrar os cartoes (evita comissao vazia por corrida)
+- [Phase 01]: 01-13: Encerrar promocao grava fim = hoje em Sao Paulo; ja encerrada devolve sem mudar; inicio futuro da 422 CAMPAIGN_NOT_STARTED (o app sugere Remover)
+- [Phase 01]: 01-13: Teto de 20 promocoes abertas por loja (422 CAMPAIGN_LIMIT_REACHED); encerradas nao contam; editar so conta ao reabrir
+- [Phase 01]: 01-13: Lista de promocoes de loja alheia responde 404 (nao lista vazia); cadeia loja->promocao com o mesmo 404 para malformado, inexistente e alheio
+- [Phase 01]: 01-13: Conclusao do cadastro idempotente e sem exigir plano nem promocao; STEP_PATHS.promotions = /cadastro/3
 
 ### Pending Todos
 
@@ -141,6 +146,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-11T20:48:31.776Z
-Stopped at: Completed 01-12-PLAN.md
+Last session: 2026-12-12T11:38:51.523Z
+Stopped at: Completed 01-13-PLAN.md
 Resume file: None

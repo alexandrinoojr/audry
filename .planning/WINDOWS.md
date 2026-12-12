@@ -2,9 +2,9 @@
 schema_version: 1
 open_count: 5
 waived_count: 0
-fixed_count: 2
-total_count: 7
-last_updated: 2026-12-11T20:46:15.158Z
+fixed_count: 3
+total_count: 8
+last_updated: 2026-12-12T11:36:57.284Z
 ---
 
 # Broken Windows Ledger
@@ -19,9 +19,10 @@ last_updated: 2026-12-11T20:46:15.158Z
 | 2 | 01 | stub | apps/web/src/app/router.tsx | 7 | SignedInPlaceholder na rota / autenticada; trocado pelo cadastro (01-11) e pela casca do app (01-14) | open |  | 2026-12-11T19:53:04.122Z |  |
 | 3 | 01 | stub | apps/web/src/features/home/components/StoreSummaryCard.tsx |  | Editar minha loja aponta para /minha-loja, tela que so nasce na plan 01-14 (ate la o router nao tem a rota) | open |  | 2026-12-11T20:18:08.847Z |  |
 | 4 | 01 | stub | apps/web/src/features/session/onboarding-step-path.ts |  | nextStep plan leva a / ate a tela /cadastro/2 nascer na plan 01-12 | fixed |  | 2026-12-11T20:18:09.721Z | 2026-12-11T20:46:15.158Z |
-| 5 | 01 | stub | apps/web/src/features/session/onboarding-step-path.ts |  | STEP_PATHS.promotions leva a / ate a tela /cadastro/3 nascer na plan 01-13 (Faco depois e Continuar caem na Inicio) | open |  | 2026-12-11T20:46:08.366Z |  |
+| 5 | 01 | stub | apps/web/src/features/session/onboarding-step-path.ts |  | STEP_PATHS.promotions leva a / ate a tela /cadastro/3 nascer na plan 01-13 (Faco depois e Continuar caem na Inicio) | fixed |  | 2026-12-11T20:46:08.366Z | 2026-12-12T11:36:56.608Z |
 | 6 | 01 | stub | apps/web/src/features/home/components/StoreSummaryCard.tsx |  | Informar plano aponta para /minha-loja#plano, tela da plan 01-14 | open |  | 2026-12-11T20:46:09.201Z |  |
 | 7 | 01 | deviation | apps/web/src/features/onboarding/containers/OnboardingStoreStep.tsx |  | Voltar ao passo 1 com loja criada mostra os dados salvos, mas editar e enviar cai no 409 e segue sem salvar (nao ha rota de editar loja na fase 1) | open |  | 2026-12-11T20:46:10.328Z |  |
+| 8 | 01 | unrun-verify | apps/web/src/components/ui/WeekdayChips.tsx |  | 01-13 human-check: em 320 px abrir /cadastro/3, Adicionar promocao e conferir que os chips quebram linha sem rolagem lateral (48x48) e que a lista de 4 promocoes rola com a pagina; fica para a verificacao da fase | open |  | 2026-12-12T11:36:57.284Z |  |
 
 ````json
 [
@@ -84,10 +85,10 @@ last_updated: 2026-12-11T20:46:15.158Z
     "file": "apps/web/src/features/session/onboarding-step-path.ts",
     "line": null,
     "description": "STEP_PATHS.promotions leva a / ate a tela /cadastro/3 nascer na plan 01-13 (Faco depois e Continuar caem na Inicio)",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-12-11T20:46:08.366Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-12T11:36:56.608Z",
     "milestone": null
   },
   {
@@ -113,6 +114,19 @@ last_updated: 2026-12-11T20:46:15.158Z
     "status": "open",
     "reason": "",
     "recorded_at": "2026-12-11T20:46:10.328Z",
+    "resolved_at": null,
+    "milestone": null
+  },
+  {
+    "id": 8,
+    "kind": "unrun-verify",
+    "phase": "01",
+    "file": "apps/web/src/components/ui/WeekdayChips.tsx",
+    "line": null,
+    "description": "01-13 human-check: em 320 px abrir /cadastro/3, Adicionar promocao e conferir que os chips quebram linha sem rolagem lateral (48x48) e que a lista de 4 promocoes rola com a pagina; fica para a verificacao da fase",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-12T11:36:57.284Z",
     "resolved_at": null,
     "milestone": null
   }
