@@ -71,16 +71,46 @@ export async function insertStore(
   storeId: string,
   store: NewStoreInput,
 ): Promise<void> {
+  await tx.query(INSERT_STORE_SQL, [storeId, ...profileValues(store)]);
+}
+
+// Mesma ordem de colunas no INSERT e no UPDATE do perfil ($2 a $7).
+function profileValues(store: NewStoreInput): readonly unknown[] {
   const { channels } = store;
-  await tx.query(INSERT_STORE_SQL, [
-    storeId,
+  return [
     store.name,
     store.city,
     store.menuType,
     channels.ifood,
     channels.whatsapp,
     channels.counter,
+  ];
+}
+
+// Filtro de membro + RLS (stores_update USING e WITH CHECK): loja alheia afeta 0 linhas.
+const UPDATE_STORE_PROFILE_SQL = `
+  UPDATE public.stores
+  SET name = $2, city = $3, menu_type = $4, has_ifood_channel = $5, has_whatsapp_channel = $6,
+      has_counter_channel = $7, updated_at = now()
+  WHERE id = $1 AND private.is_store_member(id)`;
+
+/**
+ * Troca nome, cidade, cardápio e canais da loja (Minha loja e passo 1 com a loja criada). Devolve
+ * false para loja alheia ou inexistente, sem diferença (a API responde o mesmo 404, CONTA-12).
+ * Id fora do formato UUID lança InvalidUuidError antes de ir ao banco.
+ * Exemplo: const updated = await withUserTx(db, userId, (tx) => updateStoreProfile(tx, storeId, profile));
+ */
+export async function updateStoreProfile(
+  tx: DbClient,
+  storeId: string,
+  profile: NewStoreInput,
+): Promise<boolean> {
+  assertUuid('storeId', storeId);
+  const { rowCount } = await tx.query(UPDATE_STORE_PROFILE_SQL, [
+    storeId,
+    ...profileValues(profile),
   ]);
+  return rowCount > 0;
 }
 
 /**
