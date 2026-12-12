@@ -10,7 +10,9 @@ import { parseJsonBody } from '../../../shared/http/parse-json-body';
 import { protectedMutation } from '../../../shared/http/protected-mutation';
 import { requireSession } from '../../../shared/http/require-session';
 import { todayInSaoPaulo } from '../../../shared/time/sao-paulo-date';
+import { type CampaignItemRequest, endCampaignToday } from '../application/end-campaign';
 import { listStoreCampaigns } from '../application/list-campaigns';
+import { removeCampaign } from '../application/remove-campaign';
 import {
   createCampaign,
   type SaveCampaignRequest,
@@ -22,8 +24,8 @@ const CAMPAIGN_PATH = '/stores/:storeId/campaigns/:campaignId';
 
 /**
  * Promoções da loja (passo 3 e Minha loja, CONTA-08): `GET /stores/:storeId/campaigns` (sessão),
- * `POST /stores/:storeId/campaigns` (201) e `PATCH /stores/:storeId/campaigns/:campaignId` (200),
- * as mutações atrás do `protectedMutation`. Ids fora do formato, inexistentes, de outra loja ou
+ * `POST /stores/:storeId/campaigns` (201), `PATCH .../:campaignId` (200), `POST .../:campaignId/end`
+ * (200, fim = hoje) e `DELETE .../:campaignId` (204), as mutações atrás do `protectedMutation`. Ids fora do formato, inexistentes, de outra loja ou
  * de loja alheia → o mesmo 404 (cadeia loja → promoção, CONTA-12).
  * Exemplo: app.route('/api/v1', createCampaignRoutes({ clock }))
  */
@@ -34,6 +36,10 @@ export function createCampaignRoutes(deps: { readonly clock: Clock }): Hono<AppE
     handleCreateCampaign(c, deps.clock),
   );
   routes.patch(CAMPAIGN_PATH, ...protectedMutation, (c) => handleUpdateCampaign(c, deps.clock));
+  routes.post(`${CAMPAIGN_PATH}/end`, ...protectedMutation, (c) =>
+    handleEndCampaign(c, deps.clock),
+  );
+  routes.delete(CAMPAIGN_PATH, ...protectedMutation, (c) => handleRemoveCampaign(c));
   return routes;
 }
 
@@ -70,4 +76,21 @@ async function saveRequest(
   const input = await parseJsonBody(c, CampaignInputSchema);
   const today = todayInSaoPaulo(clock);
   return { userId: c.var.session.userId, storeId, campaignId, input, today };
+}
+
+async function handleEndCampaign(c: Context<AppEnv>, clock: Clock): Promise<Response> {
+  const request = { ...readItemRequest(c), today: todayInSaoPaulo(clock) };
+  const campaign = await endCampaignToday(c.var.services.campaignStore, request);
+  return c.json(CampaignViewSchema.parse(campaign), 200);
+}
+
+async function handleRemoveCampaign(c: Context<AppEnv>): Promise<Response> {
+  await removeCampaign(c.var.services.campaignStore, readItemRequest(c));
+  return c.body(null, 204);
+}
+
+function readItemRequest(c: Context<AppEnv>): CampaignItemRequest {
+  const storeId = readStoreIdParam(c);
+  const campaignId = readCampaignIdParam(c, storeId);
+  return { userId: c.var.session.userId, storeId, campaignId };
 }
