@@ -10,6 +10,7 @@ const HOME_SESSION = { store: TEST_STORE, nextStep: 'home' } as const;
 function storeSummaryBody(
   name: string = TEST_STORE.name,
   ifoodPlan: typeof DELIVERY_PLAN | null = DELIVERY_PLAN,
+  campaignCount = 0,
 ): unknown {
   return {
     id: TEST_STORE.id,
@@ -19,6 +20,7 @@ function storeSummaryBody(
     channels: { ifood: true, whatsapp: true, counter: false },
     onboardingCompletedAt: '2026-12-11T15:00:00.000Z',
     ifoodPlan,
+    campaignCount,
   };
 }
 
@@ -122,5 +124,20 @@ describe('HomePage: linha Plano (D-08, UI Considerations)', () => {
     expect(within(card).getByText(messages.home.planPending)).toBeDefined();
     expect(within(card).getByText(messages.home.planPendingBody)).toBeDefined();
     expect(inform.getAttribute('href')).toBe('/minha-loja#plano');
+  });
+});
+
+describe('HomePage: linha Promoções (CONTA-08, zero-one-many)', () => {
+  it.each([
+    [0, 'Nenhuma promoção cadastrada'],
+    [1, '1 promoção cadastrada'],
+    [3, '3 promoções cadastradas'],
+  ])('%i promoção(ões) → "%s"', async (total, label) => {
+    const body = storeSummaryBody(TEST_STORE.name, DELIVERY_PLAN, total);
+    renderApp('/', fakeWithSession().on(STORE_ROUTE, { status: 200, body }));
+    const card = await screen.findByRole('region', { name: messages.home.storeCardTitle });
+
+    expect(within(card).getByText(messages.home.promotionsLabel)).toBeDefined();
+    expect(within(card).getByText(label)).toBeDefined();
   });
 });

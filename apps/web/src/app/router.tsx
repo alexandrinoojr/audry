@@ -3,6 +3,7 @@ import { ConfirmMagicLinkPage } from '../features/auth/containers/ConfirmMagicLi
 import { LoginPage } from '../features/auth/containers/LoginPage';
 import { HomePage } from '../features/home/containers/HomePage';
 import { OnboardingPlanStep } from '../features/onboarding/containers/OnboardingPlanStep';
+import { OnboardingPromotionsStep } from '../features/onboarding/containers/OnboardingPromotionsStep';
 import { OnboardingStoreStep } from '../features/onboarding/containers/OnboardingStoreStep';
 import { OnboardingRedirect } from '../features/session/containers/OnboardingRedirect';
 import { RequireSession } from '../features/session/containers/RequireSession';
@@ -26,6 +27,7 @@ export const APP_ROUTES: RouteObject[] = [
           { index: true, element: <HomePage /> },
           { path: 'cadastro/1', element: <OnboardingStoreStep /> },
           { path: 'cadastro/2', element: <OnboardingPlanStep /> },
+          { path: 'cadastro/3', element: <OnboardingPromotionsStep /> },
         ],
       },
     ],

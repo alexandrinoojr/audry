@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import type { MouseEvent, ReactNode, Ref } from 'react';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'lg' | 'md';
@@ -19,6 +19,8 @@ export interface ActionButtonProps extends ButtonBaseProps {
   /** Rótulo durante `isLoading` (ex.: "Enviando…"). */
   readonly loadingLabel?: string;
   readonly isDisabled?: boolean;
+  /** Para quem precisa levar o foco ao botão (ex.: "Manter promoção" no diálogo). */
+  readonly ref?: Ref<HTMLButtonElement>;
   readonly href?: never;
 }
 
@@ -88,6 +90,7 @@ function ActionButton(props: ActionButtonProps) {
   }
   return (
     <button
+      ref={props.ref}
       type={props.type}
       className={buttonClasses(props)}
       aria-disabled={isBlocked ? true : undefined}

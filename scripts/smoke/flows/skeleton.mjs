@@ -9,7 +9,8 @@ import { signInWithEmailCode } from './web-login.mjs';
 
 export const needsSupabase = true;
 
-const APP_URL = 'http://localhost:8787';
+/** Origem do app no `wrangler dev` (também usada pelo fluxo `onboarding`). */
+export const APP_URL = 'http://localhost:8787';
 const STORE_NAME = 'Hamburgueria do Bairro';
 const HOME_TITLE = 'Falta só trazer seus números';
 const STEP_TIMEOUT_MS = 20_000;
@@ -44,7 +45,18 @@ async function checkStoreCreated(page) {
   assertSmoke(me.nextStep !== 'store', `nextStep ainda é ${me.nextStep}`);
 }
 
+// Desde a plan 01-13, com o cadastro em aberto a Início não é tela de passo: o dono pula o plano e
+// as promoções ("Faço depois", D-03) e o passo 3 conclui o cadastro e leva à Início.
+async function skipToHome(page) {
+  await waitForPath(page, '/cadastro/2', '/cadastro/2');
+  await page.click('text=Faço depois');
+  await waitForPath(page, '/cadastro/3', '/cadastro/3');
+  await page.click('text=Faço depois');
+  await waitForPath(page, '/', 'Início em /');
+}
+
 async function checkHomeShowsStore(page) {
+  await skipToHome(page);
   await page.navigate(`${APP_URL}/`);
   await waitForPath(page, '/', 'Início em /');
   await waitForText(page, STORE_NAME);

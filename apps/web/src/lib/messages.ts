@@ -98,6 +98,93 @@ export const messages = {
     validFrom: 'Confira a data. Ela não pode ser no futuro nem antes do cadastro da loja.',
   },
   ifoodPlanTypes: { basic: 'Plano Básico', delivery: 'Plano Entrega' },
+  promotionsStep: {
+    documentTitle: 'Passo 3 de 3 · Promoções — Audry',
+    title: 'Você ativou alguma promoção?',
+    body: 'Marque só as que foram ideia sua. Desconto que você não pediu pode ser cobrança a mais, e a Audry avisa.',
+    add: 'Adicionar promoção',
+    addAnother: 'Adicionar outra promoção',
+    noPromotions: 'Não ativei nenhuma promoção',
+    skip: 'Faço depois',
+    complete: 'Concluir cadastro',
+    back: 'Voltar ao passo anterior',
+    // Texto novo (não está no UI-SPEC): assunto do HelpLink do passo 3.
+    helpTopic: 'como cadastrar suas promoções',
+    // Texto novo (não está no UI-SPEC): rótulo do botão enquanto conclui o cadastro.
+    completing: 'Concluindo…',
+  },
+  promotionForm: {
+    typeLabel: 'Que tipo de promoção?',
+    valueLabel: 'Valor do desconto',
+    // Texto novo (não está no UI-SPEC): nome do grupo "R$ | %" para o leitor de tela.
+    valueKindLabel: 'Desconto em reais ou em porcentagem',
+    amountKind: 'R$',
+    rateKind: '%',
+    startLabel: 'Começa em (opcional)',
+    endLabel: 'Termina em (opcional)',
+    weekdaysLabel: 'Em quais dias vale?',
+    allDays: 'Todos os dias',
+    // "Vale em: seg, ter, qua" (UI-SPEC, WeekdayChips).
+    weekdaysSummary: (days: string): string => `Vale em: ${days}`,
+    save: 'Salvar promoção',
+    discard: 'Descartar promoção',
+  },
+  promotionErrors: {
+    type: 'Escolha o tipo de promoção.',
+    value: 'Digite o valor do desconto.',
+    endDate: 'A data final não pode ser antes da inicial.',
+    weekdays: 'Marque pelo menos um dia.',
+    // Texto novo (não está no UI-SPEC): data de início recusada pela API (formato inválido).
+    startDate: 'Confira a data.',
+    // Texto novo (não está no UI-SPEC): 21ª promoção aberta (422 CAMPAIGN_LIMIT_REACHED).
+    limitReached: 'Você já tem 20 promoções valendo. Encerre ou remova uma para cadastrar outra.',
+  },
+  campaignTypes: {
+    coupon: 'Cupom',
+    item_discount: 'Desconto em item',
+    free_delivery: 'Entrega grátis',
+    menu_percentage: '% no cardápio',
+  },
+  // Rótulos curtos dos dias (0 = domingo), como nos WeekdayChips do UI-SPEC.
+  weekdayChips: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+  // Nomes dos dias no resumo da promoção ("seg a sex", "sáb e dom").
+  weekdayShortNames: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'],
+  promotionSummary: {
+    allDays: 'todos os dias',
+    noDates: 'Sem data definida',
+    // Textos novos (não estão no UI-SPEC): período com só início ou com início e fim.
+    from: (date: string): string => `desde ${date}`,
+    until: (date: string): string => `até ${date}`,
+    between: (start: string, end: string): string => `de ${start} até ${end}`,
+    // "Cupom de R$ 10,00", "10% no cardápio" (UI-SPEC, Resumo da promoção).
+    couponOf: (value: string): string => `Cupom de ${value}`,
+    // Texto novo (não está no UI-SPEC): título do desconto em item.
+    itemDiscountOf: (value: string): string => `Desconto em item de ${value}`,
+    menuPercentage: (percent: string): string => `${percent} no cardápio`,
+    freeDelivery: 'Entrega grátis',
+  },
+  promotionList: {
+    emptyTitle: 'Nenhuma promoção cadastrada',
+    emptyBody:
+      'Se você ativou cupom, desconto ou entrega grátis no iFood, cadastre aqui. Assim a Audry não confunde com cobrança a mais.',
+    // Texto novo (não está no UI-SPEC): assunto do link do artigo 3 no estado vazio.
+    helpLink: 'Como cadastrar promoções',
+    edit: 'Editar promoção',
+    end: 'Encerrar promoção',
+    remove: 'Remover promoção',
+    keep: 'Manter promoção',
+    removeTitle: 'Remover esta promoção?',
+    removeBody: (description: string): string =>
+      `Vamos apagar “${description}”. Se o iFood já descontou isso de pedidos antigos, a Audry pode achar que foi cobrança a mais. Se a promoção só terminou, use Encerrar.`,
+    saved: 'Promoção salva.',
+    ended: 'Promoção encerrada hoje.',
+    removed: 'Promoção removida.',
+    // Textos novos (não estão no UI-SPEC): falhas de encerrar e remover.
+    notStarted: 'Essa promoção ainda não começou. Para tirar da lista, use Remover.',
+    endFailed: 'Não deu para encerrar agora. Tente de novo.',
+    removeFailed: 'Não deu para remover agora. Tente de novo.',
+    removing: 'Removendo…',
+  },
   menuTypes: {
     burger: 'Hamburgueria',
     acai: 'Açaí',
@@ -125,6 +212,7 @@ export const messages = {
     planPending: 'Plano a confirmar',
     planPendingBody: 'Sem o plano, a Audry não consegue dizer se a comissão veio certa.',
     informPlan: 'Informar plano',
+    promotionsLabel: 'Promoções',
     loadFailed: 'Não deu para carregar agora. Seus dados estão salvos. Tente de novo.',
     // Texto novo (não está no UI-SPEC): assunto do HelpLink da Início.
     helpTopic: 'primeiros passos na Audry',
@@ -147,6 +235,16 @@ export const messages = {
     opensInNewTab: '(abre em nova aba)',
   },
 } as const;
+
+/**
+ * Contador de promoções com plural certo (UI-SPEC, zero-one-many).
+ * Exemplo: campaignCountLabel(0) === 'Nenhuma promoção cadastrada'; campaignCountLabel(3) === '3 promoções cadastradas'
+ */
+export function campaignCountLabel(total: number): string {
+  if (total === 0) return 'Nenhuma promoção cadastrada';
+  if (total === 1) return '1 promoção cadastrada';
+  return `${total} promoções cadastradas`;
+}
 
 /** Etapa do login em que o erro aconteceu (o mesmo 429 tem frases diferentes no envio e no código). */
 export type LoginStage = 'send' | 'verify' | 'confirm';

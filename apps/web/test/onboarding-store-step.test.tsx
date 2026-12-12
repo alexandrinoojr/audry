@@ -20,6 +20,7 @@ const STORE_SUMMARY_BODY = {
   channels: { ifood: true, whatsapp: false, counter: false },
   onboardingCompletedAt: null,
   ifoodPlan: null,
+  campaignCount: 0,
 };
 
 /** Sessão sem loja; depois do cadastro o /me já traz a loja (a fila do fake repete a última). */

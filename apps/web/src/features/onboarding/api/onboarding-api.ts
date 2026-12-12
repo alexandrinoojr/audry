@@ -19,3 +19,13 @@ export function createStore(
     schema: OnboardingCreatedSchema,
   });
 }
+
+/**
+ * Conclui o cadastro (`POST /api/v1/stores/:storeId/onboarding/complete`, 204). O `{}` só cumpre
+ * o JSON exigido em toda mutação.
+ * Exemplo: await completeOnboarding(apiClient, storeId);
+ */
+export function completeOnboarding(apiClient: ApiClient, storeId: string): Promise<void> {
+  const path = `/stores/${encodeURIComponent(storeId)}/onboarding/complete`;
+  return apiClient.request(path, { method: 'POST', body: {} });
+}

@@ -1,7 +1,7 @@
 import type { IfoodPlanInput } from '@audry/contracts/ifood-plan';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useApiClient } from '../../../app/app-services';
-import { ApiError } from '../../../lib/api-error';
+import { type ApiError, toApiError } from '../../../lib/api-error';
 import { ME_QUERY_KEY } from '../../session/api/me-api';
 import { saveIfoodPlan } from '../api/ifood-plan-api';
 import { storeQueryKey } from '../api/store-api';
@@ -11,11 +11,6 @@ export interface SaveIfoodPlanAction {
   readonly submit: (input: IfoodPlanInput) => void;
   readonly isSaving: boolean;
   readonly error: ApiError | null;
-}
-
-function asApiError(error: Error | null): ApiError | null {
-  if (error === null) return null;
-  return error instanceof ApiError ? error : new ApiError(0, 'UNKNOWN_ERROR');
 }
 
 /**
@@ -40,6 +35,6 @@ export function useSaveIfoodPlan(storeId: string, onSaved: () => void): SaveIfoo
   return {
     submit: (input) => (mutation.isPending ? undefined : mutation.mutate(input)),
     isSaving: mutation.isPending,
-    error: asApiError(mutation.error),
+    error: toApiError(mutation.error),
   };
 }

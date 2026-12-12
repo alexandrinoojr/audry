@@ -1,9 +1,6 @@
 import { screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import {
-  onboardingRedirectTarget,
-  onboardingStepPath,
-} from '../src/features/session/onboarding-step-path';
+import { onboardingRedirectTarget } from '../src/features/session/onboarding-step-path';
 import { messages } from '../src/lib/messages';
 import {
   apiErrorBody,
@@ -76,8 +73,14 @@ describe('onboardingRedirectTarget', () => {
     ['/cadastro/2', 'plan', null],
     ['/minha-loja', 'plan', '/cadastro/2'],
     ['/cadastro/2', 'promotions', null],
-    [onboardingStepPath('promotions'), 'plan', null],
-    ['/minha-loja', 'promotions', onboardingStepPath('promotions')],
+    ['/cadastro/3', 'plan', null],
+    ['/cadastro/3', 'promotions', null],
+    ['/minha-loja', 'promotions', '/cadastro/3'],
+    // Plan 01-13: com o cadastro em aberto, a Início deixa de ser tela de passo.
+    ['/', 'promotions', '/cadastro/3'],
+    ['/', 'plan', '/cadastro/2'],
+    ['/cadastro/3', 'store', '/cadastro/1'],
+    ['/cadastro/3', 'home', '/'],
   ] as const)('%s com %s → %s', (pathname, step, target) => {
     expect(onboardingRedirectTarget(pathname, step)).toBe(target);
   });

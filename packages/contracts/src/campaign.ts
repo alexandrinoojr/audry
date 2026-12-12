@@ -2,7 +2,12 @@ import { z } from 'zod';
 import { DecimalRateSchema } from './decimal-rate';
 
 /** Tipos de promoção (iguais ao CHECK ck_store_campaigns_type do banco, D-04). */
-export const CAMPAIGN_TYPES = ['coupon', 'item_discount', 'free_delivery', 'menu_percentage'] as const;
+export const CAMPAIGN_TYPES = [
+  'coupon',
+  'item_discount',
+  'free_delivery',
+  'menu_percentage',
+] as const;
 
 export type CampaignType = (typeof CAMPAIGN_TYPES)[number];
 

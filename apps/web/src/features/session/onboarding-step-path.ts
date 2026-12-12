@@ -3,12 +3,12 @@ import type { OnboardingStep } from '@audry/contracts/me';
 const ONBOARDING_PATH_PREFIX = '/cadastro/';
 const HOME_PATH = '/';
 
-// Tela de cada passo. O passo 3 (`promotions`, /cadastro/3) nasce na plan 01-13; até lá a sessão
-// que já gravou o plano fica na Início (o resumo da loja já mostra o plano).
+// Tela de cada passo. Com o cadastro em aberto, a Início não é tela de passo: só a conclusão
+// (passo 3) leva a ela.
 const STEP_PATHS: Readonly<Record<OnboardingStep, string>> = {
   store: '/cadastro/1',
   plan: '/cadastro/2',
-  promotions: HOME_PATH,
+  promotions: '/cadastro/3',
   home: HOME_PATH,
 };
 

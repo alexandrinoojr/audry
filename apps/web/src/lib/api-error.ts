@@ -44,3 +44,12 @@ export async function readApiError(response: Response): Promise<ApiError> {
 export function networkError(): ApiError {
   return new ApiError(0, NETWORK_ERROR_CODE);
 }
+
+/**
+ * Erro de uma mutação do TanStack Query como ApiError (o que não é ApiError vira UNKNOWN_ERROR).
+ * Exemplo: const error = toApiError(mutation.error);
+ */
+export function toApiError(error: Error | null): ApiError | null {
+  if (error === null) return null;
+  return error instanceof ApiError ? error : new ApiError(0, UNKNOWN_ERROR_CODE);
+}

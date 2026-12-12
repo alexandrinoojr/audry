@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
 import { Card } from '../../../components/ui/Card';
-import { messages } from '../../../lib/messages';
+import { campaignCountLabel, messages } from '../../../lib/messages';
 import { toPercentLabel } from '../../../lib/percent-format';
 
 export interface StoreSummaryCardProps {
@@ -19,8 +19,8 @@ export const MY_STORE_PLAN_PATH = `${MY_STORE_PATH}#plano`;
 /**
  * Cartão "Sua loja" da Início (D-18): Cidade, Cardápio, Onde vende (selos neutros por canal) e
  * Plano ("Plano Entrega · comissão 23%", ou o selo "Plano a confirmar" com "Informar plano") e o
- * botão "Editar minha loja". Texto longo quebra dentro do cartão, sem rolagem lateral em 320px.
- * A linha de Promoções entra na plan 01-13.
+ * botão "Editar minha loja", mais a linha Promoções ("1 promoção cadastrada"). Texto longo quebra
+ * dentro do cartão, sem rolagem lateral em 320px.
  * Exemplo: <StoreSummaryCard store={store} />
  */
 export function StoreSummaryCard({ store }: StoreSummaryCardProps) {
@@ -40,6 +40,9 @@ export function StoreSummaryCard({ store }: StoreSummaryCardProps) {
           </SummaryRow>
           <SummaryRow label={messages.home.planLabel}>
             <PlanSummary plan={store.ifoodPlan} />
+          </SummaryRow>
+          <SummaryRow label={messages.home.promotionsLabel}>
+            {campaignCountLabel(store.campaignCount)}
           </SummaryRow>
         </dl>
         <div>

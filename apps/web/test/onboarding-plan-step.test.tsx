@@ -22,6 +22,7 @@ const STORE_BODY = {
   channels: { ifood: true, whatsapp: false, counter: false },
   onboardingCompletedAt: null,
   ifoodPlan: null,
+  campaignCount: 0,
 };
 
 function fakeForStep(storeBody: unknown = STORE_BODY): FakeApiFetch {

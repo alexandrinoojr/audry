@@ -28,7 +28,8 @@ function fetchJsonExpression(path) {
   return `fetch(${JSON.stringify(path)}, { credentials: 'same-origin' }).then((r) => r.json())`;
 }
 
-async function chooseDeliveryPlan(page) {
+/** Escolhe "Plano Entrega" e espera a comissão de referência (23) no campo (também usado pelo fluxo `onboarding`). */
+export async function chooseDeliveryPlan(page) {
   await page.click('text=Plano Entrega');
   const expression = `document.querySelector(${JSON.stringify(COMMISSION_INPUT)})?.value === '23'`;
   await page.waitFor(expression, STEP_TIMEOUT_MS, 'comissão de referência 23');
