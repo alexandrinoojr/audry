@@ -21,7 +21,11 @@ Promoção que o iFood paga sozinho não precisa entrar.
 5. Em **Em quais dias vale?**, deixe marcados só os dias da promoção. Todos vêm marcados. Para voltar a marcar todos, toque em **Todos os dias**.
 6. Toque em **Salvar promoção**. A Audry mostra "Promoção salva."
 
-Exemplo: um cupom de R$ 10,00 que vale de segunda a sexta aparece assim: "Cupom de R$ 10,00", com "Seg a sex" embaixo.
+Exemplo: um cupom de R$ 10,00 que vale de segunda a sexta, sem data, aparece assim: "Cupom de R$ 10,00", com "Seg a sex · Sem data definida" embaixo.
+
+No cadastro, depois de salvar, toque em **Concluir cadastro** para ir à tela Início, ou em **Adicionar outra promoção**. A Início mostra quantas promoções você cadastrou.
+
+Você pode ter até 20 promoções valendo ao mesmo tempo. As encerradas não contam.
 
 Mudou de ideia antes de salvar? Toque em **Descartar promoção**.
 
@@ -36,17 +40,19 @@ Se ainda não sabe, toque em **Faço depois**. Você pode cadastrar a qualquer h
 
 Use quando a promoção existiu, mas terminou.
 
-1. Em **Minha loja**, na parte **Promoções**, ache o cartão da promoção.
+1. No passo 3 do cadastro ou em **Minha loja**, na parte **Promoções**, ache o cartão da promoção.
 2. Toque em **Encerrar promoção**.
 3. A Audry grava o fim com a data de hoje e mostra "Promoção encerrada hoje."
 
 A promoção continua na lista. Assim, os pedidos antigos com esse desconto seguem conferidos como certos.
 
+Promoção que ainda não começou não pode ser encerrada. Se ela não vai mais acontecer, use **Remover promoção**.
+
 ## Cadastrou por engano: Remover promoção
 
 Use só quando a promoção nunca existiu, por exemplo, se você cadastrou duas vezes.
 
-1. No cartão da promoção, toque em **Remover promoção**.
+1. No cartão da promoção (no passo 3 ou em **Minha loja**), toque em **Remover promoção**.
 2. Leia o aviso. Se o iFood já descontou essa promoção de pedidos antigos, a Audry pode achar que foi cobrança a mais.
 3. Toque em **Remover promoção** para apagar, ou em **Manter promoção** para desistir.
 
@@ -58,4 +64,4 @@ Na dúvida entre as duas, use **Encerrar promoção**.
 2. Ajuste o que mudou.
 3. Toque em **Salvar promoção**.
 
-Atualizado em 11/12/2026
+Atualizado em 12/12/2026
