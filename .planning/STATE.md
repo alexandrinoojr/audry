@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-13-PLAN.md
-last_updated: "2026-12-12T11:38:51.633Z"
+stopped_at: Completed 01-14-PLAN.md
+last_updated: "2026-12-12T12:17:17.329Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: 2383eb469dada2aea41d21038011641a1217e138
+state_head: ec548f16006f678f59ee336eb9146d8c76478a55
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 13
+  completed_plans: 14
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 14 of 16
+Plan: 15 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -69,6 +69,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P11 | 22 min | 3 tasks | 70 files |
 | Phase 01 P12 | 28min | 3 tasks | 66 files |
 | Phase 01 P13 | 40min | 3 tasks | 73 files |
+| Phase 01 P14 | 34min | 3 tasks | 76 files |
 
 ## Accumulated Context
 
@@ -118,6 +119,10 @@ Recent decisions affecting current work:
 - [Phase 01]: 01-13: Teto de 20 promocoes abertas por loja (422 CAMPAIGN_LIMIT_REACHED); encerradas nao contam; editar so conta ao reabrir
 - [Phase 01]: 01-13: Lista de promocoes de loja alheia responde 404 (nao lista vazia); cadeia loja->promocao com o mesmo 404 para malformado, inexistente e alheio
 - [Phase 01]: 01-13: Conclusao do cadastro idempotente e sem exigir plano nem promocao; STEP_PATHS.promotions = /cadastro/3
+- [Phase 01]: 01-14: PATCH /stores/:storeId/settings (adicao aprovada pelo dono em 2026-12-12) reusa StoreProfileInputSchema .strict, protectedMutation, withUserTx + is_store_member e 404 uniforme; 204
+- [Phase 01]: 01-14: passo 1 com loja criada salva pelo PATCH /settings (fim do 409 ignorado)
+- [Phase 01]: 01-14: rota desconhecida fica dentro da casca (Sair da conta a mao); sem sessao a guarda leva ao login; 404/403 do GET da loja mostram a mesma tela
+- [Phase 01]: 01-14: idor-route-registry varre app.routes com :storeId (minimo 9) e exige 404 NOT_FOUND para outro dono
 
 ### Pending Todos
 
@@ -134,7 +139,6 @@ None yet.
 - [v2]: A homologação do módulo Financeiro do iFood corre em paralelo e destrava IFAPI-01..04; não bloqueia o v1
 - Plan 01-02 install: pinned pnpm 12.29.0 native exe (@pnpm/exe.win32-x64) is blocked by Windows App Control (os error 4551); corepack absent on Node 26. Owner must allow the binary or approve a pin change before pnpm install.
 - Decisão do dono (01-06): o GoTrue aceita o pai imediato do refresh ativo, e o reuso detectado não apaga auth.sessions (o access vale até 15 min). Proposta de migration em is_session_active aguardando a confirmação do esquema de refresh do projeto hospedado; ver deferred-items
-- Decisao do dono (01-12): voltar ao passo 1 com loja criada nao salva edicao (409); criar PATCH /stores/:storeId/settings ou deixar o passo 1 so leitura
 
 ## Deferred Items
 
@@ -146,6 +150,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-12T11:38:51.523Z
-Stopped at: Completed 01-13-PLAN.md
+Last session: 2026-12-12T12:17:03.339Z
+Stopped at: Completed 01-14-PLAN.md
 Resume file: None
