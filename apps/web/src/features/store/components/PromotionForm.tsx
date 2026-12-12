@@ -60,8 +60,9 @@ const NO_ERRORS: PromotionFormErrors = {};
 export function PromotionForm(props: PromotionFormProps) {
   const form = usePromotionForm(props.initialCampaign);
   const refs = useFieldRefs();
-  useServerErrors(props.serverErrors, form.setErrors, refs);
+  // Ao abrir, o foco vai ao tipo (o botão que abriu o formulário sai da tela); erro da API vem depois.
   useEffect(() => refs.campaignType.current?.focus(), [refs]);
+  useServerErrors(props.serverErrors, form.setErrors, refs);
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
     if (props.isSaving) return;
