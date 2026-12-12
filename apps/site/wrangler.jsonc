@@ -1,0 +1,21 @@
+{
+  "$schema": "../api/node_modules/wrangler/config-schema.json",
+  // Landing estática (plan 01-15): Worker só de assets, sem `main` nem código. O `_headers`
+  // (CSP, HSTS e, fora da produção, X-Robots-Tag noindex) e o `robots.txt` saem do build do
+  // Astro com PUBLIC_SITE_ENV. O build e o deploy passam por `node scripts/deploy-dev.mjs`.
+  "name": "audry-site",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./dist"
+  },
+  "env": {
+    "dev": {
+      "name": "audry-site-dev",
+      "workers_dev": true,
+      "preview_urls": false,
+      "assets": {
+        "directory": "./dist"
+      }
+    }
+  }
+}

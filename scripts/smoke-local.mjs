@@ -136,7 +136,7 @@ export function assertAppCsp(csp) {
   }
 }
 
-async function checkAppShell(context, path) {
+export async function checkAppShell(context, path) {
   const response = await fetch(`${context.baseUrl}${path}`, { headers: BROWSER_NAVIGATION });
   assertSmoke(response.status === 200, `GET ${path} = ${response.status}, esperado 200`);
   const contentType = response.headers.get('content-type') ?? '';
@@ -144,7 +144,7 @@ async function checkAppShell(context, path) {
   assertAppCsp(response.headers.get('content-security-policy'));
 }
 
-async function checkHealth(context) {
+export async function checkHealth(context) {
   const response = await fetch(`${context.baseUrl}/api/v1/health`);
   assertSmoke(response.status === 200, `status ${response.status}, esperado 200`);
   assertSmoke(response.headers.get('cache-control') === 'no-store', 'sem Cache-Control no-store');
@@ -152,7 +152,7 @@ async function checkHealth(context) {
   assertSmoke(response.headers.has('strict-transport-security'), 'sem Strict-Transport-Security');
 }
 
-async function checkApiNotFound(context) {
+export async function checkApiNotFound(context) {
   const response = await fetch(`${context.baseUrl}/api/v1/rota-inexistente`);
   assertSmoke(response.status === 404, `status ${response.status}, esperado 404`);
   const contentType = response.headers.get('content-type') ?? '';
@@ -161,7 +161,7 @@ async function checkApiNotFound(context) {
 }
 
 // Plan 01-14: o manifesto do app sai como arquivo estático (não o fallback HTML do SPA).
-async function checkManifest(context) {
+export async function checkManifest(context) {
   const response = await fetch(`${context.baseUrl}/manifest.webmanifest`);
   assertSmoke(response.status === 200, `status ${response.status}, esperado 200`);
   const manifest = JSON.parse(await response.text());

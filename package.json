@@ -22,6 +22,7 @@
     "dev:web": "pnpm --filter @audry/web dev",
     "dev:site": "pnpm --filter @audry/site dev",
     "smoke:local": "node scripts/smoke-local.mjs",
+    "smoke:remote": "node scripts/smoke-remote.mjs",
     "deploy:dev": "node scripts/deploy-dev.mjs"
   },
   "devDependencies": {
