@@ -160,6 +160,17 @@ async function checkApiNotFound(context) {
   assertSmoke(response.headers.get('cache-control') === 'no-store', 'sem Cache-Control no-store');
 }
 
+// Plan 01-14: o manifesto do app sai como arquivo estático (não o fallback HTML do SPA).
+async function checkManifest(context) {
+  const response = await fetch(`${context.baseUrl}/manifest.webmanifest`);
+  assertSmoke(response.status === 200, `status ${response.status}, esperado 200`);
+  const manifest = JSON.parse(await response.text());
+  assertSmoke(
+    manifest.display === 'standalone',
+    `display ${manifest.display}, esperado standalone`,
+  );
+}
+
 async function runBaseChecks(context) {
   await context.check('(a) GET /api/v1/health = 200 com no-store, nosniff e HSTS', () =>
     checkHealth(context),
@@ -172,6 +183,9 @@ async function runBaseChecks(context) {
   );
   await context.check('(d) GET /api/v1/rota-inexistente = 404 JSON com no-store', () =>
     checkApiNotFound(context),
+  );
+  await context.check('(e) GET /manifest.webmanifest = 200 com display standalone', () =>
+    checkManifest(context),
   );
 }
 

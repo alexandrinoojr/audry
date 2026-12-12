@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  Fonte do ícone maskable 512 (UI-SPEC "Ativos de marca"): o rosto do mascote (90% do SVG)
+  cabe no círculo da zona segura de 80% (SVG de 72vh → rosto com ~65% do lado).
+  Cores só do tema café (colorValues: torrado #7A5135 de fundo, leite #FBF7F2 no traço; o
+  apps/web/test/manifest.test.ts confere). Fica fora de public/: só gera os PNG. Mede tudo em vh (o Edge headless
+  não deixa a janela mais estreita que ~500px, mas respeita a altura), então o mesmo HTML serve a
+  qualquer tamanho quadrado (a captura pega o quadrado do canto superior esquerdo). Regerar:
+  node scripts/render-png.mjs apps/web/brand/icon-maskable-source.html apps/web/public/icons/icon-maskable-512.png 512 512
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Audry: ícone maskable</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100vh;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #7A5135;
+      }
+
+      svg {
+        width: 72vh;
+        height: 72vh;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Mascote (arte provisória, a mesma de packages/brand-tokens/assets) em leite sobre torrado. -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#FBF7F2" stroke-width="3" />
+      <circle cx="21" cy="27" r="4" fill="#FBF7F2" />
+      <circle cx="41" cy="26" r="8" fill="none" stroke="#FBF7F2" stroke-width="3" />
+      <circle cx="41" cy="26" r="2.5" fill="#FBF7F2" />
+      <path d="M47 32 L53 38" fill="none" stroke="#FBF7F2" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M21 42 Q31 50 41 42" fill="none" stroke="#FBF7F2" stroke-width="3" stroke-linecap="round" />
+    </svg>
+  </body>
+</html>
