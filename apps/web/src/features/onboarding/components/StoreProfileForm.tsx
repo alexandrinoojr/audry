@@ -6,7 +6,14 @@ import {
   type StoreProfileInput,
   StoreProfileInputSchema,
 } from '@audry/contracts/onboarding';
-import { createRef, type FormEvent, type RefObject, useEffect, useState } from 'react';
+import {
+  createRef,
+  type FormEvent,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useState,
+} from 'react';
 import { Button } from '../../../components/ui/Button';
 import { CheckboxCardGroup } from '../../../components/ui/CheckboxCardGroup';
 import { Field } from '../../../components/ui/Field';
@@ -25,12 +32,16 @@ import {
 } from '../store-profile-validation';
 
 export interface StoreProfileFormProps {
+  /** Rótulo do `primary`: "Continuar para o plano" (passo 1) ou "Salvar dados" (Minha loja). */
+  readonly submitLabel: string;
   readonly isSaving: boolean;
   /** Erros de campo do 422 da API; quando mudam, aparecem e o foco vai ao primeiro. */
   readonly serverErrors: StoreProfileErrors;
   readonly onValidSubmit: (input: StoreProfileInput) => void;
   /** Loja já salva ("Voltar ao passo anterior" do passo 2): o formulário abre preenchido. */
   readonly initialDraft?: StoreProfileDraft;
+  /** Botões `ghost` do rodapé, antes do `primary` (ex.: "Descartar alteração" em Minha loja). */
+  readonly extraActions?: ReactNode;
 }
 
 type DraftValidation =
@@ -67,10 +78,11 @@ function focusFirstInvalid(refs: FieldRefs, errors: StoreProfileErrors): void {
 }
 
 /**
- * Passo 1 do cadastro (UI-SPEC C): nome, cidade, tipo de cardápio e onde vende. Valida no `blur`
+ * Perfil da loja (passo 1 do cadastro, UI-SPEC C, e "Dados da loja" em Minha loja): nome, cidade,
+ * tipo de cardápio e onde vende. Valida no `blur`
  * e no envio (nunca a cada tecla) com o `StoreProfileInputSchema` compartilhado; envio inválido
  * leva o foco ao primeiro campo com erro. O que foi digitado nunca some depois de erro.
- * Exemplo: <StoreProfileForm isSaving={create.isSaving} serverErrors={errors} onValidSubmit={create.submit} />
+ * Exemplo: <StoreProfileForm submitLabel="Continuar para o plano" isSaving={create.isSaving} serverErrors={errors} onValidSubmit={create.submit} />
  */
 export function StoreProfileForm(props: StoreProfileFormProps) {
   const form = useStoreProfileDraft(props.initialDraft ?? EMPTY_STORE_PROFILE);
@@ -89,13 +101,14 @@ export function StoreProfileForm(props: StoreProfileFormProps) {
       <TextFields form={form} refs={refs} isSaving={props.isSaving} />
       <ChoiceFields form={form} refs={refs} />
       <FormActionBar>
+        {props.extraActions}
         <Button
           type="submit"
           isFullWidthOnMobile
           isLoading={props.isSaving}
           loadingLabel={messages.onboarding.saving}
         >
-          {messages.storeStep.submit}
+          {props.submitLabel}
         </Button>
       </FormActionBar>
     </form>

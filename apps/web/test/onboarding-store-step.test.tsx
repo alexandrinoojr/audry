@@ -164,6 +164,28 @@ describe('Passo 1 do cadastro: estados (UI Considerations)', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/cadastro/2'));
   });
 
+  it('voltando com a loja criada, a edição vai pelo PATCH /settings e segue ao passo 2', async () => {
+    const fake = new FakeApiFetch()
+      .on('GET /me', { status: 200, body: meBody('csrf', AFTER_CREATE) })
+      .on(`GET /stores/${TEST_STORE.id}`, { status: 200, body: STORE_SUMMARY_BODY })
+      .on('GET /reference/ifood-plans', { status: 200, body: REFERENCE_PLANS_BODY })
+      .on(`PATCH /stores/${TEST_STORE.id}/settings`, { status: 204 });
+    const { router } = renderApp('/cadastro/1', fake);
+    const name = (await screen.findByDisplayValue(TEST_STORE.name)) as HTMLInputElement;
+    fireEvent.change(name, { target: { value: 'Burger do Bairro' } });
+    fireEvent.click(submitButton());
+
+    await waitFor(() => expect(router.state.location.pathname).toBe('/cadastro/2'));
+    const patch = fake.calls.find((call) => call.method === 'PATCH');
+    expect(patch?.body).toEqual({
+      name: 'Burger do Bairro',
+      city: 'Campinas',
+      menuType: 'burger',
+      channels: { ifood: true, whatsapp: false, counter: false },
+    });
+    expect(fake.count('POST /onboarding')).toBe(0);
+  });
+
   it('cabeçalho do cadastro tem "Sair da conta", que encerra a sessão (CONTA-05)', async () => {
     const fake = fakeForStep().on('POST /auth/logout', { status: 204 });
     const { router } = await openStep(fake);

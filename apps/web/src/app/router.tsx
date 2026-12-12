@@ -9,6 +9,7 @@ import { OnboardingPromotionsStep } from '../features/onboarding/containers/Onbo
 import { OnboardingStoreStep } from '../features/onboarding/containers/OnboardingStoreStep';
 import { OnboardingRedirect } from '../features/session/containers/OnboardingRedirect';
 import { RequireSession } from '../features/session/containers/RequireSession';
+import { MyStorePage } from '../features/store/containers/MyStorePage';
 import { helpArticleUrl } from '../lib/help-articles';
 import { messages } from '../lib/messages';
 
@@ -38,6 +39,7 @@ export const APP_ROUTES: RouteObject[] = [
             element: <AppShell />,
             children: [
               { index: true, element: <HomePage />, handle: HOME_HANDLE },
+              { path: 'minha-loja', element: <MyStorePage />, handle: HOME_HANDLE },
             ],
           },
           { path: 'cadastro/1', element: <OnboardingStoreStep /> },

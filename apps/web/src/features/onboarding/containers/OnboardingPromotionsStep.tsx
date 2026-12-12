@@ -12,9 +12,12 @@ import { useDocumentTitle } from '../../../lib/use-document-title';
 import { useFocusOnMount } from '../../../lib/use-focus-on-mount';
 import { useMe } from '../../session/hooks/use-me';
 import { onboardingStepPath } from '../../session/onboarding-step-path';
-import { PromotionForm } from '../../store/components/PromotionForm';
 import { PromotionList } from '../../store/components/PromotionList';
-import { RemovePromotionDialog } from '../../store/components/RemovePromotionDialog';
+import {
+  PromotionEditorPanel,
+  PromotionNotices,
+  PromotionRemoval,
+} from '../../store/components/PromotionPanels';
 import {
   type PromotionManager,
   usePromotionManager,
@@ -79,44 +82,7 @@ function PromotionsStepBody({ storeId }: { readonly storeId: string }) {
       ) : (
         <PromotionEditorPanel promotions={promotions} />
       )}
-      {promotions.removal === null ? null : (
-        <RemovePromotionDialog
-          campaign={promotions.removal}
-          isRemoving={promotions.isRemoving}
-          errorMessage={promotions.removeFailure}
-          onConfirm={promotions.confirmRemove}
-          onCancel={promotions.cancelRemove}
-        />
-      )}
-    </>
-  );
-}
-
-// Sucesso em Alert neutro (verde só para dinheiro); erro de encerrar em Alert de erro.
-function PromotionNotices({ promotions }: { readonly promotions: PromotionManager }) {
-  return (
-    <>
-      {promotions.notice === null ? null : <Alert tone="success">{promotions.notice}</Alert>}
-      {promotions.endFailure === null ? null : <Alert tone="error">{promotions.endFailure}</Alert>}
-    </>
-  );
-}
-
-function PromotionEditorPanel({ promotions }: { readonly promotions: PromotionManager }) {
-  const campaign = promotions.editor?.campaign ?? null;
-  return (
-    <>
-      {promotions.saveFailure === null ? null : (
-        <Alert tone="error">{promotions.saveFailure}</Alert>
-      )}
-      <PromotionForm
-        key={campaign?.id ?? 'new'}
-        initialCampaign={campaign}
-        isSaving={promotions.isSaving}
-        serverErrors={promotions.serverErrors}
-        onSubmit={promotions.submit}
-        onDiscard={promotions.closeEditor}
-      />
+      <PromotionRemoval promotions={promotions} />
     </>
   );
 }

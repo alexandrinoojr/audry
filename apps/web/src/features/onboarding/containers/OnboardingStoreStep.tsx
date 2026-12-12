@@ -1,60 +1,57 @@
-import type { StoreSummary } from '@audry/contracts/store';
 import { type ReactNode, useMemo } from 'react';
+import { useNavigate } from 'react-router';
 import { Alert } from '../../../components/ui/Alert';
 import { HelpLink } from '../../../components/ui/HelpLink';
 import { ProgressSteps } from '../../../components/ui/ProgressSteps';
 import { Skeleton } from '../../../components/ui/Skeleton';
-import type { ApiError } from '../../../lib/api-error';
 import { helpArticleUrl } from '../../../lib/help-articles';
 import { messages } from '../../../lib/messages';
-import { saveFailureMessage } from '../../../lib/save-error-message';
 import { useDocumentTitle } from '../../../lib/use-document-title';
 import { useFocusOnMount } from '../../../lib/use-focus-on-mount';
 import { useMe } from '../../session/hooks/use-me';
+import { onboardingStepPath } from '../../session/onboarding-step-path';
+import { useSaveStoreProfile } from '../../store/hooks/use-save-store-profile';
 import { useStore } from '../../store/hooks/use-store';
 import { OnboardingHeader } from '../components/OnboardingHeader';
 import { StoreProfileForm } from '../components/StoreProfileForm';
 import { useCreateStore } from '../hooks/use-create-store';
 import {
+  draftFromStore,
   EMPTY_STORE_PROFILE,
-  errorsFromFieldPaths,
-  firstInvalidField,
   type StoreProfileDraft,
-  type StoreProfileErrors,
+  saveErrorMessage,
+  serverFieldErrors,
 } from '../store-profile-validation';
 
-const NO_ERRORS: StoreProfileErrors = {};
 const { stepNames } = messages.onboarding;
 const STEP_NAMES = [stepNames.store, stepNames.plan, stepNames.promotions] as const;
 const STEP_LABEL = messages.onboarding.progress(1, stepNames.store);
 
-/** Erros de campo do 422 (D-02: a regra real é do Zod da API); outro erro não tem campo. */
-export function serverFieldErrors(error: ApiError | null): StoreProfileErrors {
-  if (error === null || error.status !== 422) return NO_ERRORS;
-  return errorsFromFieldPaths(Object.keys(error.fields));
-}
-
-/** Frase do `Alert` de erro do servidor, ou null quando o erro já apareceu num campo. */
-export function saveErrorMessage(error: ApiError | null): string | null {
-  return saveFailureMessage(error, firstInvalidField(serverFieldErrors(error)) !== null);
-}
-
-/** Rascunho do passo 1 a partir da loja salva. Exemplo: draftFromStore(summary).menuType === 'burger' */
-export function draftFromStore(store: StoreSummary): StoreProfileDraft {
-  return { name: store.name, city: store.city, menuType: store.menuType, channels: store.channels };
+/**
+ * Envio do passo 1: sem loja, cria perfil, loja e vínculo (`POST /api/v1/onboarding`); voltando do
+ * passo 2 com a loja já criada, grava a edição (`PATCH /stores/:storeId/settings`, decisão do dono
+ * em 2026-12-12) em vez de cair no 409. Nos dois casos segue para o passo 2.
+ * Exemplo: const action = useStoreStepAction(); action.submit(input)
+ */
+export function useStoreStepAction() {
+  const navigate = useNavigate();
+  const storeId = useMe().data?.store?.id ?? null;
+  const create = useCreateStore();
+  const update = useSaveStoreProfile(storeId, () => void navigate(onboardingStepPath('plan')));
+  return storeId === null ? create : update;
 }
 
 /**
  * Tela `/cadastro/1` (CONTA-06, D-01): "Conte sobre a sua loja". O título recebe o foco ao abrir;
- * o envio cria perfil, loja e vínculo (`POST /api/v1/onboarding`) e leva ao próximo passo.
+ * o envio grava a loja (`useStoreStepAction`) e leva ao próximo passo.
  * Exemplo: { path: 'cadastro/1', element: <OnboardingStoreStep /> }
  */
 export function OnboardingStoreStep() {
   useDocumentTitle(messages.storeStep.documentTitle);
   const headingRef = useFocusOnMount<HTMLHeadingElement>();
-  const create = useCreateStore();
-  const fieldErrors = useMemo(() => serverFieldErrors(create.error), [create.error]);
-  const alertMessage = saveErrorMessage(create.error);
+  const action = useStoreStepAction();
+  const fieldErrors = useMemo(() => serverFieldErrors(action.error), [action.error]);
+  const alertMessage = saveErrorMessage(action.error);
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 pt-8 md:pb-8">
       <OnboardingHeader />
@@ -73,9 +70,10 @@ export function OnboardingStoreStep() {
         <SavedStoreGate>
           {(initialDraft) => (
             <StoreProfileForm
-              isSaving={create.isSaving}
+              submitLabel={messages.storeStep.submit}
+              isSaving={action.isSaving}
               serverErrors={fieldErrors}
-              onValidSubmit={create.submit}
+              onValidSubmit={action.submit}
               initialDraft={initialDraft}
             />
           )}
@@ -86,7 +84,7 @@ export function OnboardingStoreStep() {
 }
 
 // Voltando do passo 2 a loja já existe: espera o resumo e abre o formulário preenchido (o envio
-// cai no 409 STORE_ALREADY_EXISTS e segue ao próximo passo). Sem loja, abre vazio na hora.
+// grava a edição pelo PATCH). Sem loja, abre vazio na hora.
 function SavedStoreGate(props: {
   readonly children: (initialDraft: StoreProfileDraft) => ReactNode;
 }) {

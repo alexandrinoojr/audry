@@ -1,4 +1,5 @@
 import type { CampaignDiscount, CampaignView } from '@audry/contracts/campaign';
+import { formatCalendarDate } from './calendar-date-format';
 import { messages } from './messages';
 import { formatCents } from './money-format';
 import { toPercentLabel } from './percent-format';
@@ -6,8 +7,6 @@ import { toPercentLabel } from './percent-format';
 // Semana do dono começa na segunda: "seg a sex", "sáb e dom" (0 = domingo fica por último).
 const DISPLAY_WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0] as const;
 const MIN_RUN_FOR_RANGE = 3;
-// Data do calendário (AAAA-MM-DD) não tem fuso: formata em UTC para não andar um dia.
-const DATE_FORMAT = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' });
 const { promotionSummary } = messages;
 
 /**
@@ -73,14 +72,10 @@ function discountLabel(discount: CampaignDiscount | null): string {
 function periodLabel(campaign: Pick<CampaignView, 'startDate' | 'endDate'>): string | null {
   const { startDate, endDate } = campaign;
   if (startDate !== null && endDate !== null) {
-    return promotionSummary.between(formatDate(startDate), formatDate(endDate));
+    return promotionSummary.between(formatCalendarDate(startDate), formatCalendarDate(endDate));
   }
-  if (endDate !== null) return promotionSummary.until(formatDate(endDate));
-  return startDate === null ? null : promotionSummary.from(formatDate(startDate));
-}
-
-function formatDate(isoDate: string): string {
-  return DATE_FORMAT.format(new Date(`${isoDate}T00:00:00Z`));
+  if (endDate !== null) return promotionSummary.until(formatCalendarDate(endDate));
+  return startDate === null ? null : promotionSummary.from(formatCalendarDate(startDate));
 }
 
 function isContiguousRun(ordered: readonly number[]): boolean {

@@ -5,10 +5,8 @@ import { Alert } from '../../../components/ui/Alert';
 import { Button } from '../../../components/ui/Button';
 import { HelpLink } from '../../../components/ui/HelpLink';
 import { ProgressSteps } from '../../../components/ui/ProgressSteps';
-import type { ApiError } from '../../../lib/api-error';
 import { helpArticleUrl } from '../../../lib/help-articles';
 import { messages } from '../../../lib/messages';
-import { saveFailureMessage } from '../../../lib/save-error-message';
 import { useDocumentTitle } from '../../../lib/use-document-title';
 import { useFocusOnMount } from '../../../lib/use-focus-on-mount';
 import { useMe } from '../../session/hooks/use-me';
@@ -16,30 +14,13 @@ import { onboardingStepPath } from '../../session/onboarding-step-path';
 import { PlanForm, PlanFormSkeleton } from '../../store/components/PlanForm';
 import { useSaveIfoodPlan } from '../../store/hooks/use-save-ifood-plan';
 import { useStore } from '../../store/hooks/use-store';
-import {
-  firstInvalidPlanField,
-  type PlanFormErrors,
-  type PlanFormOutcome,
-  planErrorsFromFieldPaths,
-} from '../../store/plan-form-draft';
+import { openPlanArticle, planSaveFailure, planServerErrors } from '../../store/plan-editing';
+import type { PlanFormOutcome } from '../../store/plan-form-draft';
 import { OnboardingHeader } from '../components/OnboardingHeader';
 
-const NO_ERRORS: PlanFormErrors = {};
 const { stepNames } = messages.onboarding;
 const STEP_NAMES = [stepNames.store, stepNames.plan, stepNames.promotions] as const;
 const STEP_LABEL = messages.onboarding.progress(2, stepNames.plan);
-
-/** Erros de campo do 422 da API; outro erro não tem campo. */
-export function planServerErrors(error: ApiError | null): PlanFormErrors {
-  if (error === null || error.status !== 422) return NO_ERRORS;
-  return planErrorsFromFieldPaths(Object.keys(error.fields));
-}
-
-// D-08: o artigo 2 ("onde achar seu plano no Portal") abre em nova aba, sem dar à aba nova acesso
-// a esta (noopener) nem mandar o endereço do app (noreferrer).
-function openPlanArticle(): void {
-  window.open(helpArticleUrl('plano-do-ifood'), '_blank', 'noopener,noreferrer');
-}
 
 /**
  * Tela `/cadastro/2` (CONTA-07, D-03, D-06 a D-08): "Qual é o seu plano no iFood?". Gravar o plano
@@ -84,7 +65,7 @@ function PlanStepForm(props: {
   const goToPromotions = goTo(onboardingStepPath('promotions'));
   const save = useSaveIfoodPlan(props.storeId, goToPromotions);
   const fieldErrors = useMemo(() => planServerErrors(save.error), [save.error]);
-  const alertMessage = saveFailureMessage(save.error, firstInvalidPlanField(fieldErrors) !== null);
+  const alertMessage = planSaveFailure(save.error);
   function handleSubmit(outcome: PlanFormOutcome): void {
     if (outcome.kind === 'unknown') goToPromotions();
     else save.submit(outcome.input);

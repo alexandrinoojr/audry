@@ -1,5 +1,8 @@
 import type { MenuType, StoreChannels } from '@audry/contracts/onboarding';
+import type { StoreSummary } from '@audry/contracts/store';
+import type { ApiError } from '../../lib/api-error';
 import { messages } from '../../lib/messages';
+import { saveFailureMessage } from '../../lib/save-error-message';
 
 /** Campos do passo 1, na ordem da tela (a ordem decide qual recebe o foco primeiro). */
 export const STORE_PROFILE_FIELDS = ['name', 'city', 'menuType', 'channels'] as const;
@@ -52,4 +55,22 @@ export function firstInvalidField(errors: StoreProfileErrors): StoreProfileField
 export function withoutError(errors: StoreProfileErrors, field: StoreProfileField) {
   const { [field]: _removed, ...rest } = errors;
   return rest;
+}
+
+const NO_ERRORS: StoreProfileErrors = {};
+
+/** Erros de campo do 422 (D-02: a regra real é do Zod da API); outro erro não tem campo. */
+export function serverFieldErrors(error: ApiError | null): StoreProfileErrors {
+  if (error === null || error.status !== 422) return NO_ERRORS;
+  return errorsFromFieldPaths(Object.keys(error.fields));
+}
+
+/** Frase do `Alert` de erro do servidor, ou null quando o erro já apareceu num campo. */
+export function saveErrorMessage(error: ApiError | null): string | null {
+  return saveFailureMessage(error, firstInvalidField(serverFieldErrors(error)) !== null);
+}
+
+/** Rascunho do formulário a partir da loja salva. Exemplo: draftFromStore(summary).menuType === 'burger' */
+export function draftFromStore(store: StoreSummary): StoreProfileDraft {
+  return { name: store.name, city: store.city, menuType: store.menuType, channels: store.channels };
 }

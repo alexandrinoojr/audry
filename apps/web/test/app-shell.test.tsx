@@ -87,6 +87,15 @@ describe('AppShell: celular (TopBar + TabBar, D-19)', () => {
     expect(home.className).toContain('min-w-16');
   });
 
+  it('tocar em Minha loja leva a /minha-loja e acende a aba', async () => {
+    const { router } = await openShell();
+    fireEvent.click(within(tabBar()).getByRole('link', { name: messages.shell.myStore }));
+
+    await waitFor(() => expect(router.state.location.pathname).toBe('/minha-loja'));
+    const myStore = within(tabBar()).getByRole('link', { name: messages.shell.myStore });
+    expect(myStore.getAttribute('aria-current')).toBe('page');
+  });
+
   it('a folha "Sua conta" mostra nome, e-mail e sai da conta', async () => {
     const fake = shellFake({ fullName: 'Ana Souza' }).on('POST /auth/logout', { status: 204 });
     const { router } = await openShell('/', fake);
@@ -115,6 +124,15 @@ describe('AppShell: celular (TopBar + TabBar, D-19)', () => {
     expect(router.state.location.pathname).toBe('/');
   });
 
+  it('o formulário dentro da casca para logo acima da TabBar (bottom-tabbar)', async () => {
+    await openShell('/minha-loja');
+    fireEvent.click(await screen.findByRole('button', { name: messages.myStore.editProfile }));
+    const save = screen.getByRole('button', { name: messages.myStore.saveProfile });
+    const bar = save.closest('.sticky') as HTMLElement;
+
+    expect(bar.className).toContain('bottom-tabbar');
+    expect(bar.className).not.toContain('bottom-0');
+  });
 });
 
 describe('AppShell: tablet+ (SideMenu, D-19)', () => {

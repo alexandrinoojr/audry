@@ -11,6 +11,8 @@ export interface SaveIfoodPlanAction {
   readonly submit: (input: IfoodPlanInput) => void;
   readonly isSaving: boolean;
   readonly error: ApiError | null;
+  /** Esquece o erro do último envio (ao abrir a edição de novo). */
+  readonly reset: () => void;
 }
 
 /**
@@ -36,5 +38,6 @@ export function useSaveIfoodPlan(storeId: string, onSaved: () => void): SaveIfoo
     submit: (input) => (mutation.isPending ? undefined : mutation.mutate(input)),
     isSaving: mutation.isPending,
     error: toApiError(mutation.error),
+    reset: mutation.reset,
   };
 }
