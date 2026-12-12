@@ -1,6 +1,7 @@
 import type { StoreSummary } from '@audry/contracts/store';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useLocation } from 'react-router';
+import { StoreAccessError, storeAccessErrorKind } from '../../../app/errors/store-access-error';
 import { Card } from '../../../components/ui/Card';
 import { LoadFailedAlert } from '../../../components/ui/LoadFailedAlert';
 import { PageHeader } from '../../../components/ui/PageHeader';
@@ -17,7 +18,8 @@ import { useStore } from '../hooks/use-store';
 /**
  * Tela `/minha-loja` (CONTA-07, CONTA-08, UI-SPEC E): "Minha loja" com os dados da loja (editáveis,
  * decisão do dono em 2026-12-12), a seção "Plano do iFood" (`#plano`, ponto focal) e a seção
- * "Promoções". Carregando mostra o esqueleto; erro mostra o Alert com "Tentar de novo". Aberta por
+ * "Promoções". Carregando mostra o esqueleto; erro mostra o Alert com "Tentar de novo" (404 e 403
+ * da loja mostram a tela de erro própria, sem revelar se o id existe). Aberta por
  * `/minha-loja#plano`, o foco vai ao título da seção do plano.
  * Exemplo: { path: 'minha-loja', element: <MyStorePage />, handle: { help } }
  */
@@ -26,6 +28,8 @@ export function MyStorePage() {
   const headingRef = useFocusOnMount<HTMLHeadingElement>();
   const isPlanAnchor = useLocation().hash === `#${PLAN_SECTION_ID}`;
   const store = useStore(useMe().data?.store?.id ?? null);
+  const accessError = storeAccessErrorKind(store.error);
+  if (accessError !== null) return <StoreAccessError kind={accessError} />;
   return (
     <>
       <PageHeader title={messages.myStore.title} headingRef={headingRef} />

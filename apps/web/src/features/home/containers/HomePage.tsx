@@ -1,5 +1,6 @@
 import type { StoreSummary } from '@audry/contracts/store';
 import type { UseQueryResult } from '@tanstack/react-query';
+import { StoreAccessError, storeAccessErrorKind } from '../../../app/errors/store-access-error';
 import { Card } from '../../../components/ui/Card';
 import { LoadFailedAlert } from '../../../components/ui/LoadFailedAlert';
 import { PageHeader } from '../../../components/ui/PageHeader';
@@ -22,6 +23,8 @@ export function HomePage() {
   useDocumentTitle(messages.home.documentTitle);
   const me = useMe();
   const store = useStore(me.data?.store?.id ?? null);
+  const accessError = storeAccessErrorKind(store.error);
+  if (accessError !== null) return <StoreAccessError kind={accessError} />;
   return (
     <>
       <HomeIntro storeName={store.data?.name ?? me.data?.store?.name ?? ''} />

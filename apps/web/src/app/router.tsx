@@ -12,6 +12,11 @@ import { RequireSession } from '../features/session/containers/RequireSession';
 import { MyStorePage } from '../features/store/containers/MyStorePage';
 import { helpArticleUrl } from '../lib/help-articles';
 import { messages } from '../lib/messages';
+import { NotFoundPage } from './errors/NotFoundPage';
+import { RouteErrorBoundary } from './errors/RouteErrorBoundary';
+
+// Erro dentro de uma tela da casca fica no conteúdo (o menu continua); fora dela, tela inteira.
+const ROUTE_ERROR = <RouteErrorBoundary />;
 
 // "?" das telas da casca (TopBar no celular, cabeçalho da página a partir de 768px).
 const HOME_HANDLE: AppRouteHandle = {
@@ -26,11 +31,12 @@ const HOME_HANDLE: AppRouteHandle = {
  * Exemplo nos testes: createMemoryRouter(APP_ROUTES, { initialEntries: ['/entrar'] })
  */
 export const APP_ROUTES: RouteObject[] = [
-  { path: '/entrar', element: <LoginPage /> },
-  { path: '/entrar/confirmar', element: <ConfirmMagicLinkPage /> },
+  { path: '/entrar', element: <LoginPage />, errorElement: ROUTE_ERROR },
+  { path: '/entrar/confirmar', element: <ConfirmMagicLinkPage />, errorElement: ROUTE_ERROR },
   {
     path: '/',
     element: <RequireSession />,
+    errorElement: ROUTE_ERROR,
     children: [
       {
         element: <OnboardingRedirect />,
@@ -38,8 +44,18 @@ export const APP_ROUTES: RouteObject[] = [
           {
             element: <AppShell />,
             children: [
-              { index: true, element: <HomePage />, handle: HOME_HANDLE },
-              { path: 'minha-loja', element: <MyStorePage />, handle: HOME_HANDLE },
+              {
+                index: true,
+                element: <HomePage />,
+                handle: HOME_HANDLE,
+                errorElement: ROUTE_ERROR,
+              },
+              {
+                path: 'minha-loja',
+                element: <MyStorePage />,
+                handle: HOME_HANDLE,
+                errorElement: ROUTE_ERROR,
+              },
             ],
           },
           { path: 'cadastro/1', element: <OnboardingStoreStep /> },
@@ -49,6 +65,8 @@ export const APP_ROUTES: RouteObject[] = [
       },
     ],
   },
+  // Rota desconhecida (logado ou não): a mesma tela da loja de outra pessoa (T-01-48).
+  { path: '*', element: <NotFoundPage /> },
 ];
 
 /** Router do navegador. Exemplo: const router = createAppRouter(); router.navigate('/entrar') */
