@@ -4,10 +4,10 @@ current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
 stopped_at: Completed 01-14-PLAN.md
-last_updated: "2026-12-12T12:17:17.329Z"
+last_updated: "2026-12-13T22:52:39.397Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: ec548f16006f678f59ee336eb9146d8c76478a55
+state_head: 3a44ae1a2f11fd8d0979450d8d486008099e86b4
 progress:
   total_phases: 10
   completed_phases: 0
@@ -123,6 +123,7 @@ Recent decisions affecting current work:
 - [Phase 01]: 01-14: passo 1 com loja criada salva pelo PATCH /settings (fim do 409 ignorado)
 - [Phase 01]: 01-14: rota desconhecida fica dentro da casca (Sair da conta a mao); sem sessao a guarda leva ao login; 404/403 do GET da loja mostram a mesma tela
 - [Phase 01]: 01-14: idor-route-registry varre app.routes com :storeId (minimo 9) e exige 404 NOT_FOUND para outro dono
+- [Phase 01]: FUND-02 proven: first push of development to GitHub, all 6 CI jobs green (run 49174917950)
 
 ### Pending Todos
 
