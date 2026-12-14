@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -29,6 +29,12 @@ const LINK_TARGET_PATTERN = /\]\(([^)\s]+)[^)]*\)|(https?:\/\/[^\s)>]+)/g;
 const IMAGE_PATTERN = /!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g;
 const ABSOLUTE_URL_PATTERN = /^(?:[a-z][a-z0-9+.-]*:)?\/\//i;
 
+// Prints do manual (plan 01-16): PNG de celular, 390 px de largura, até 300 KB, sempre em img/.
+const IMAGE_DIR_PREFIX = 'img/';
+const PRINT_WIDTH_PX = 390;
+const MAX_IMAGE_BYTES = 300 * 1024;
+const PNG_SIGNATURE = '89504e470d0a1a0a';
+
 function readArticle(slug: string): string {
   return readFileSync(join(MANUAL_DIR, `${slug}.md`), 'utf8');
 }
@@ -55,6 +61,27 @@ function isAllowedLink(target: string): boolean {
   if (!ABSOLUTE_URL_PATTERN.test(target)) return true;
   const parsed = URL.parse(target.startsWith('//') ? `https:${target}` : target);
   return parsed !== null && ALLOWED_LINK_HOSTS.has(parsed.host);
+}
+
+interface ArticleImage {
+  readonly altText: string;
+  readonly path: string;
+}
+
+function articleImages(markdown: string): ArticleImage[] {
+  return [...markdown.matchAll(IMAGE_PATTERN)].map((match) => ({
+    altText: (match[1] ?? '').trim(),
+    path: match[2] ?? '',
+  }));
+}
+
+/**
+ * Largura de um PNG lida do cabeçalho IHDR (bytes 16 a 19), ou null se não for PNG.
+ * Exemplo: readPngWidth(readFileSync('docs/manual/img/01-entrar.png')) === 390
+ */
+function readPngWidth(bytes: Buffer): number | null {
+  if (bytes.subarray(0, 8).toString('hex') !== PNG_SIGNATURE) return null;
+  return bytes.readUInt32BE(16);
 }
 
 function lastNonEmptyLine(markdown: string): string {
@@ -109,10 +136,23 @@ describe('manual do usuário: artigos publicados', () => {
       expect(externalLinks).toEqual([]);
     });
 
-    it('toda imagem tem texto alternativo e aponta para um arquivo que existe', () => {
-      for (const [, altText, imagePath] of readArticle(slug).matchAll(IMAGE_PATTERN)) {
-        expect(altText?.trim()).not.toBe('');
-        expect(existsSync(join(MANUAL_DIR, imagePath ?? ''))).toBe(true);
+    it('toda imagem tem texto alternativo e aponta para um arquivo que existe em img/', () => {
+      for (const image of articleImages(readArticle(slug))) {
+        expect(image.altText).not.toBe('');
+        expect(image.path.startsWith(IMAGE_DIR_PREFIX), image.path).toBe(true);
+        expect(existsSync(join(MANUAL_DIR, image.path)), image.path).toBe(true);
+      }
+    });
+
+    it('tem pelo menos um print', () => {
+      expect(articleImages(readArticle(slug)).length).toBeGreaterThan(0);
+    });
+
+    it('cada print é PNG de 390 px de largura e até 300 KB', () => {
+      for (const image of articleImages(readArticle(slug))) {
+        const imagePath = join(MANUAL_DIR, image.path);
+        expect(statSync(imagePath).size, image.path).toBeLessThanOrEqual(MAX_IMAGE_BYTES);
+        expect(readPngWidth(readFileSync(imagePath)), image.path).toBe(PRINT_WIDTH_PX);
       }
     });
   });
@@ -145,6 +185,20 @@ describe('manual do usuário: guardas do próprio teste', () => {
     expect('ligue (11) 91234-5678').toMatch(PHONE_PATTERN);
     expect('Atualizado em 11/12/2026').not.toMatch(PHONE_PATTERN);
     expect(emailDomains('dono@gmail.com e voce@example.com')).toEqual(['gmail.com', 'example.com']);
+  });
+
+  it('readPngWidth lê a largura do cabeçalho e recusa o que não é PNG', () => {
+    const header = Buffer.alloc(24);
+    Buffer.from(PNG_SIGNATURE, 'hex').copy(header);
+    header.writeUInt32BE(390, 16);
+    expect(readPngWidth(header)).toBe(390);
+    expect(readPngWidth(Buffer.from('GIF89a-nao-e-png-0000000'))).toBeNull();
+  });
+
+  it('articleImages separa texto alternativo e caminho', () => {
+    expect(articleImages('a ![Tela de entrada](img/01-entrar.png) b')).toEqual([
+      { altText: 'Tela de entrada', path: 'img/01-entrar.png' },
+    ]);
   });
 
   it('só links relativos passam enquanto não há domínio próprio', () => {

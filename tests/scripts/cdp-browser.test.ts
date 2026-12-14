@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildFindElementExpression,
   buildLaunchArgs,
+  buildViewportParams,
   parseDevToolsUrl,
 } from '../../scripts/lib/cdp-browser.mjs';
 
@@ -32,5 +33,15 @@ describe('cdp-browser: partes puras do driver', () => {
 
     expect(expression).toContain("querySelectorAll('button, a, h1, h2, label')");
     expect(expression).toContain('"Entrar com o código"');
+  });
+
+  it('buildViewportParams usa escala 1 e liga o modo celular só abaixo de 768 px', () => {
+    expect(buildViewportParams(390, 844)).toEqual({
+      width: 390,
+      height: 844,
+      deviceScaleFactor: 1,
+      mobile: true,
+    });
+    expect(buildViewportParams(1280, 800).mobile).toBe(false);
   });
 });

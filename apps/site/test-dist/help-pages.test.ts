@@ -31,6 +31,20 @@ function loadHelpPage(slug: string): Document {
   return new DOMParser().parseFromString(readFileSync(pagePath, 'utf8'), 'text/html');
 }
 
+function countMarkdownImages(slug: string): number {
+  const markdown = readFileSync(join(MANUAL_DIR, `${slug}.md`), 'utf8');
+  return [...markdown.matchAll(/!\[[^\]]*\]\([^)\s]+\)/g)].length;
+}
+
+/**
+ * Caminho no dist do `src` de uma imagem da página (absoluto do site, sem query).
+ * Exemplo: distAssetPath('/_astro/01-entrar.abc123.png') → dist/_astro/01-entrar.abc123.png
+ */
+function distAssetPath(src: string): string {
+  if (!src.startsWith('/')) throw new Error(`src de imagem fora do site: "${src}", esperado /...`);
+  return join(DIST_DIR, src.split('?')[0] ?? '');
+}
+
 function visibleText(node: Element): string {
   return (node.textContent ?? '').replace(/\s+/g, ' ').trim();
 }
@@ -55,6 +69,18 @@ describe('páginas de ajuda geradas (dist/ajuda)', () => {
       const description = page.querySelector('meta[name="description"]')?.getAttribute('content');
       expect(description?.length ?? 0).toBeGreaterThan(0);
       expect(description?.length ?? 0).toBeLessThanOrEqual(155);
+    });
+
+    it('cada print do artigo vira <img> com alt e o arquivo existe no dist', () => {
+      const markdownImages = countMarkdownImages(slug);
+      const images = [...loadHelpPage(slug).querySelectorAll('main img, article img')];
+      expect(images).toHaveLength(markdownImages);
+      for (const image of images) {
+        expect(image.getAttribute('alt')?.trim() ?? '').not.toBe('');
+        expect(existsSync(distAssetPath(image.getAttribute('src') ?? '')), image.outerHTML).toBe(
+          true,
+        );
+      }
     });
 
     it('o cabeçalho tem o "Entrar" para /entrar do app', () => {
