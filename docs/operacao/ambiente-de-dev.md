@@ -106,6 +106,7 @@ Com o `wrangler` logado e os passos acima feitos, na raiz do repositório:
 1. `node scripts/deploy-dev.mjs --check`: confere que o `env.dev` não tem mais valor de exemplo (não publica nada).
 2. `pnpm deploy:dev`: builda o app e o site e publica os dois Workers (`audry-dev` e `audry-site-dev`).
 3. `pnpm smoke:remote --from-config`: confere CSP, HSTS, `no-store`, o redirecionamento do Google e o `noindex` do site.
+4. Sempre que entrar uma migration nova em `supabase/migrations/` (por exemplo a `20261213120000`, que encerra a sessão quando o reuso do refresh é detectado), rode `pnpm exec supabase db push --remote --yes` na raiz para aplicá-la no `audry-dev`.
 
 ### 10. Máquina local
 

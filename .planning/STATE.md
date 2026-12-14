@@ -4,15 +4,15 @@ current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
 stopped_at: Completed 01-15-PLAN.md
-last_updated: "2026-12-14T00:14:21.361Z"
+last_updated: "2026-12-14T00:42:48.582Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: 97e0072edf78a2c6d434efdd13bcad5b75d6cbcb
+state_head: f6f9e12ad62f9fa1b436d76b89125ac5e92584ba
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 15
+  completed_plans: 16
   percent: 0
 ---
 
@@ -128,6 +128,7 @@ Recent decisions affecting current work:
 - [Phase 01]: 01-15: dev publicado em dois Workers workers.dev (audry-dev app + API, audry-site-dev só assets) ligados ao Supabase audry-dev; deploy travado contra alvos de exemplo
 - [Phase 01]: 01-15: Hyperdrive do audry-dev pelo session pooler (porta 5432, usuário audry_app.<ref>), cache desligado
 - [Phase 01]: 01-15 (dono): sem SMTP próprio o Supabase hospedado não aceita modelos de e-mail; dev testado só com Google, SMTP próprio antes do lançamento
+- [Phase 01]: Refresh reuse (owner, 13/12/2026): private.is_session_active also requires a non-revoked auth.refresh_tokens row (migration 20261213120000); GoTrue reuse detection now kills the issued access at once. Hosted audry-dev uses the old refresh scheme (count(refresh_token_hmac_key)=0); a switch to the new scheme would refuse every session
 
 ### Pending Todos
 
@@ -143,7 +144,6 @@ None yet.
 - [Phase 9]: Os artigos 6 (API do iFood) e 12 (avisos) descrevem recursos que chegam depois; saem como versão "em breve" e o 12 é completado na Fase 10
 - [v2]: A homologação do módulo Financeiro do iFood corre em paralelo e destrava IFAPI-01..04; não bloqueia o v1
 - Plan 01-02 install: pinned pnpm 12.29.0 native exe (@pnpm/exe.win32-x64) is blocked by Windows App Control (os error 4551); corepack absent on Node 26. Owner must allow the binary or approve a pin change before pnpm install.
-- Decisão do dono (01-06): o GoTrue aceita o pai imediato do refresh ativo, e o reuso detectado não apaga auth.sessions (o access vale até 15 min). Proposta de migration em is_session_active aguardando a confirmação do esquema de refresh do projeto hospedado; ver deferred-items
 
 ## Deferred Items
 
