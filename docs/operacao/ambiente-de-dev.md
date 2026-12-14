@@ -50,7 +50,7 @@ Confira cada item com a checklist [seguranca-supabase.md](../seguranca/seguranca
 4. **Rotação do refresh ligada**, com intervalo de reuso de 10 segundos.
 5. Provedores: só **Google** e **e-mail**. Login anônimo desligado. Confirmação de e-mail ligada.
 6. **Site URL** e **URLs de redirecionamento exatas**, sem curinga: o callback do Worker de dev (`https://<worker-do-app>.workers.dev/api/v1/auth/callback`).
-7. Modelo do e-mail de login em português, com a marca Audry, o link e o código de 6 dígitos. O texto está em `supabase/templates/magic_link.html`; copie para o painel.
+7. Modelo do e-mail de login em português, com a marca Audry, o link e o código de 6 dígitos. O texto está em `supabase/templates/magic_link.html`; copie para o painel. **Atenção:** o Supabase hospedado só deixa editar os modelos depois de configurar um SMTP próprio. Sem ele, o e-mail sai no modelo padrão em inglês e o login por e-mail do app não funciona; no dev, teste com o Google.
 8. Limites de taxa do Auth nos valores padrão ou mais baixos.
 
 ### 5. E-mail de login no dev (SMTP)
@@ -86,6 +86,8 @@ Na sua máquina, com o `wrangler` logado na sua conta:
 1. Rode `wrangler hyperdrive create audry-dev --caching-disabled --connection-string="<conexão direta do Supabase com o usuário audry_app>"`.
 2. O cache precisa ficar **desligado**: com RLS, cada usuário vê linhas diferentes para a mesma consulta.
 3. Passe ao time só o **ID** do Hyperdrive. A senha do `audry_app` fica dentro do Hyperdrive e em nenhum outro lugar.
+4. A conexão direta do Supabase (`db.<ref>.supabase.co`) é só IPv6. Se o Hyperdrive não conectar, use a do **Session pooler** (porta 5432, em Supabase → Connect), com o usuário `audry_app.<ref>`. É a que o `audry-dev` usa.
+5. Para não deixar a senha no histórico do terminal, prefira criar o Hyperdrive pelo painel da Cloudflare (Workers & Pages → Hyperdrive), com o cache desligado. Confira depois com `wrangler hyperdrive get <ID>`.
 
 ### 9. Segredos do Worker
 
@@ -96,6 +98,14 @@ pnpm exec wrangler secret put <NOME> --env dev
 ```
 
 O `wrangler` pede o valor no terminal. Cole ali, nunca na linha de comando. Gere cada chave de assinatura com pelo menos 32 caracteres aleatórios (por exemplo, `openssl rand -base64 48`). O ambiente `dev` do `wrangler.jsonc` é preparado pelo time na plan de deploy.
+
+### 9.1 Publicar e conferir o dev
+
+Com o `wrangler` logado e os passos acima feitos, na raiz do repositório:
+
+1. `node scripts/deploy-dev.mjs --check`: confere que o `env.dev` não tem mais valor de exemplo (não publica nada).
+2. `pnpm deploy:dev`: builda o app e o site e publica os dois Workers (`audry-dev` e `audry-site-dev`).
+3. `pnpm smoke:remote --from-config`: confere CSP, HSTS, `no-store`, o redirecionamento do Google e o `noindex` do site.
 
 ### 10. Máquina local
 
@@ -137,4 +147,4 @@ Só nomes. Nenhum valor aparece neste arquivo.
 - Supabase Pro (backup diário e sem pausa por falta de uso), conforme a [ADR-001](../decisoes/ADR-001-banco-e-hospedagem.md).
 - Confirmar com fonte oficial os valores de referência da comissão do iFood.
 
-Atualizado em 11/12/2026
+Atualizado em 13/12/2026
