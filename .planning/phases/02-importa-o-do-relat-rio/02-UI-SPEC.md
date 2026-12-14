@@ -1,7 +1,7 @@
 ---
 phase: "2"
 slug: "importa-o-do-relat-rio"
-status: draft
+status: approved
 shadcn_initialized: false
 preset: none
 created: "2026-12-13"
@@ -47,7 +47,7 @@ Este contrato **herda inteiro** o `01-UI-SPEC.md` (tokens, escala de espaço, ti
 
 ### Componentes desta fase
 
-Esta tabela é o **contrato do que existe e do que será criado**, não uma enumeração de pacote (`Tool: none`; por isso não há a seção "Component Inventory" do template). Contagem de arquivos existentes: `ls apps/web/src/components/ui/*.tsx | wc -l` → 27 arquivos — apps/web (sem pacote de design system) — 2026-12-13. Reutilizar antes de criar (skill `frontend` §2.3); **nenhuma variação visual nova** de `Button`, `Badge`, `Alert` ou `Card`.
+Esta tabela é o **contrato do que existe e do que será criado**, não uma enumeração de pacote (`Tool: none`; por isso não há a seção "Component Inventory" do template). Contagem de arquivos existentes: `ls apps/web/src/components/ui/*.tsx | wc -l` → 27 arquivos — `@audry/web@0.0.0` (sem pacote de design system) — 2026-12-13. A tabela abaixo **não é exaustiva**: lista só os componentes que esta fase usa ou cria. Reutilizar antes de criar (skill `frontend` §2.3); **nenhuma variação visual nova** de `Button`, `Badge`, `Alert` ou `Card`.
 
 | Componente | Situação | Regras desta fase |
 |------------|----------|-------------------|
@@ -280,14 +280,14 @@ Dentro da seção "Plano do iFood" (`id="plano"`), **apenas quando a loja está 
 |--------|----------|-----------|
 | **idle** | Body 700 "Envie um print da tela Meu plano"; texto "Não sabe o seu plano? Abra Meu plano no Portal do iFood, tire um print da tela inteira e mande aqui." + link `ghost` "Como achar meu plano" (artigo 2, nova aba) | `FilePickButton` `secondary` `md` "Escolher print"; `accept="image/png,image/jpeg,image/webp"` (no iPhone o seletor converte HEIC para JPEG por causa do `accept`); sem `capture` (o dono escolhe da galeria) |
 | **uploading** | Nome do arquivo, tamanho, `ProgressBar` (`aria-label` "Envio do print"), "Enviando seu print…" + percentual | `ghost` "Cancelar envio" |
-| **sent** (print `pending`, persiste ao recarregar) | `Alert` `success` (neutro, check em `torrado-link`): **"Recebemos seu print. Vamos ler e atualizar seu plano."**; Label "Enviado em 14/12/2026 às 09:41." O selo "Plano a confirmar" continua; o cartão não promete prazo | `ghost` "Enviar outro print" (reabre `idle`; o mais recente vale) |
+| **sent** (print `pending`, persiste ao recarregar) | `Alert` `success` (neutro, check em `torrado-link` — exceção herdada da Fase 1 para o ícone do `Alert` `success`, não um novo uso de accent): **"Recebemos seu print. Vamos ler e atualizar seu plano."**; Label "Enviado em 14/12/2026 às 09:41." O selo "Plano a confirmar" continua; o cartão não promete prazo | `ghost` "Enviar outro print" (reabre `idle`; o mais recente vale) |
 | **discarded** (print marcado como ilegível no runbook) | `Alert` `warning`: "Não deu para ler o seu print. Envie outro, com a tela Meu plano inteira." | `FilePickButton` `secondary` "Escolher print" |
 | **erro de arquivo** | `Alert` `error` (textos em Copywriting); a caixa volta ao `idle` | idem `idle` |
 
 - **Quando o plano passa a "informado"** (a equipe gravou em `store_ifood_plans`), a caixa some no próximo carregamento e o resumo mostra "Plano {nome} · comissão {n}%" (Fase 1); não há notificação nesta fase (avisos são da Fase 10).
 - **Início:** onde "Plano a confirmar" aparece (`StoreSummaryCard`), o botão "Informar plano" já leva a `/minha-loja#plano`, onde está a caixa; **nenhum upload novo na Início**. **Cadastro, passo 2:** nenhum upload (o formulário já tem muitas saídas); só o `Alert` de "Não sei meu plano" ganha uma frase (ver Copywriting) apontando para Minha loja. **[Recomendação]**
 - **Sem prévia da imagem** (CSP `img-src` não permite `blob:` e a skill proíbe renderizar arquivo enviado). O nome do arquivo e o tamanho bastam.
-- **Limite [Recomendação]:** PNG, JPG ou WebP até 10 MB (print de celular raramente passa de 5 MB). O número oficial é do back-end; o cliente só espelha para dar erro rápido.
+- **Limite [Recomendação]:** PNG, JPG ou WebP até 8 MB (print de celular raramente passa de 5 MB; alinhado à pesquisa). O número oficial é do back-end; o cliente só espelha para dar erro rápido.
 - Mesmo caminho de envio e mesmos componentes (`FilePickButton`, `ProgressBar`, XHR de `upload-client`); muda só o endpoint, o `accept` e o limite.
 
 ### D. Estados globais da fase
@@ -366,37 +366,51 @@ Observação sobre o ambiente de teste: a CONTEXT D-04 aceita que um XLSX real p
 - uploading: "Enviando seu print…" · "Cancelar envio"
 - sent: **"Recebemos seu print. Vamos ler e atualizar seu plano."** · "Enviado em {dd/mm/aaaa} às {HH:mm}." · "Enviar outro print"
 - discarded: "Não deu para ler o seu print. Envie outro, com a tela Meu plano inteira."
-- erros: arquivo não é imagem aceita "Esse arquivo não é uma imagem. Envie um print em PNG, JPG ou WebP." · maior que 10 MB "Esse print passa de 10 MB. Tire outro print, só da tela Meu plano." · rede "A internet caiu durante o envio. Tente de novo." · limite de envios "Você enviou muitos arquivos em pouco tempo. Espere um pouco e tente de novo."
+- erros: arquivo não é imagem aceita "Esse arquivo não é uma imagem. Envie um print em PNG, JPG ou WebP." · maior que 8 MB "Esse print passa de 8 MB. Tire outro print, só da tela Meu plano." · rede "A internet caiu durante o envio. Tente de novo." · limite de envios "Você enviou muitos arquivos em pouco tempo. Espere um pouco e tente de novo."
 - Cadastro, passo 2 (`Alert` de "Não sei meu plano"), **texto ampliado**: "Tudo bem. Marcamos como plano a confirmar. Quando achar, volte aqui ou em Minha loja. Lá você também pode mandar um print da tela Meu plano." (substitui a frase da Fase 1).
 
 ---
 
 ## UI Considerations
 
-Applicable state considerations resolved: 14 covered, 2 backstop, 2 unresolved.
-
-Esta seção referencia o texto de "Copywriting Contract" em vez de repeti-lo.
+Probe: `ui-consideration-probe.cjs` sobre 6 superfícies (E1 cartão da Início, E2 zona de envio, E3 lista "Relatórios enviados", E4 guia "Como exportar", E5 caixa do print do "Meu plano", E6 aba "Relatórios") — 38 considerações aplicáveis, 0 sem classificação. Resolvidas pelo orquestrador com base neste contrato, sob a instrução do dono de seguir as recomendações (2026-12-14): 33 explicit, 5 backstop, 0 unresolved. Esta seção referencia o "Copywriting Contract" em vez de repetir os textos.
 
 | Category | Element(s) | Status | Resolution / Reason |
 |----------|------------|--------|---------------------|
-| empty | Lista "Relatórios enviados" | ✅ covered | Sem importações mostra "Nenhum relatório enviado ainda." com a explicação; a zona de envio fica acima como próxima ação |
-| empty | Início sem relatório | ✅ covered | Variante "Sem relatório" do `UploadReportCard` com `primary` "Enviar relatório" |
-| loading | Lista, cartão da Início | ✅ covered | Esqueletos com a mesma estrutura do conteúdo real (sem salto); `role="status"` com "Carregando…" uma vez |
-| loading | Zona de envio | ✅ covered | Estados `preparing`, `uploading` e `reading` com barra ou `Spinner` e texto; envio duplo bloqueado (zona só aceita arquivo no `idle`) |
-| error | Envio, leitura e lista | ✅ covered | `Alert` `error` com problema + o que fazer; tabela de recusas em Copywriting; lista com `LoadFailedAlert` |
-| error | Falha de rede com o arquivo guardado | ✅ covered | "Tentar de novo" reenvia o mesmo arquivo sem escolher de novo |
-| partial | Importação ativa ao abrir a tela | ✅ covered | A zona nasce em `reading` pelo estado do servidor; polling só enquanto houver item ativo |
-| partial | Resultado com atualizados e mês aberto | ✅ covered | Contagens só das linhas > 0; `Alert` `warning` do mês aberto |
-| zero-one-many | Pedidos, lançamentos, relatórios | ✅ covered | Singular e plural nos textos ("1 pedido", "1 lançamento novo"); resultado com 0 pedidos tem frase própria; paginação "Mostrar mais relatórios" a partir de 10 |
-| long-text | Nome de arquivo e motivo | ✅ covered | `wrap-anywhere` na zona; uma linha com reticências e `title` na lista; botões crescem em altura em vez de cortar o rótulo |
-| overflow | 320px sem rolagem lateral | ✅ covered | Itens da lista são cartões em linha (sem tabela); selo desce para a linha de baixo; imagens a 100% da largura |
-| disabled | Escolher arquivo com importação ativa | ✅ covered | O botão não aparece enquanto há importação ativa e o estado "Lendo…" explica o porquê (não fica um botão desativado sem motivo) |
-| a11y | Drag-and-drop | ✅ covered | O arrastar é só melhoria; o botão faz o mesmo por teclado e leitor de tela; `drop` fora da zona é neutralizado |
-| a11y | Progresso | ✅ covered | `progress` nativo com `aria-label`; percentual `aria-hidden`; só trocas de estado são anunciadas (`aria-live="polite"`) |
-| backstop | Passo a passo com imagens reais do Portal | 🧪 backstop | Textos e imagens dos 4 passos dependem do Portal real (D-03); verificação visual manual antes de publicar; não há teste automático que prove que o menu "Financeiro > Conciliação" existe |
-| backstop | Tela em 320, 390, 768 e 1280 | 🧪 backstop | Verificação no navegador (skill `frontend`, checklist) dos estados `idle`, `uploading`, `reading`, `done`, recusa e lista cheia, mais o arrastar no desktop |
-| unresolved | Texto e limite do print de plano | ⚠ unresolved | Limite de 10 MB e os tipos PNG/JPG/WebP são recomendação; o planner confirma com o back-end e o dono |
-| unresolved | Nome do arquivo do artigo 4 e chave do `HelpLink` | ⚠ unresolved | `04-exportar-relatorio` é recomendação; vale o nome real criado em `docs/manual/` |
+| empty | E1, E3 | ✅ explicit | E1 variante "Sem relatório" com `primary` "Enviar relatório"; E3 "Nenhum relatório enviado ainda." com a zona de envio acima |
+| empty | E2, E4, E5 | ✅ explicit | E2 nasce em `idle` com "Escolher arquivo"; E4 fica aberto até existir o primeiro `done`; E5 em `idle` com "Escolher print" |
+| loading | E1, E3 | ✅ explicit | Esqueletos com a mesma estrutura do conteúdo; `role="status"` "Carregando…" uma vez |
+| loading | E2, E5 | ✅ explicit | `preparing` → `uploading` (`<progress>` nativo, percentual `aria-hidden`) → `reading` ("Lendo seu relatório…"); envio duplo bloqueado |
+| loading | E4 | ✅ explicit | Imagens WebP com `width`/`height` fixos (sem salto) e `loading="lazy"` |
+| loading | E6 | ✅ explicit | A aba aparece com a casca do app; sem estado de carregamento próprio |
+| error | E1 | ✅ explicit | Variante "última recusada" mostra o motivo e leva à tela |
+| error | E2 | ✅ explicit | Tabela de recusas do Copywriting (formato, 20 MB, tipo, outra loja, mistos, duplicado, em andamento, limite, leitura, rede) com "Tentar de novo" reenviando o mesmo arquivo |
+| error | E3 | ✅ explicit | `LoadFailedAlert` com "Tentar de novo"; item recusado mostra o motivo em texto |
+| error | E4 | ✅ explicit | Imagem que não carrega mostra o `alt` descritivo; o passo continua legível só pelo texto |
+| error | E5 | ✅ explicit | Imagem inválida, acima de 8 MB, rede e limite de envios, textos no Copywriting |
+| error | E6 | ✅ explicit | Rota sem permissão cai na tela de erro global da fase 1 |
+| populated | E1 | ✅ explicit | Variante "Com relatório": último mês importado e link "Ver relatórios" |
+| populated | E2 | ✅ explicit | Resultado `done`: "Importei N pedidos de <mês>" e contagens novas/atualizadas/já presentes (só > 0) |
+| populated | E3 | ✅ explicit | Cartões em linha com mês, pedidos, data e selo; mais recente primeiro |
+| populated | E4 | ✅ explicit | Com relatório `done`, o guia fica recolhido (`<details>` fechado) |
+| populated | E5 | ✅ explicit | Estado `sent` persiste ao recarregar, com data do envio e "Enviar outro print" |
+| partial | E1, E2, E3 | ✅ explicit | Importação ativa ao abrir: zona nasce em `reading` pelo servidor; polling 2 s → 5 s só enquanto houver item ativo; aviso de mês aberto (D-19) no resultado |
+| partial | E5 | ✅ explicit | Print enviado e plano ainda "a confirmar": selo continua, sem promessa de prazo |
+| zero-one-many | E1, E2, E3 | ✅ explicit | Singular/plural ("1 pedido", "1 lançamento novo"); resultado com 0 pedidos tem frase própria; "Mostrar mais relatórios" a partir de 10 |
+| long-text | E2, E3 | ✅ explicit | Nome de arquivo com `wrap-anywhere` na zona; uma linha com reticências e `title` na lista; botões crescem em altura |
+| long-text | E1, E5, E6 | ✅ explicit | Rótulos curtos fixos; em 320 px os textos quebram linha, nunca cortam |
+| overflow | E1, E2, E3, E6 | ✅ explicit | Sem rolagem lateral em 320 px; lista sem `<table>`; selo desce de linha; 3 abas dentro do teto de 5 |
+| disabled | E2 | ✅ explicit | Com importação ativa o botão não aparece e o estado "Lendo…" explica o porquê |
+| a11y | E2 | ✅ explicit | Arrastar é só melhoria (a partir de `md`); o botão faz o mesmo por teclado; `drop` fora da zona neutralizado; `aria-live="polite"` só nas trocas de estado |
+| backstop | E4 textos e imagens dos 4 passos | 🧪 backstop | `{ statement: "Os 4 passos e imagens batem com o Portal real do dono antes de publicar", verification: backstop }` — dependem do mês real (D-03); conferência visual manual |
+| backstop | E1–E6 em 320, 390, 768 e 1280 px | 🧪 backstop | `{ statement: "Estados idle, uploading, reading, done, recusa e lista cheia sem rolagem lateral nas quatro larguras", verification: backstop }` — verificação no navegador (skill `frontend`) |
+| backstop | E2 arrastar no desktop | 🧪 backstop | `{ statement: "Arrastar um XLSX para a zona inicia o mesmo envio que o botão", verification: backstop }` |
+| backstop | E4 imagens fictícias | 🧪 backstop | `{ statement: "Imagens do guia sem dados reais (só Hamburgueria do Bairro)", verification: backstop }` |
+| backstop | E5 leitura pela equipe | 🧪 backstop | `{ statement: "A equipe abre o print no painel da Cloudflare e grava o plano pelo roteiro", verification: backstop }` (D-13) |
+
+**Decisões que eram `unresolved` (resolvidas):**
+- **Print do "Meu plano":** PNG, JPG ou WebP até **8 MB**, alinhado à pesquisa (`02-RESEARCH.md`, Segurança, "Print de plano"). O back-end é a fonte do número; o cliente só espelha.
+- **Artigo 4 do manual:** arquivo `docs/manual/04-exportar-relatorio.md`; chave do `HelpLink` = `04-exportar-relatorio`.
 
 ---
 
@@ -413,12 +427,12 @@ Nenhuma dependência de UI nova nesta fase (nem biblioteca de upload, nem de arr
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
-- [ ] Dimension 7 Inventory Provenance: PASS
+- [x] Dimension 1 Copywriting: PASS (FLAG resolvido: limite do print 8 MB e artigo 4 decididos)
+- [x] Dimension 2 Visuals: PASS
+- [x] Dimension 3 Color: PASS (FLAG resolvido: check do `Alert` `success` declarado como exceção herdada)
+- [x] Dimension 4 Typography: PASS
+- [x] Dimension 5 Spacing: PASS
+- [x] Dimension 6 Registry Safety: PASS
+- [x] Dimension 7 Inventory Provenance: PASS (FLAG resolvido: `@audry/web@0.0.0` e tabela declarada não exaustiva)
 
-**Approval:** pending
+**Approval:** approved 2026-12-14 (gsd-ui-checker: APPROVED com 3 FLAGs não bloqueantes, resolvidos pelo orquestrador)
