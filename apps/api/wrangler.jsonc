@@ -37,9 +37,9 @@
   },
   // Ambiente hospedado de dev (plan 01-15, D-11/D-12): `wrangler deploy --env dev` publica o
   // Worker audry-dev em workers.dev, com app e /api/* na mesma origem. Bindings e vars NÃO
-  // herdam do topo, por isso tudo é repetido aqui. SUBDOMINIO, REF e o id zerado são os únicos
-  // valores que o dono informa (nenhum é segredo); `node scripts/deploy-dev.mjs` recusa publicar
-  // enquanto algum deles estiver como exemplo. Segredos: só `wrangler secret put NOME --env dev`.
+  // herdam do topo, por isso tudo é repetido aqui. O subdomínio workers.dev, o REF do Supabase e
+  // o id do Hyperdrive vêm do dono (nenhum é segredo); `node scripts/deploy-dev.mjs` recusa
+  // publicar se algum voltar ao valor de exemplo. Segredos: só `wrangler secret put NOME --env dev`.
   "env": {
     "dev": {
       "name": "audry-dev",
@@ -53,16 +53,16 @@
       },
       // Hyperdrive do audry-dev criado pelo dono com --caching-disabled: com RLS, cada usuário
       // vê linhas diferentes para a mesma consulta, então cache de resultado vazaria dados.
-      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "00000000000000000000000000000000" }],
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "90600755eef4428680bc3c4f994db07d" }],
       "durable_objects": {
         "bindings": [{ "name": "AUTH_THROTTLE", "class_name": "AuthThrottle" }]
       },
       "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AuthThrottle"] }],
       "vars": {
         "APP_ENV": "dev",
-        "APP_ORIGIN": "https://audry-dev.SUBDOMINIO.workers.dev",
-        "ALLOWED_ORIGINS": "https://audry-dev.SUBDOMINIO.workers.dev",
-        "SUPABASE_URL": "https://REF.supabase.co"
+        "APP_ORIGIN": "https://audry-dev.appaudry.workers.dev",
+        "ALLOWED_ORIGINS": "https://audry-dev.appaudry.workers.dev",
+        "SUPABASE_URL": "https://gwtlljisstoouavtkguh.supabase.co"
       }
     }
   }
