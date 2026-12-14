@@ -170,6 +170,8 @@ function createPage(send) {
     click: (selector) => click(send, page, selector),
     getCookies: () => send('Network.getCookies').then((result) => result.cookies),
     setExtraHttpHeaders: (headers) => send('Network.setExtraHTTPHeaders', { headers }),
+    setViewport: (width, height) =>
+      send('Emulation.setDeviceMetricsOverride', buildViewportParams(width, height)),
     screenshot: (path, width, height) => screenshot(send, path, width, height),
   };
   return page;
@@ -222,13 +224,19 @@ async function click(send, page, selector) {
   }
 }
 
+/**
+ * Parâmetros do `Emulation.setDeviceMetricsOverride`: escala 1 e modo celular abaixo de 768 px.
+ * Os prints do manual (01-16) fixam o tamanho antes de navegar, para o layout já nascer no celular.
+ * @example buildViewportParams(390, 844).mobile === true
+ * @param {number} width
+ * @param {number} height
+ */
+export function buildViewportParams(width, height) {
+  return { width, height, deviceScaleFactor: 1, mobile: width < 768 };
+}
+
 async function screenshot(send, path, width, height) {
-  await send('Emulation.setDeviceMetricsOverride', {
-    width,
-    height,
-    deviceScaleFactor: 1,
-    mobile: width < 768,
-  });
+  await send('Emulation.setDeviceMetricsOverride', buildViewportParams(width, height));
   const { data } = await send('Page.captureScreenshot', { format: 'png' });
   await writeFile(path, Buffer.from(data, 'base64'));
 }

@@ -22,6 +22,9 @@ A Audry nunca pede a senha do seu Portal do iFood. Você mesmo olha e digita aqu
 
 1. Na tela **Qual é o seu plano no iFood?**, toque em **Plano Básico** ou **Plano Entrega**.
 2. Aparece o campo **Comissão do seu contrato**, já preenchido com um valor de referência.
+
+   ![Passo 2 de 3 do cadastro com o Plano Entrega escolhido e a comissão de referência preenchida](img/02-passo-2-plano.png)
+
 3. Confira esse número no seu contrato. Se for diferente, troque pelo seu. Use vírgula, por exemplo: 12,5.
 4. Toque em **Continuar para as promoções**.
 
@@ -43,6 +46,9 @@ Sem o plano, a Audry não consegue dizer se a comissão veio certa. Por isso a t
 
 1. Toque em **Minha loja**.
 2. Na parte **Plano do iFood**, toque em **Editar plano**. Se o plano estiver a confirmar, toque em **Informar plano**.
+
+   ![Minha loja na parte Plano do iFood, com o Plano Entrega e o botão Editar plano](img/02-minha-loja-plano.png)
+
 3. Escolha o plano e confira a **Comissão do seu contrato**.
 4. Toque em **Salvar plano**. A Audry mostra "Plano salvo."
 
@@ -56,4 +62,4 @@ Para sair sem mudar nada, toque em **Descartar alteração**.
 
 A Audry guarda o plano antigo também. Assim, cada pedido é conferido com o plano que valia no dia dele. Nada do seu histórico é apagado.
 
-Atualizado em 11/12/2026
+Atualizado em 13/12/2026
