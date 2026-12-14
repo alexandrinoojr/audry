@@ -178,6 +178,7 @@ Plans:
   3. O dono assina Essencial ou Pro, mensal ou anual, por Pix, boleto ou cartão no checkout do gateway (dados de cartão nunca passam pela Audry); um pagamento confirmado libera o plano em menos de 1 minuto e reenviar o mesmo evento do webhook, de assinatura verificada, não duplica a fatura.
   4. Com pagamento atrasado a conta tem 7 dias de tolerância e depois volta ao Grátis sem apagar dados; o dono recebe por e-mail o aviso de fim de teste no dia 12 ("faltam 3 dias") e no dia 15.
   5. O artigo 13 do manual (teste grátis, planos, pagamento e garantia) está publicado.
+  6. **Pré-lançamento obrigatório (adiado da Phase 1 pelo dono em 2026-12-14):** SMTP próprio configurado no Supabase hospedado (serviço de e-mail + domínio verificado), modelos pt-BR de `supabase/templates/` aplicados, e as seções `link-por-email`, `CONTA-01-*` (parte de e-mail) e `CONTA-03` de `docs/operacao/teste-em-aparelhos.md` passando no celular. Se o beta abrir para donos fora do time antes desta fase, este item vem antes.
 **Plans**: TBD
 **UI hint**: yes
 
