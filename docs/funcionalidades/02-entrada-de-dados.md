@@ -9,7 +9,7 @@ Trazer os números da loja para a Audry pelo caminho mais fácil para o dono, se
    - **(b) E-mail encaminhado:** cada loja recebe um endereço próprio, `relatorio+<código>@dominio`. O dono encaminha para ele o e-mail do iFood que traz o anexo.
    - **(c) API do iFood (OAuth):** o fluxo de aplicativo distribuído. O dono digita um código no Portal do Parceiro.
      - Ele só fica disponível depois que o módulo Financeiro for homologado no iFood. Sem essa homologação, a API responde 403.
-2. **Importação idempotente:** importar o mesmo arquivo duas vezes não duplica nada. A chave é o ID do pedido somado ao tipo de lançamento e à data.
+2. **Importação idempotente:** importar o mesmo arquivo duas vezes não duplica nada. Cada lançamento é identificado por pedido, evento, tipo, descrição, momento do faturamento, parcela e ocorrência; os valores ficam fora da chave para o arquivo mais novo poder atualizá-los (fase 2, D-15).
 3. Arquivo com formato desconhecido é recusado com uma mensagem clara: "Esse não parece o relatório de conciliação. Veja como exportar."
 4. **Sincronização pela API:**
    - um job diário puxa vendas, ajustes, cancelamentos e repasses previstos;

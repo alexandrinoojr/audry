@@ -123,6 +123,17 @@ Outras decisões da fase 1, registradas aqui para referência:
 - **Ferramentas:** `pnpm@12.17.0` fixado (o executável nativo do 12.29 é bloqueado pelo controle de aplicativos do Windows); no Windows, o Astro usa o compilador WASM (wasm32) como alternativa ao binário nativo, só nos pacotes aprovados pelo dono.
 - **Posicionamento (decisão do dono sobre os textos da landing):** o iFood é o carro-chefe, mas a Audry sempre mostra a operação inteira do delivery (WhatsApp, balcão, pratos e gargalos). Isso não muda a infraestrutura.
 
+## Adendo de 14/12/2026: arquivos brutos no Cloudflare R2 (fase 2)
+
+Decisão do dono na fase 2, depois da pesquisa (D-12 a D-16 do `02-CONTEXT.md`). Vale sobre a linha "Arquivos" da tabela.
+
+- **Relatórios enviados e prints do "Meu plano" ficam num bucket privado do Cloudflare R2**, ligado ao mesmo Worker da API. O Supabase continua como banco e login.
+- **Motivo:** o processo em segundo plano e a limpeza de 90 dias rodam sem usuário logado. No Supabase Storage, isso exigiria uma chave que ignora todas as regras de acesso, e a aplicação não usa chave privilegiada. O R2 é acessado pelo binding do Worker, sem segredo, e tem regra de ciclo de vida para apagar arquivos vencidos.
+- **O envio passa pelo Worker, na mesma origem.** A CSP continua `connect-src 'self'`, e o cliente nunca conhece o endereço do arquivo.
+- **Interface própria `RawFileStore`:** o resto do código não sabe qual armazenamento está por trás.
+- **Custos e condições aceitos pelo dono:** cota grátis de 10 GB por mês; ativar o R2 exige cartão na conta da Cloudflare; o R2 não tem região na América do Sul, então os arquivos brutos ficam fora do Brasil (o relatório traz CNPJ e IDs de pedido, não dado do cliente final). Isso deve constar na política de privacidade (AJUD-05).
+- **Leitura do print:** a equipe abre o objeto no painel da Cloudflare e grava o plano pelo SQL do painel do Supabase, seguindo o roteiro em `docs/operacao/`.
+
 ## Consequências
 
 - **Dependemos de dois fornecedores, Supabase e Cloudflare.** Para não ficar preso:

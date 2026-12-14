@@ -27,7 +27,7 @@ auth.users (Supabase: Google e link mágico)
 | `store_campaigns`, `store_campaign_weekdays` | 01 | Promoções que o dono ativou (tipo, valor em `_amount_cents` ou `_rate`, início e fim opcionais) e os dias da semana em que cada uma vale, uma linha por dia (D-04) |
 | `ifood_connections` | 02 | `merchant_id`, token cifrado, `expires_at` e status |
 | `imports` | 02 | Origem (upload, e-mail ou API), arquivo no Storage, status e contagens |
-| `orders`, `order_ledger_entries` | 02 | A chave única dos lançamentos é (store_id, order_id, entry_type, reference_date) |
+| `orders`, `order_ledger_entries` | 02 | A chave única dos lançamentos é (store_id, entry_key): `entry_key` normaliza pedido (ou vazio), evento (fato gerador), tipo, descrição, momento original do faturamento, parcela e ocorrência; os valores ficam fora da chave e entram num `values_hash` (fase 2, D-15). A chave antiga (pedido + tipo + data) juntava "Comissão do iFood" e "Taxa de transação" do mesmo pedido |
 | `settlements`, `settlement_items` | 02 | Repasse previsto e pago, por período |
 | `findings`, `finding_orders` | 03 | Tipo, período, valor, confiança, situação e prazo |
 | `disputes`, `recoveries` | 04 | Protocolo, datas e crédito vinculado |

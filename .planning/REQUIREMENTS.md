@@ -42,7 +42,7 @@ Fonte de cada requisito: `docs/funcionalidades/<bloco>.md` (regras e critérios 
 
 - [ ] **IMPT-01**: O dono envia o relatório de conciliação do Portal (CSV ou XLSX, até 20 MB) arrastando ou escolhendo o arquivo, com barra de progresso e instruções de exportação com imagens
 - [ ] **IMPT-02**: O relatório real de um mês, anonimizado, é importado em menos de 60 segundos e os totais batem com o Portal
-- [ ] **IMPT-03**: Reimportar o mesmo arquivo não muda nenhum total (chave: pedido + tipo de lançamento + data, e hash do arquivo)
+- [ ] **IMPT-03**: Reimportar o mesmo arquivo não muda nenhum total (hash do arquivo; cada lançamento identificado por pedido, evento, tipo, descrição, momento do faturamento, parcela e ocorrência, com os valores fora da chave — decisão D-15 da fase 2)
 - [ ] **IMPT-04**: Arquivo com formato desconhecido é recusado com "Esse não parece o relatório de conciliação. Veja como exportar."
 - [ ] **IMPT-05**: O dono acompanha o estado da importação ("Lendo seu relatório…") e vê o resultado ("Importei 1.482 pedidos de novembro")
 - [ ] **IMPT-06**: O dono encaminha o e-mail do iFood com o anexo para `relatorio+<código>@dominio` e isso vira uma importação sem ação extra; remetente que não é do iFood vai para revisão manual
