@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
 status: executing
-stopped_at: Completed 01-14-PLAN.md
-last_updated: "2026-12-13T22:52:39.397Z"
+stopped_at: Completed 01-15-PLAN.md
+last_updated: "2026-12-14T00:14:21.361Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: 3a44ae1a2f11fd8d0979450d8d486008099e86b4
+state_head: 97e0072edf78a2c6d434efdd13bcad5b75d6cbcb
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 16
-  completed_plans: 14
+  completed_plans: 15
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 ## Current Position
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
-Plan: 15 of 16
+Plan: 16 of 16
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 01 execution started
 
@@ -70,6 +70,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P12 | 28min | 3 tasks | 66 files |
 | Phase 01 P13 | 40min | 3 tasks | 73 files |
 | Phase 01 P14 | 34min | 3 tasks | 76 files |
+| Phase 01 P15 | 40min | 3 tasks | 13 files |
 
 ## Accumulated Context
 
@@ -124,6 +125,9 @@ Recent decisions affecting current work:
 - [Phase 01]: 01-14: rota desconhecida fica dentro da casca (Sair da conta a mao); sem sessao a guarda leva ao login; 404/403 do GET da loja mostram a mesma tela
 - [Phase 01]: 01-14: idor-route-registry varre app.routes com :storeId (minimo 9) e exige 404 NOT_FOUND para outro dono
 - [Phase 01]: FUND-02 proven: first push of development to GitHub, all 6 CI jobs green (run 49174917950)
+- [Phase 01]: 01-15: dev publicado em dois Workers workers.dev (audry-dev app + API, audry-site-dev só assets) ligados ao Supabase audry-dev; deploy travado contra alvos de exemplo
+- [Phase 01]: 01-15: Hyperdrive do audry-dev pelo session pooler (porta 5432, usuário audry_app.<ref>), cache desligado
+- [Phase 01]: 01-15 (dono): sem SMTP próprio o Supabase hospedado não aceita modelos de e-mail; dev testado só com Google, SMTP próprio antes do lançamento
 
 ### Pending Todos
 
@@ -151,6 +155,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-12T12:17:03.339Z
-Stopped at: Completed 01-14-PLAN.md
+Last session: 2026-12-14T00:14:21.273Z
+Stopped at: Completed 01-15-PLAN.md
 Resume file: None
