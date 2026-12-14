@@ -103,25 +103,29 @@ Plans:
 - [ ] 02-01-PLAN.md — Leitor do relatório em CSV (`packages/ifood-import`): mapa de colunas, dinheiro em centavos, totais e partes da chave do lançamento
 - [ ] 02-02-PLAN.md — API de envio: tabela `imports`, R2 atrás do `RawFileStore`, fila, rotas com `:storeId` e varredura IDOR com corpo binário
 
-**Wave 2**
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 02-03-PLAN.md — Leitor de XLSX sobre `fflate@0.8.3` (checkpoint de legitimidade do pacote) e recusa de arquivos hostis
 - [ ] 02-04-PLAN.md — Tela "Enviar relatório" até "Lendo seu relatório…": aba Relatórios, barra de progresso e lista de enviados
 
-**Wave 3**
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 02-05-PLAN.md — Consumidor da fila: razão de lançamentos com `entry_key`, mesclagem com o arquivo mais novo vencendo e contagens
 
-**Wave 4**
+**Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 02-06-PLAN.md — Resultado da importação, card no Início e guia "Como exportar no Portal" com imagens fictícias
 - [ ] 02-07-PLAN.md — Dev hospedado com R2 e fila (ações do dono) e spike S1 de CPU no Workers Free
 
-**Wave 5**
+**Wave 5** *(blocked on Wave 4 completion)*
 - [ ] 02-08-PLAN.md — Print do "Meu plano": envio em Minha loja, roteiro da equipe com SQL testado e artigo 2 atualizado
 
-**Wave 6**
+**Wave 6** *(blocked on Wave 5 completion)*
 - [ ] 02-09-PLAN.md — Expurgo de 90 dias: funções SECURITY DEFINER (decisão do dono) e Cron Trigger diário
 
-**Wave 7**
+**Wave 7** *(blocked on Wave 6 completion)*
 - [ ] 02-10-PLAN.md — Mês real (D-03): totais do Portal provados por teste, artigo 4 do manual e deploy final
+
+**Cross-cutting constraints:** <!-- gsd:generated -->
+- Imagens do guia sem dados reais (só Hamburgueria do Bairro)
+
 **UI hint**: yes
 
 ### Phase 3: Achados
