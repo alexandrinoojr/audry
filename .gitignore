@@ -22,3 +22,6 @@ apps/site/.astro/
 coverage/
 supabase/signing_keys.json
 *.tsbuildinfo
+
+# Real iFood reports from the owner: never committed (Phase 2 D-03)
+dados-privados/
