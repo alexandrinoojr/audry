@@ -179,6 +179,7 @@ Plans:
   4. Com pagamento atrasado a conta tem 7 dias de tolerância e depois volta ao Grátis sem apagar dados; o dono recebe por e-mail o aviso de fim de teste no dia 12 ("faltam 3 dias") e no dia 15.
   5. O artigo 13 do manual (teste grátis, planos, pagamento e garantia) está publicado.
   6. **Pré-lançamento obrigatório (adiado da Phase 1 pelo dono em 2026-12-14):** SMTP próprio configurado no Supabase hospedado (serviço de e-mail + domínio verificado), modelos pt-BR de `supabase/templates/` aplicados, e as seções `link-por-email`, `CONTA-01-*` (parte de e-mail) e `CONTA-03` de `docs/operacao/teste-em-aparelhos.md` passando no celular. Se o beta abrir para donos fora do time antes desta fase, este item vem antes.
+  7. **Pré-produção obrigatório (decisão do dono na discussão da Phase 2, 2026-12-14):** Cloudflare Workers Paid ativo e a importação de um mês real do relatório de conciliação provada no ambiente hospedado (no dev com Workers Free ela só é provada no stack local).
 **Plans**: TBD
 **UI hint**: yes
 
