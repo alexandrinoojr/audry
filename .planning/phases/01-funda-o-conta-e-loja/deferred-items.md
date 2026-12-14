@@ -33,3 +33,9 @@
 - **Banco pelo Hyperdrive não provado com sessão real.** O smoke remoto só faz GETs sem cookie (nenhum toca o Postgres). A primeira consulta do `audry_app` pelo session pooler acontece no login com Google e no cadastro da loja (teste em aparelho, plan 01-16).
 - **`dist` locais com build de dev.** `pnpm deploy:dev` deixa `apps/web/dist` e `apps/site/dist` com as URLs do dev (pastas fora do git). O `smoke:local` rebuilda o app; o `test:dist` do site precisa de um build local antes.
 - **Depois de mudar `vars` no `wrangler.jsonc`, rodar `pnpm --filter @audry/api types`.** Os tipos gerados trazem os valores literais de cada ambiente.
+
+## Da plan 01-16
+
+- **`pnpm audit --prod` com 3 avisos moderados (nenhum alto):** `css-what` < 8.1.0 em `apps/site > astro > svgo > css-select`. Só roda no build do site, sobre SVGs do próprio repositório (nenhum seletor vem de usuário). Sem correção direta: depende de o Astro/svgo subir o `css-what`. Rever a cada atualização do Astro; não forçar `overrides` sem o portão de pacotes (T-01-SC).
+- **Não existe log `auth.session_started`.** A plan 01-16 previa conferir o `sub` do CONTA-03 por esse log no `wrangler tail`. O roteiro dos aparelhos usa contagens no SQL Editor (`auth.users` e `auth.identities`) no lugar, sem PII. Se o time quiser o log, ele entra numa plan própria, sem e-mail nem token no evento.
+- **CONTA-03, link por e-mail e código no app instalado do iPhone dependem do SMTP próprio no dev.** O roteiro (`docs/operacao/teste-em-aparelhos.md`) marca esses passos como "Pendente SMTP".
