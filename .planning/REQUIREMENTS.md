@@ -28,7 +28,7 @@ Fonte de cada requisito: `docs/funcionalidades/<bloco>.md` (regras e critérios 
 - [x] **CONTA-01**: O dono entra com Google (botão principal) e chega ao passo 1 do cadastro em até 2 toques, no Android e no iPhone, inclusive com o PWA instalado
 - [x] **CONTA-02**: O dono entra por link mágico com e-mail que não é do Google; o link expira em 1 hora, a resposta é genérica e há limite de 5 envios por hora por e-mail e por IP
 - [ ] **CONTA-03**: O mesmo e-mail verificado, entrando pelo Google e pelo link mágico, cai na mesma conta e na mesma loja
-- [ ] **CONTA-04**: A sessão fica só em cookies `HttpOnly; Secure; SameSite=Strict` (`__Host-` no acesso; `__Secure-` com `Path` restrito no refresh) (access de 15 min, refresh com rotação e reuse detection); o navegador nunca vê tokens e toda mutação exige CSRF e `Origin` na allowlist
+- [x] **CONTA-04**: A sessão fica só em cookies `HttpOnly; Secure; SameSite=Strict` (`__Host-` no acesso; `__Secure-` com `Path` restrito no refresh) (access de 15 min, refresh com rotação e reuse detection); o navegador nunca vê tokens e toda mutação exige CSRF e `Origin` na allowlist
 - [x] **CONTA-05**: O dono sai da conta em qualquer tela; a sessão é invalidada no servidor e o app limpa o cache local
 - [x] **CONTA-06**: No primeiro login, o dono informa nome da loja, cidade, tipo de cardápio e canais, e a rota de onboarding cria o perfil, a loja e o vínculo de membro (sem trigger no banco)
 - [x] **CONTA-07**: O dono informa o plano do iFood (Básico ou Entrega) e a comissão do contrato no cadastro e pode editar em "Minha loja"
@@ -173,7 +173,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONTA-01 | Phase 1 | Complete |
 | CONTA-02 | Phase 1 | Complete |
 | CONTA-03 | Phase 1 | Partial (Google proven; Google+email same account pending SMTP) |
-| CONTA-04 | Phase 1 | Pending |
+| CONTA-04 | Phase 1 | Complete |
 | CONTA-05 | Phase 1 | Complete |
 | CONTA-06 | Phase 1 | Complete |
 | CONTA-07 | Phase 1 | Complete |

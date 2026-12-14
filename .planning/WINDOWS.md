@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 2
+open_count: 0
 waived_count: 0
-fixed_count: 7
+fixed_count: 9
 total_count: 9
-last_updated: 2026-12-12T12:13:12.962Z
+last_updated: 2026-12-14T00:59:28.698Z
 ---
 
 # Broken Windows Ledger
@@ -22,8 +22,8 @@ last_updated: 2026-12-12T12:13:12.962Z
 | 5 | 01 | stub | apps/web/src/features/session/onboarding-step-path.ts |  | STEP_PATHS.promotions leva a / ate a tela /cadastro/3 nascer na plan 01-13 (Faco depois e Continuar caem na Inicio) | fixed |  | 2026-12-11T20:46:08.366Z | 2026-12-12T11:36:56.608Z |
 | 6 | 01 | stub | apps/web/src/features/home/components/StoreSummaryCard.tsx |  | Informar plano aponta para /minha-loja#plano, tela da plan 01-14 | fixed |  | 2026-12-11T20:46:09.201Z | 2026-12-12T12:13:11.601Z |
 | 7 | 01 | deviation | apps/web/src/features/onboarding/containers/OnboardingStoreStep.tsx |  | Voltar ao passo 1 com loja criada mostra os dados salvos, mas editar e enviar cai no 409 e segue sem salvar (nao ha rota de editar loja na fase 1) | fixed |  | 2026-12-11T20:46:10.328Z | 2026-12-12T12:13:12.373Z |
-| 8 | 01 | unrun-verify | apps/web/src/components/ui/WeekdayChips.tsx |  | 01-13 human-check: em 320 px abrir /cadastro/3, Adicionar promocao e conferir que os chips quebram linha sem rolagem lateral (48x48) e que a lista de 4 promocoes rola com a pagina; fica para a verificacao da fase | open |  | 2026-12-12T11:36:57.284Z |  |
-| 9 | 01 | unrun-verify | apps/web/src/components/ui/AppShell.tsx |  | 01-14 human-check: em 320, 768 e 1280 px conferir TabBar fixa sem cobrir o conteudo, SideMenu espresso a partir de 768, avatar do Google, Sair da conta e Minha loja (Dados da loja, plano, promocoes) sem rolagem lateral; fica para a verificacao da fase | open |  | 2026-12-12T12:13:12.962Z |  |
+| 8 | 01 | unrun-verify | apps/web/src/components/ui/WeekdayChips.tsx |  | 01-13 human-check: em 320 px abrir /cadastro/3, Adicionar promocao e conferir que os chips quebram linha sem rolagem lateral (48x48) e que a lista de 4 promocoes rola com a pagina; fica para a verificacao da fase | fixed |  | 2026-12-12T11:36:57.284Z | 2026-12-14T00:59:28.050Z |
+| 9 | 01 | unrun-verify | apps/web/src/components/ui/AppShell.tsx |  | 01-14 human-check: em 320, 768 e 1280 px conferir TabBar fixa sem cobrir o conteudo, SideMenu espresso a partir de 768, avatar do Google, Sair da conta e Minha loja (Dados da loja, plano, promocoes) sem rolagem lateral; fica para a verificacao da fase | fixed |  | 2026-12-12T12:13:12.962Z | 2026-12-14T00:59:28.698Z |
 
 ````json
 [
@@ -125,10 +125,10 @@ last_updated: 2026-12-12T12:13:12.962Z
     "file": "apps/web/src/components/ui/WeekdayChips.tsx",
     "line": null,
     "description": "01-13 human-check: em 320 px abrir /cadastro/3, Adicionar promocao e conferir que os chips quebram linha sem rolagem lateral (48x48) e que a lista de 4 promocoes rola com a pagina; fica para a verificacao da fase",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-12-12T11:36:57.284Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T00:59:28.050Z",
     "milestone": null
   },
   {
@@ -138,10 +138,10 @@ last_updated: 2026-12-12T12:13:12.962Z
     "file": "apps/web/src/components/ui/AppShell.tsx",
     "line": null,
     "description": "01-14 human-check: em 320, 768 e 1280 px conferir TabBar fixa sem cobrir o conteudo, SideMenu espresso a partir de 768, avatar do Google, Sair da conta e Minha loja (Dados da loja, plano, promocoes) sem rolagem lateral; fica para a verificacao da fase",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-12-12T12:13:12.962Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-14T00:59:28.698Z",
     "milestone": null
   }
 ]

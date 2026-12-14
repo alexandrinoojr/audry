@@ -14,7 +14,7 @@ A jornada vai de uma base segura até o produto completo para o dono de delivery
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Fundação + Conta e loja** - Monorepo, CI, landing de vendas, login sem senha pelo Worker, cadastro da loja em 3 passos e isolamento total entre lojas
+- [x] **Phase 1: Fundação + Conta e loja** - Monorepo, CI, landing de vendas, login sem senha pelo Worker, cadastro da loja em 3 passos e isolamento total entre lojas (completed 2026-12-13)
 - [ ] **Phase 2: Importação do relatório** - Upload do relatório de conciliação do iFood, idempotente, com estado, auditoria e print do "Meu plano"
 - [ ] **Phase 3: Achados** - Seis regras de auditoria, o total "A Audry achou R$ X", lista, detalhe com provas e plano estimado
 - [ ] **Phase 4: Recuperação guiada** - Mensagem pronta, planilha de provas, protocolo, conciliação automática do crédito e placar do recuperado
@@ -39,7 +39,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. No primeiro login o dono informa nome da loja, cidade, tipo de cardápio e canais, depois o plano do iFood (Básico ou Entrega) com a comissão do contrato e as promoções que ele mesmo ativou, e a rota de onboarding cria perfil, loja e vínculo de membro; ele edita plano e promoções em "Minha loja"; os artigos 2 (plano do iFood) e 3 (promoções) do manual estão publicados.
   5. Como usuário da loja A, qualquer tentativa de ler, alterar ou apagar dados da loja B falha (RLS ativa em 100% das tabelas e rota com ID de outra loja responde 404), provado por teste automatizado que roda na CI.
   6. O visitante abre a landing de vendas (site estático `apps/site`), vê o produto explicado com animações em HTML/CSS das telas (dados fictícios, `prefers-reduced-motion` respeitado), os planos com "15 dias grátis, sem cartão" e a garantia, e toca em "Entrar" no canto superior direito para chegar ao login; Lighthouse ≥ 90 em desempenho e acessibilidade, com os textos aprovados pelo dono.
-**Plans:** 16/16 plans executed
+**Plans:** 16/16 plans complete
 
 Plans:
 **Wave 1**
@@ -218,7 +218,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundação + Conta e loja | 16/16 | In Progress | - |
+| 1. Fundação + Conta e loja | 16/16 | Complete    | 2026-12-13 |
 | 2. Importação do relatório | 0/0 | Not started | - |
 | 3. Achados | 0/0 | Not started | - |
 | 4. Recuperação guiada | 0/0 | Not started | - |
