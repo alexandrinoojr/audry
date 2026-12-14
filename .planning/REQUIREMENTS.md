@@ -17,7 +17,7 @@ Fonte de cada requisito: `docs/funcionalidades/<bloco>.md` (regras e critérios 
 
 ### Site de vendas (SITE) — pedido do dono na discussão da fase 1
 
-- [ ] **SITE-01**: O visitante vê uma landing page de vendas completa (dor, como funciona, achados, recuperação, lucro, app no celular, preços, garantia e perguntas frequentes) e um botão "Entrar" no canto superior direito que leva ao login com Google ou link mágico
+- [x] **SITE-01**: O visitante vê uma landing page de vendas completa (dor, como funciona, achados, recuperação, lucro, app no celular, preços, garantia e perguntas frequentes) e um botão "Entrar" no canto superior direito que leva ao login com Google ou link mágico
 - [x] **SITE-02**: As telas do app aparecem na landing como animações em HTML/CSS de como o sistema funciona (ex.: o valor achado subindo, o saldo positivo aparecendo), com dados fictícios, respeitando `prefers-reduced-motion` e a CSP sem `unsafe-inline`
 - [x] **SITE-03**: A landing mostra os planos (Grátis, Essencial R$ 59, Pro R$ 99) com "15 dias grátis, sem cartão" e a garantia em destaque, com preços e textos lidos de arquivos de conteúdo do site, fáceis de trocar; os textos de venda são aprovados pelo dono antes de publicar
 - [x] **SITE-04**: A landing é um site estático separado (`apps/site`), com SEO básico (título, descrição, Open Graph e sitemap) e nota ≥ 90 no Lighthouse em desempenho e acessibilidade
@@ -27,7 +27,7 @@ Fonte de cada requisito: `docs/funcionalidades/<bloco>.md` (regras e critérios 
 
 - [x] **CONTA-01**: O dono entra com Google (botão principal) e chega ao passo 1 do cadastro em até 2 toques, no Android e no iPhone, inclusive com o PWA instalado
 - [x] **CONTA-02**: O dono entra por link mágico com e-mail que não é do Google; o link expira em 1 hora, a resposta é genérica e há limite de 5 envios por hora por e-mail e por IP
-- [x] **CONTA-03**: O mesmo e-mail verificado, entrando pelo Google e pelo link mágico, cai na mesma conta e na mesma loja
+- [ ] **CONTA-03**: O mesmo e-mail verificado, entrando pelo Google e pelo link mágico, cai na mesma conta e na mesma loja
 - [ ] **CONTA-04**: A sessão fica só em cookies `HttpOnly; Secure; SameSite=Strict` (`__Host-` no acesso; `__Secure-` com `Path` restrito no refresh) (access de 15 min, refresh com rotação e reuse detection); o navegador nunca vê tokens e toda mutação exige CSRF e `Origin` na allowlist
 - [x] **CONTA-05**: O dono sai da conta em qualquer tela; a sessão é invalidada no servidor e o app limpa o cache local
 - [x] **CONTA-06**: No primeiro login, o dono informa nome da loja, cidade, tipo de cardápio e canais, e a rota de onboarding cria o perfil, a loja e o vínculo de membro (sem trigger no banco)
@@ -172,14 +172,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FUND-05 | Phase 1 | Complete |
 | CONTA-01 | Phase 1 | Complete |
 | CONTA-02 | Phase 1 | Complete |
-| CONTA-03 | Phase 1 | Complete |
+| CONTA-03 | Phase 1 | Partial (Google proven; Google+email same account pending SMTP) |
 | CONTA-04 | Phase 1 | Pending |
 | CONTA-05 | Phase 1 | Complete |
 | CONTA-06 | Phase 1 | Complete |
 | CONTA-07 | Phase 1 | Complete |
 | CONTA-08 | Phase 1 | Complete |
 | CONTA-12 | Phase 1 | Complete |
-| SITE-01 | Phase 1 | Pending |
+| SITE-01 | Phase 1 | Complete |
 | SITE-02 | Phase 1 | Complete |
 | SITE-03 | Phase 1 | Complete |
 | SITE-04 | Phase 1 | Complete |
