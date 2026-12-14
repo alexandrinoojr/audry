@@ -170,7 +170,8 @@ async function checkLogoutWithCsrf(context, csrfToken) {
   assertCookiesCleared(response);
 }
 
-// (c) Decisão 4: o JWT antigo ainda não venceu, mas a sessão saiu de auth.sessions no logout.
+// (c) Decisão 4: o JWT antigo ainda não venceu, mas a sessão saiu de auth.sessions no logout (ou
+// perdeu todos os refresh tokens no reuso, decisão de 13/12/2026).
 async function checkOldAccessRefused(context, oldAccess) {
   const response = await fetch(new URL('/api/v1/me', context.baseUrl), {
     headers: { cookie: `${ACCESS_COOKIE}=${oldAccess}` },
@@ -300,15 +301,23 @@ async function runLoginChecks(context) {
 
 // GoTrue (v2.199) sempre aceita o PAI imediato do refresh ativo (devolve o mesmo token ativo);
 // o reuso só é detectado com um token de duas gerações atrás. Por isso o smoke gira duas vezes.
+// auth-5b (migration 20261213120000): o reuso revoga os refresh da sessão e o access mais novo,
+// ainda no pote e dentro dos 15 min, cai na hora.
 async function runRefreshChecks(context) {
   let grandparent = null;
+  let currentAccess = null;
   await context.check('(auth-4) refresh gira os dois cookies (duas vezes)', async () => {
     grandparent = await checkRefreshRotation(context);
     await checkRefreshRotation(context);
+    currentAccess = context.cookieJar.get(ACCESS_COOKIE) ?? null;
   });
   await context.check(
     '(auth-5) refresh reusado (2 gerações, depois de 11 s) = 401 e cookies apagados',
     () => checkRefreshReuse(context, grandparent ?? 'sem-refresh'),
+  );
+  await context.check(
+    '(auth-5b) access mais novo após o reuso = 401 (refresh da sessão revogados)',
+    () => checkOldAccessRefused(context, currentAccess ?? 'sem-access'),
   );
 }
 
