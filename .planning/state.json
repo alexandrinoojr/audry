@@ -56,8 +56,8 @@
   ],
   "next": {
     "command": "/gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 1 of 10 · 0% · executing"
+    "label": "Advance to the next step (verify)",
+    "reason": "Phase 1 of 10 · 0% · ready to verify"
   },
-  "updated_at": "2026-12-14T00:14:05.504Z"
+  "updated_at": "2026-12-14T00:45:22.597Z"
 }

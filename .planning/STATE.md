@@ -2,12 +2,12 @@
 gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Fundação + Conta e loja
-status: executing
-stopped_at: Completed 01-15-PLAN.md
-last_updated: "2026-12-14T00:42:48.582Z"
+status: verifying
+stopped_at: Completed 01-16-PLAN.md
+last_updated: "2026-12-14T00:45:25.705Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 01 execution started
-state_head: f6f9e12ad62f9fa1b436d76b89125ac5e92584ba
+state_head: 55104232ae85751eaf1fe172dc95a4798db39e50
 progress:
   total_phases: 10
   completed_phases: 0
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-12-11)
 
 Phase: 01 (Fundação + Conta e loja) — EXECUTING
 Plan: 16 of 16
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-12-11 — Phase 01 execution started
 
 Progress: [░░░░░░░░░░] 0%
@@ -71,6 +71,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P13 | 40min | 3 tasks | 73 files |
 | Phase 01 P14 | 34min | 3 tasks | 76 files |
 | Phase 01 P15 | 40min | 3 tasks | 13 files |
+| Phase 01 P16 | 75min | 3 tasks | 22 files |
 
 ## Accumulated Context
 
@@ -129,6 +130,9 @@ Recent decisions affecting current work:
 - [Phase 01]: 01-15: Hyperdrive do audry-dev pelo session pooler (porta 5432, usuário audry_app.<ref>), cache desligado
 - [Phase 01]: 01-15 (dono): sem SMTP próprio o Supabase hospedado não aceita modelos de e-mail; dev testado só com Google, SMTP próprio antes do lançamento
 - [Phase 01]: Refresh reuse (owner, 13/12/2026): private.is_session_active also requires a non-revoked auth.refresh_tokens row (migration 20261213120000); GoTrue reuse detection now kills the issued access at once. Hosted audry-dev uses the old refresh scheme (count(refresh_token_hmac_key)=0); a switch to the new scheme would refuse every session
+- [Phase 01]: 01-16: prints do manual saem do smoke local (manual-prints) com Hamburgueria do Bairro e e-mails example.com; login por alias voce+manual-N@example.com por execucao
+- [Phase 01]: 01-16: CONTA-03 conferido por contagens em auth.users/auth.identities no SQL Editor (nao existe log auth.session_started)
+- [Phase 01]: 01-16: teste em aparelho - Google volta ao app instalado do iPhone (resposta a); sem plano de gaps para o Google
 
 ### Pending Todos
 
@@ -155,6 +159,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-14T00:14:21.273Z
-Stopped at: Completed 01-15-PLAN.md
+Last session: 2026-12-14T00:45:25.617Z
+Stopped at: Completed 01-16-PLAN.md
 Resume file: None

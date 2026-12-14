@@ -25,7 +25,7 @@ Fonte de cada requisito: `docs/funcionalidades/<bloco>.md` (regras e critérios 
 
 ### Conta e loja (CONTA) — bloco 01
 
-- [ ] **CONTA-01**: O dono entra com Google (botão principal) e chega ao passo 1 do cadastro em até 2 toques, no Android e no iPhone, inclusive com o PWA instalado
+- [x] **CONTA-01**: O dono entra com Google (botão principal) e chega ao passo 1 do cadastro em até 2 toques, no Android e no iPhone, inclusive com o PWA instalado
 - [x] **CONTA-02**: O dono entra por link mágico com e-mail que não é do Google; o link expira em 1 hora, a resposta é genérica e há limite de 5 envios por hora por e-mail e por IP
 - [x] **CONTA-03**: O mesmo e-mail verificado, entrando pelo Google e pelo link mágico, cai na mesma conta e na mesma loja
 - [ ] **CONTA-04**: A sessão fica só em cookies `HttpOnly; Secure; SameSite=Strict` (`__Host-` no acesso; `__Secure-` com `Path` restrito no refresh) (access de 15 min, refresh com rotação e reuse detection); o navegador nunca vê tokens e toda mutação exige CSRF e `Origin` na allowlist
@@ -170,7 +170,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FUND-03 | Phase 1 | Complete |
 | FUND-04 | Phase 1 | Complete |
 | FUND-05 | Phase 1 | Complete |
-| CONTA-01 | Phase 1 | Pending |
+| CONTA-01 | Phase 1 | Complete |
 | CONTA-02 | Phase 1 | Complete |
 | CONTA-03 | Phase 1 | Complete |
 | CONTA-04 | Phase 1 | Pending |
